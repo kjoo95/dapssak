@@ -503,6 +503,105 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 .cs-empty{font-size:11.5px;color:var(--muted);border:1px dashed #cbd5e1;border-radius:10px;padding:11px;text-align:center;line-height:1.55}
 body.cs-lock{overflow:hidden}
 
+/* ---------- 내 업체 등록 · 체험 온보딩 ---------- */
+.onb-card{position:relative;margin-bottom:14px;background:linear-gradient(135deg,#0b1220,#16233c 58%,#0f2a24);color:#e6edf7;border:1px solid #1e293b;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 26px 52px -32px rgba(6,52,36,.8);overflow:hidden}
+.onb-card::after{content:"";position:absolute;right:-40px;top:-70px;width:230px;height:230px;background:radial-gradient(circle,rgba(16,185,129,.2),transparent 65%);pointer-events:none}
+.onb-card .oc-txt{flex:1;min-width:250px;position:relative}
+.onb-card .oc-tag{display:inline-block;font-size:10px;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+.onb-card h3{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.onb-card p{font-size:12px;color:#c7d2fe;line-height:1.68;margin-top:5px;max-width:580px}
+.onb-card p b{color:#fff}
+.onb-card .oc-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.onb-card .oc-step{font-size:10.5px;font-weight:800;color:#d9f9ee;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.onb-card .oc-act{display:flex;flex-direction:column;gap:6px;position:relative}
+.onb-card .oc-act .btn{white-space:nowrap;padding:12px 18px;font-size:13.5px;border-radius:11px;background:#fde047;color:#14532d;border-color:#fde047;box-shadow:0 12px 24px -14px rgba(253,224,71,.7)}
+.onb-card .oc-act .btn:hover{background:#facc15;color:#14532d}
+.onb-card .oc-note{font-size:10px;color:#94a3b8;text-align:center}
+
+/* 등록 후 전용 상태 바 */
+.storebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--indigo-200);border-radius:14px;padding:10px 13px;margin-bottom:12px;box-shadow:0 12px 28px -24px rgba(67,56,202,.6)}
+.storebar .sb-ico{width:28px;height:28px;border-radius:9px;background:var(--indigo-50);display:grid;place-items:center;font-size:14px;flex:none}
+.storebar .sb-name{font-size:13.5px;font-weight:800;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere}
+.storebar .sb-sep{color:#94a3b8;font-weight:800}
+.storebar .sb-live{font-size:11px;font-weight:800;color:var(--ok-2);white-space:nowrap}
+.storebar .sb-mode{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap;border:1px solid}
+.storebar .sb-mode.auto{color:#065f46;background:#ecfdf5;border-color:#a7f3d0}
+.storebar .sb-mode.confirm{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.storebar .sb-meta{flex:1 1 150px;font-size:11px;color:var(--muted);font-weight:700;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.storebar .sb-act{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.storebar .sb-act .mini{padding:5px 9px;font-size:11px;white-space:nowrap}
+
+/* 새 리뷰·문의 수신 시뮬레이션 */
+.simpanel{padding:0;overflow:hidden;border-color:var(--indigo-200)}
+.sim-head{display:flex;align-items:center;gap:10px;padding:13px 15px;background:linear-gradient(135deg,#eef2ff,#f8fafc);border-bottom:1px solid var(--line)}
+.sim-ico{width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid var(--indigo-100);display:grid;place-items:center;font-size:14px;flex:none}
+.sim-htxt{flex:1;min-width:0}
+.sim-htxt strong{display:block;font-size:13.5px;font-weight:800}
+.sim-htxt small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px}
+.sim-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#f1f5f9;border:1px solid var(--line);color:#475569;white-space:nowrap}
+.sim-badge.live{color:var(--indigo-700);background:var(--indigo-50);border-color:var(--indigo-200)}
+.sim-badge.wait{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.sim-badge.done{color:var(--ok-2);background:#ecfdf5;border-color:#a7f3d0}
+.sim-body{padding:13px 15px 15px;display:grid;gap:10px}
+.sim-msg{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);padding:10px 12px;animation:csfade .2s ease}
+.sim-msg-top{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:var(--ink-2)}
+.sim-msg-top .pmark{width:18px;height:18px;border-radius:5px;font-size:9px}
+.sim-msg-top .sim-time{margin-left:auto;font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+.sim-stars{color:#f59e0b;font-size:11px;letter-spacing:1px;margin:5px 0 1px}
+.sim-msg p{font-size:12px;color:var(--ink-2);line-height:1.62}
+.sim-flow{border-radius:11px;padding:10px 12px;font-size:11.5px;line-height:1.65;border:1px solid}
+.sim-flow.auto{color:#065f46;background:#ecfdf5;border-color:#a7f3d0}
+.sim-flow.wait{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.sim-flow.recv{color:var(--ink-2);background:var(--bg-2);border-color:var(--line)}
+.sim-flow b{font-weight:800}
+.sim-flow .sim-lines{display:grid;gap:3px;margin-top:5px}
+.sim-flow .sim-approve{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.sim-flow .sim-approve .btn{padding:9px 13px;font-size:12px;border-radius:9px}
+.sim-flow .sim-approve .mini{padding:8px 11px;font-size:11.5px}
+.sim-note{font-size:10.5px;color:var(--muted);line-height:1.58;border-top:1px dashed var(--line);padding-top:9px}
+#simBtn{width:100%;padding:12px;font-size:13.5px;border-radius:11px}
+#simBtn:disabled{opacity:.8;cursor:progress}
+
+/* 업체 등록 모달 */
+.onb-scrim{position:fixed;inset:0;z-index:130;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:18px 14px;overflow-y:auto;animation:csfade .18s ease}
+.onb-modal{width:min(620px,100%);margin:0 auto;background:#fff;border-radius:20px;box-shadow:0 40px 80px -30px rgba(11,18,32,.55);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 36px);animation:csrise .2s ease}
+.onb-head{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;background:linear-gradient(135deg,#0b1220,#16233c 60%,#0f2a24);color:#fff;flex:none}
+.onb-head .oh-ico{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:15px;flex:none}
+.onb-htxt{flex:1;min-width:0}
+.onb-htxt strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.onb-htxt span{display:block;font-size:11px;color:#bbf7d0;margin-top:3px;font-weight:700;line-height:1.45}
+.onb-body{padding:14px 16px;display:grid;gap:12px;overflow:auto;align-content:start}
+.onb-body .label .req{font-size:9.5px;font-weight:800;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:999px;padding:1px 6px;margin-left:4px}
+.onb-plats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.onb-plat{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 7px;cursor:pointer;font-size:11.5px;font-weight:800;color:var(--ink-2);text-align:left;line-height:1.2;transition:.14s}
+.onb-plat .pmark{width:18px;height:18px;border-radius:5px;font-size:9px}
+.onb-plat:hover{border-color:var(--indigo-200);background:#fcfcff}
+.onb-plat.on{border-color:var(--indigo-300);background:var(--indigo-50);color:var(--indigo-700);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.onb-cats{display:flex;flex-wrap:wrap;gap:6px}
+.onb-cat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;line-height:1.25;white-space:nowrap;transition:.14s}
+.onb-cat:hover{border-color:var(--indigo-200);background:#fcfcff;color:var(--indigo-700)}
+.onb-cat.on{border-color:var(--indigo-300);background:var(--indigo-50);color:var(--indigo-700);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.onb-cat .ce{font-size:12px;line-height:1}
+.onb-modes{display:grid;gap:7px}
+.onb-mode{position:relative;display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.14s}
+.onb-mode:hover{border-color:var(--indigo-200);background:#fcfcff}
+.onb-mode input{position:absolute;opacity:0;width:1px;height:1px}
+.onb-mode .om-mark{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;margin-top:2px;display:grid;place-items:center;transition:.14s}
+.onb-mode .om-mark::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .14s}
+.onb-mode input:checked ~ .om-mark{border-color:var(--indigo-600);background:var(--indigo-600)}
+.onb-mode input:checked ~ .om-mark::after{transform:scale(1)}
+.onb-mode:has(input:checked){border-color:var(--indigo-300);background:var(--indigo-50);box-shadow:0 0 0 3px rgba(99,102,241,.07)}
+.onb-mode input:focus-visible ~ .om-mark{outline:3px solid var(--indigo-200);outline-offset:2px}
+.onb-mode strong{display:block;font-size:12.8px;font-weight:800;letter-spacing:-.01em}
+.onb-mode .om-tag{font-size:9.5px;font-weight:800;color:var(--indigo-700);background:#fff;border:1px solid var(--indigo-200);border-radius:999px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.onb-mode small{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.onb-note{font-size:10.5px;color:var(--muted);line-height:1.62;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.onb-err{font-size:11.5px;font-weight:800;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px 10px}
+.onb-foot{display:flex;gap:8px;flex-wrap:wrap;padding:13px 17px;border-top:1px solid var(--line);background:#fbfcff;flex:none}
+.onb-foot .btn-primary{flex:1 1 auto;padding:12px 16px;font-size:14px;border-radius:11px}
+.onb-foot .btn-ghost{padding:12px 16px;font-size:13px;border-radius:11px}
+body.onb-lock{overflow:hidden}
+
 /* ---------- launch CTA / waitlist ---------- */
 .waitlist{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px -28px rgba(6,52,36,.8)}
 .waitlist .wl-txt{flex:1;min-width:240px}
@@ -567,6 +666,16 @@ body.cs-lock{overflow:hidden}
   .cs-quick{grid-template-columns:1fr}
   .cs-body{padding:14px}
   .modebar .right{display:none}
+  .onb-card{padding:16px;gap:12px}
+  .onb-card .oc-act{width:100%}
+  .onb-card .oc-act .btn{width:100%}
+  .storebar .sb-act{width:100%;margin-left:0}
+  .storebar .sb-act .mini{flex:1}
+  .onb-plats{grid-template-columns:repeat(2,1fr)}
+  .onb-body{padding:14px}
+  .onb-head{padding:14px}
+  .onb-foot{padding:12px 14px}
+  .onb-foot .btn-primary,.onb-foot .btn-ghost{flex:1 1 100%}
   .wrap{padding:0 16px}
   .hero h1{font-size:28px}
   .hero-sub{font-size:14px}
@@ -635,6 +744,7 @@ body.cs-lock{overflow:hidden}
           복사해서 판매자센터에 붙여넣기만 하세요.
         </p>
         <div class="hero-cta">
+          <button class="btn btn-dark" type="button" id="heroOnbBtn">🏪 내 업체 등록하고 바로 체험하기</button>
           <a class="btn btn-primary" href="#lab">지금 내 클레임으로 테스트 ⚡</a>
           <a class="btn btn-ghost" href="#pricing">요금제 보기</a>
           <a class="btn btn-ghost" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">🔔 정식 출시 알림 신청 · 초기 혜택</a>
@@ -813,6 +923,40 @@ body.cs-lock{overflow:hidden}
         <p>플랫폼 · 상품 성향 · 상황 · 톤을 고르고 문의를 붙여넣으세요. 같은 반품 요구도 니트·화장품·식품·가구에 따라 근거와 문장이 달라집니다.</p>
       </div>
 
+      <!-- 내 업체 등록 온보딩 -->
+      <div class="onb-card" id="onbCard">
+        <div class="oc-txt">
+          <span class="oc-tag">STORE ONBOARDING · 체험용</span>
+          <h3>🏪 내 업체 등록하고 바로 체험하기</h3>
+          <p>업체명·주력 플랫폼·상품 성향·반품비만 넣으면 <b>내 가게 이름으로 답변·규정·케어 기록</b>이 만들어집니다. 등록 후 새 리뷰·문의가 들어온 것처럼 1건을 받아 자동 등록 또는 1클릭 승인까지 체험해 보세요.</p>
+          <div class="oc-steps">
+            <span class="oc-step">1️⃣ 업체 정보 입력</span>
+            <span class="oc-step">2️⃣ 자동응답 모드 선택</span>
+            <span class="oc-step">3️⃣ 새 문의 1건 테스트</span>
+          </div>
+        </div>
+        <div class="oc-act">
+          <button class="btn" type="button" id="onbStart">업체 등록 시작 · 3분</button>
+          <span class="oc-note">실제 판매자센터 연동 전 시뮬레이션</span>
+        </div>
+      </div>
+
+      <!-- 등록된 업체 전용 상태 바 -->
+      <div class="storebar" id="storeBar" hidden aria-live="polite">
+        <span class="sb-ico" aria-hidden="true">🏪</span>
+        <b class="sb-name" id="sbName">내 업체</b>
+        <span class="sb-sep" aria-hidden="true">·</span>
+        <span class="sb-live">체험 중</span>
+        <span class="sb-sep" aria-hidden="true">·</span>
+        <span class="sb-mode auto" id="sbMode">완전 자동 ON</span>
+        <span class="sb-meta" id="sbMeta"></span>
+        <span class="sb-act">
+          <button class="mini" type="button" id="sbToggle">→ 1클릭 확인으로</button>
+          <button class="mini" type="button" id="sbEdit">설정 수정</button>
+          <button class="mini" type="button" id="sbReset">체험 종료</button>
+        </span>
+      </div>
+
       <div class="modebar">
         <span class="tag">지금 체험 중</span>
         <b>복붙 모드</b>
@@ -825,6 +969,23 @@ body.cs-lock{overflow:hidden}
       <div class="lab">
         <!-- left -->
         <div class="lab-col">
+
+          <!-- 새 리뷰·문의 수신 시뮬레이션 (업체 등록 후) -->
+          <section class="card simpanel" id="simCard" aria-labelledby="simTitle" hidden>
+            <div class="sim-head">
+              <span class="sim-ico" aria-hidden="true">📩</span>
+              <span class="sim-htxt">
+                <strong id="simTitle">새 리뷰·문의 수신 시뮬레이션</strong>
+                <small id="simSub">내 업체 주력 플랫폼·상품 성향으로 1건이 도착합니다</small>
+              </span>
+              <span class="sim-badge" id="simBadge">대기</span>
+            </div>
+            <div class="sim-body">
+              <div id="simInbox"></div>
+              <button class="btn btn-primary" type="button" id="simBtn">📩 새 리뷰·문의 1건 들어온 척 테스트</button>
+              <p class="sim-note">참고: 실제 네이버·쿠팡 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다.</p>
+            </div>
+          </section>
 
           <!-- store settings -->
           <section class="card set" id="setCard" aria-labelledby="setTitle">
@@ -1232,6 +1393,65 @@ body.cs-lock{overflow:hidden}
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= 내 업체 등록 모달 ================= -->
+<div class="onb-scrim" id="onbScrim" hidden>
+  <div class="onb-modal" role="dialog" aria-modal="true" aria-labelledby="onbTitle" id="onbModal">
+    <div class="onb-head">
+      <span class="oh-ico" aria-hidden="true">🏪</span>
+      <div class="onb-htxt">
+        <strong id="onbTitle">내 업체 등록하고 바로 체험하기</strong>
+        <span>업체 정보를 저장하면 내 가게 이름으로 답변·규정·케어 기록이 만들어집니다</span>
+      </div>
+      <button class="cs-close" id="onbClose" type="button" aria-label="업체 등록 창 닫기">✕</button>
+    </div>
+    <div class="onb-body">
+      <div>
+        <label class="label" for="onbStore">업체명(스토어명) <span class="req">필수</span></label>
+        <input class="input" id="onbStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 진표네 생활상회">
+      </div>
+
+      <div>
+        <span class="label" id="onbPlatLabel">주력 플랫폼 <span class="opt">(여러 개 선택 가능 · 첫 번째가 대표)</span></span>
+        <div class="onb-plats" id="onbPlats" role="group" aria-labelledby="onbPlatLabel"></div>
+      </div>
+
+      <div>
+        <span class="label" id="onbCatLabel">주력 상품 성향 <span class="opt">(14종 중 1개)</span></span>
+        <div class="onb-cats" id="onbCats" role="radiogroup" aria-labelledby="onbCatLabel"></div>
+        <p class="hintline" id="onbCatNote"></p>
+      </div>
+
+      <div class="f2">
+        <div>
+          <label class="label" for="onbFee">왕복 반품배송비 <span class="opt">(원)</span></label>
+          <input class="input" id="onbFee" type="number" inputmode="numeric" min="0" max="50000" step="500" value="6000">
+        </div>
+        <div>
+          <label class="label" for="onbTone">기본 말투</label>
+          <select class="input" id="onbTone"></select>
+        </div>
+      </div>
+
+      <div>
+        <label class="label" for="onbCs">CS 연락처 · 수거지 <span class="opt">(선택 · 답변 하단에 들어갑니다)</span></label>
+        <input class="input" id="onbCs" type="text" maxlength="60" placeholder="예: 서울 성동구 성수이로 00 · 010-0000-0000">
+      </div>
+
+      <div>
+        <span class="label" id="onbModeLabel">자동 응답 모드</span>
+        <div class="onb-modes" id="onbModes" role="radiogroup" aria-labelledby="onbModeLabel"></div>
+      </div>
+
+      <p class="onb-err" id="onbErr" hidden></p>
+      <p class="onb-note">참고: 실제 네이버·쿠팡 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다. 입력한 업체 정보는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장되며, 언제든 ‘체험 종료’로 지울 수 있습니다.</p>
+    </div>
+    <div class="onb-foot">
+      <button class="btn btn-primary" type="button" id="onbSubmit">업체 등록하고 체험 시작</button>
+      <button class="btn btn-ghost" type="button" id="onbCancel">취소</button>
+    </div>
+  </div>
+</div>
 
 <!-- ================= AI 고객센터 (셀러 본인용) ================= -->
 <button class="cs-fab" id="csFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="csPanel">
@@ -3186,6 +3406,524 @@ body.cs-lock{overflow:hidden}
   }
 
   /* =========================================================
+     12. 내 업체 등록 · 체험 온보딩 (dapssak.v4.storeProfile)
+     ========================================================= */
+  var KEY_PROFILE = 'dapssak.v4.storeProfile';
+  var MODE_ORDER = ['auto', 'confirm'];
+  var MODES = {
+    auto: { id: 'auto', name: '완전 자동 등록 ON', short: '완전 자동 ON', desc: '규정 범위 안의 답변은 사장님 확인 없이 바로 등록되고, 케어 기록에 자동으로 누적됩니다.' },
+    confirm: { id: 'confirm', name: '1클릭 확인 후 등록', short: '1클릭 확인', desc: '생성된 답변 A/B를 보고 ‘1클릭 승인’을 누르면 등록됩니다.' }
+  };
+
+  /* 업체 주력 성향별로 실제 받을 법한 신규 리뷰·문의 1건 */
+  var SIM_CASES = {
+    living: {
+      item: '3단 수납 트레이',
+      return: '수납 트레이 받아서 한 번 닦아봤는데 자리보다 커서 반품할게요. 무료반품 맞죠?',
+      review1: '트레이 모서리가 눌린 채로 왔어요. 포장도 엉망이었고요. 별점 1점.',
+      damage: '박스가 찌그러져 왔고 트레이 한쪽이 깨져 있어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '지금 답변 안 하면 커뮤니티에 사진 올릴 거예요. 환불 언제 해줄 건가요?',
+      hold: '정산이 계속 보류라고 뜨는데 왜 입금이 안 되나요? 소비자원에 신고할게요.'
+    },
+    food: {
+      item: '무농약 사과 5kg',
+      return: '한 박스 먹어봤는데 너무 시어서 반품할게요. 남은 것도 같이 보내면 되죠?',
+      review1: '사과가 다 물러서 왔어요. 이걸 어떻게 먹으라는 건가요. 별점 1점.',
+      damage: '박스 열었더니 밑에 사과가 터져 있고 곰팡이도 있어요. 사진 첨부합니다.',
+      talk: '변질된 거 환불 안 해주면 소비자원에 신고할 거예요. 지금 바로 답 주세요.',
+      hold: '건기식 정산이 왜 보류인가요? 가품 의심이라니 말이 되나요.'
+    },
+    beauty: {
+      item: '수분 세럼 30ml',
+      return: '세럼 한 번 써봤는데 제 피부에 안 맞아서 반품할게요. 씰은 뜯었어요.',
+      review1: '세럼 바르고 다음 날 얼굴이 빨개졌어요. 별점 1점.',
+      damage: '뚜껑이 깨져서 왔고 내용물이 다 새요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '트러블 났는데 환불 안 해주면 커뮤니티에 다 올릴 거예요.',
+      hold: '화장품 정산 보류가 가품 의심이라니요? 정품 인증서 있습니다. 소명해 주세요.'
+    },
+    digital: {
+      item: '무선 이어폰',
+      return: '이어폰 개봉만 했는데 귀에 안 맞아서 반품할게요. 구성품은 다 있어요.',
+      review1: '이어폰 한쪽에서만 소리가 나요. 별점 1점.',
+      damage: '충전 케이스에 흠집이 있고 전원이 안 켜져요. 작동 영상 첨부합니다.',
+      talk: '초기 불량인데 교환 안 해주면 소비자원에 신고할 거예요.',
+      hold: '이어폰 정산이 보류됐는데 가품이라고요? 시리얼 확인해 보세요.'
+    },
+    fashion: {
+      item: '오버핏 맨투맨',
+      return: '한 번 입어봤는데 핏이 별로예요. 택은 뗐고 세탁은 안 했어요. 반품할게요.',
+      review1: '맨투맨 색이 사진이랑 너무 달라요. 실측도 안 맞고요. 별점 1점.',
+      damage: '봉제가 터진 채로 왔어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '반품 안 받아주면 리뷰 테러할 거예요. 지금 결정해 주세요.',
+      hold: '옷 정산이 왜 안 들어오나요? 반품 처리도 안 해주고요.'
+    },
+    knit: {
+      item: '울 혼방 니트',
+      return: '니트 입어보니 벌써 보풀이 올라오는데 반품될까요? 세탁은 안 했어요.',
+      review1: '니트에서 털이 엄청 나요. 불량 아닌가요? 별점 1점.',
+      damage: '니트 목 부분에 구멍이 있어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '보풀 때문에 환불 안 해주면 에이블리 고객센터에 신고할 거예요.',
+      hold: '니트 정산 보류 사유가 뭔가요? 연락도 없이 보류래서요.'
+    },
+    white: {
+      item: '화이트 아이보리 니트',
+      return: '한 번 입어봤는데 목선에 화장품이 묻었어요. 그래도 반품되나요?',
+      review1: '화이트 니트인데 목선에 화장품 묻은 자국이 있어요. 별점 1점.',
+      damage: '화이트인데 옆면에 회색 얼룩이 붙어 왔어요. 사진 첨부합니다.',
+      talk: '얼룩 있는 옷 보냈으면서 환불 안 해주면 다 올릴 거예요.',
+      hold: '정산이 왜 보류인가요? 얼룩 때문에 그런 건가요?'
+    },
+    denim: {
+      item: '생지 데님 팬츠',
+      return: '데님 입어봤는데 실측이랑 3cm나 차이나요. 이건 불량 아닌가요?',
+      review1: '데님 첫 세탁했더니 물이 완전히 빠져요. 불량 아닌가요? 별점 1점.',
+      damage: '데님 밑단 봉제가 터져서 왔어요. 교환해 주세요.',
+      talk: '물빠짐 불량인데 환불 안 해주면 커뮤니티에 올릴 거예요.',
+      hold: '데님 정산이 보류됐는데 이유를 알려주세요. 반품도 안 했는데요.'
+    },
+    outer: {
+      item: '울 코트',
+      return: '코트 한 번 입어봤는데 어깨가 커서 반품할게요. 택은 붙어 있어요.',
+      review1: '코트 단추 색이 사진과 달라요. 별점 1점.',
+      damage: '코트 안감이 찢어진 채로 왔어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '이 코트 반품 안 받아주면 소비자원에 신고할 거예요.',
+      hold: '부피 상품 반품비가 왜 이렇게 많이 나오나요? 정산도 보류래서요.'
+    },
+    shoes: {
+      item: '스니커즈',
+      return: '신발 실내에서 신어봤는데 발이 아파서 반품할게요. 박스는 뜯었어요.',
+      review1: '신발 밑창에 오염이 있어서 왔어요. 별점 1점.',
+      damage: '신발 박스에 송장이 붙어 와서 박스가 찢어졌어요. 교환해 주세요.',
+      talk: '더스트백 없는 거 환불 안 해주면 신고할 거예요.',
+      hold: '신발 정산이 보류인데 가품 의심이라고요? 매입처 자료 드릴게요.'
+    },
+    furniture: {
+      item: '원목 3단 책장',
+      return: '책장 조립 다 했는데 방이랑 안 맞아서 반품할게요. 회수비는 얼마인가요?',
+      review1: '조립했는데 나사 구멍이 안 맞아요. 별점 1점.',
+      damage: '상판 모서리가 깨져서 왔어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '조립 전인데 반품 안 된다고요? 소비자원에 신고할게요.',
+      hold: '설치 기사님이 벽을 긁고 갔는데 배상도 없고 정산은 보류래요.'
+    },
+    bedding: {
+      item: '호텔식 이불 세트',
+      return: '이불 세탁했더니 보풀이 생겼어요. 반품 가능한가요?',
+      review1: '이불에서 냄새가 나요. 세탁해도 안 없어져요. 별점 1점.',
+      damage: '이불 커버에 구멍이 있어서 왔어요. 교환해 주세요.',
+      talk: '세탁했다고 반품 안 된다는 거예요? 신고할 거예요.',
+      hold: '침구 정산이 보류인데 이유가 뭔가요? 반품도 없었는데요.'
+    },
+    lighting: {
+      item: 'LED 스탠드',
+      return: '스탠드 설치했는데 밝기가 마음에 안 들어서 반품할게요.',
+      review1: '스탠드 불빛이 한쪽만 들어와요. 별점 1점.',
+      damage: '전원을 켜도 불이 안 들어와요. 작동 영상 첨부합니다. 교환해 주세요.',
+      talk: '설치했더니 반품 안 된다고요? 환불 안 하면 신고할게요.',
+      hold: '조명 정산 보류 사유를 알려주세요. 초기 불량이었는데요.'
+    },
+    kitchen: {
+      item: '스테인리스 냄비 세트',
+      return: '냄비 한 번 씻어서 써봤는데 크기가 안 맞아서 반품할게요.',
+      review1: '냄비 코팅이 벗겨져 있어요. 별점 1점.',
+      damage: '냄비 뚜껑이 깨져서 왔어요. 사진 첨부합니다. 교환해 주세요.',
+      talk: '파손된 냄비 교환 안 해주면 소비자원에 신고할 거예요.',
+      hold: '주방용품 정산이 왜 보류인가요? 반품 요청도 없었는데요.'
+    }
+  };
+  var SIM_SITUATIONS = ['return', 'review1', 'damage', 'talk', 'hold'];
+
+  var onb = { platforms: [], cat: 'living', mode: 'auto' };
+  var sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+  var sbResetArmed = false;
+
+  function readProfile() {
+    try {
+      var raw = localStorage.getItem(KEY_PROFILE);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object' || !o.store) return null;
+      var plats = Array.isArray(o.platforms) ? o.platforms.filter(function (id) { return !!PLATFORMS[id]; }) : [];
+      if (!plats.length && PLATFORMS[o.platform]) plats = [o.platform];
+      if (!plats.length) plats = ['smartstore'];
+      return {
+        store: String(o.store).slice(0, 20),
+        platforms: plats,
+        platform: PLATFORMS[o.platform] ? o.platform : plats[0],
+        cat: CATS[o.cat] ? o.cat : 'living',
+        returnFee: Math.max(0, Math.min(50000, num(o.returnFee, 6000))),
+        cs: typeof o.cs === 'string' ? o.cs : '',
+        tone: TONES[o.tone] ? o.tone : 'warm',
+        policy: typeof o.policy === 'string' ? o.policy : '',
+        mode: o.mode === 'confirm' ? 'confirm' : 'auto',
+        simIdx: typeof o.simIdx === 'number' ? o.simIdx : -1,
+        ts: o.ts || Date.now()
+      };
+    } catch (e) { return null; }
+  }
+
+  function writeProfile(p) {
+    p.ts = Date.now();
+    try { localStorage.setItem(KEY_PROFILE, JSON.stringify(p)); } catch (e) {}
+    return p;
+  }
+
+  /* 고른 상품 성향을 다룰 수 있는 플랫폼을 대표로 (성향과 플랫폼이 어긋나지 않게) */
+  function platformForCat(cat, list) {
+    var ids = (list && list.length ? list : PLATFORM_ORDER).filter(function (id) { return !!PLATFORMS[id]; });
+    for (var i = 0; i < ids.length; i++) { if (catsOf(ids[i]).indexOf(cat) >= 0) return ids[i]; }
+    for (var j = 0; j < PLATFORM_ORDER.length; j++) { if (catsOf(PLATFORM_ORDER[j]).indexOf(cat) >= 0) return PLATFORM_ORDER[j]; }
+    return ids[0] || 'smartstore';
+  }
+
+  function applyProfile(p) {
+    state.platform = platformForCat(p.cat, p.platforms);
+    state.cat = p.cat;
+    state.catManual = true;
+    state.tone = p.tone;
+    var s = readSettings();
+    var merged = {
+      store: p.store, returnFee: p.returnFee, unitPrice: s.unitPrice, coupon: s.coupon,
+      cs: p.cs, policy: p.policy || s.policy
+    };
+    try { localStorage.setItem(KEY_SET, JSON.stringify(merged)); } catch (e) {}
+    applySettings(merged);
+    renderPlatforms(); renderCats(); renderSituation(); renderExamples();
+  }
+
+  function renderStore() {
+    var p = readProfile();
+    var card = $('#onbCard'), bar = $('#storeBar'), simCard = $('#simCard'), heroBtn = $('#heroOnbBtn');
+    if (!p) {
+      if (card) card.hidden = false;
+      if (bar) bar.hidden = true;
+      if (simCard) simCard.hidden = true;
+      if (heroBtn) heroBtn.textContent = '🏪 내 업체 등록하고 바로 체험하기';
+      return;
+    }
+    if (card) card.hidden = true;
+    if (bar) bar.hidden = false;
+    if (simCard) simCard.hidden = false;
+    if (heroBtn) heroBtn.textContent = '🏪 ' + p.store + ' · 업체 설정';
+    var M = MODES[p.mode] || MODES.auto;
+    $('#sbName').textContent = p.store;
+    var mEl = $('#sbMode');
+    mEl.textContent = M.short;
+    mEl.className = 'sb-mode ' + p.mode;
+    var P = PLATFORMS[p.platform] || PLATFORMS.smartstore;
+    var C = CATS[p.cat] || CATS.living;
+    $('#sbMeta').textContent = P.short + ' · ' + C.emoji + ' ' + C.name + ' · 왕복 ' + won(p.returnFee) + '원' + (p.cs ? ' · ' + p.cs : '');
+    $('#sbToggle').textContent = p.mode === 'auto' ? '→ 1클릭 확인으로' : '→ 완전 자동으로';
+    $('#sbReset').textContent = sbResetArmed ? '한 번 더 누르면 종료' : '체험 종료';
+    $('#simSub').textContent = p.store + ' · ' + P.short + ' · ' + C.name + ' 기준으로 1건이 도착합니다';
+  }
+
+  function renderSim() {
+    var p = readProfile();
+    var box = $('#simInbox'), badge = $('#simBadge'), btn = $('#simBtn');
+    if (!box) return;
+    if (!p) { box.innerHTML = ''; if (badge) { badge.textContent = '대기'; badge.className = 'sim-badge'; } return; }
+    var M = MODES[p.mode] || MODES.auto;
+    if (sim.phase === 'idle' || !sim.text) {
+      box.innerHTML = '';
+      badge.textContent = '대기';
+      badge.className = 'sim-badge';
+      btn.textContent = '📩 새 리뷰·문의 1건 들어온 척 테스트';
+      btn.disabled = false;
+      return;
+    }
+    var P = PLATFORMS[sim.plat] || PLATFORMS[p.platform] || PLATFORMS.smartstore;
+    var S = SITUATIONS[sim.sit] || SITUATIONS.return;
+    var isReview = sim.sit === 'review1';
+    var html = '<div class="sim-msg"><div class="sim-msg-top"><span class="pmark" style="background:' + P.accent + '">' + P.mark + '</span><b>' + esc(P.short) + ' · ' + (isReview ? '새 리뷰' : '새 문의') + '</b><span class="sim-time">방금 도착</span></div>' +
+      (isReview ? '<div class="sim-stars" aria-label="별점 1점">★☆☆☆☆</div>' : '') +
+      '<p>' + esc(sim.text) + '</p></div>';
+
+    if (sim.phase === 'receiving') {
+      html += '<div class="sim-flow recv"><b>수신 중…</b> 접수 직후 자동 분석을 시작합니다.</div>';
+    } else if (sim.phase === 'auto-done') {
+      var rec = sim.recId ? findRec(sim.recId) : null;
+      html += '<div class="sim-flow auto"><b>✅ 규정 범위 내 자동 답변 처리 완료</b> <span style="font-weight:700">(시뮬레이션)</span>' +
+        '<div class="sim-lines">' +
+        '<span>· ' + esc(P.short) + ' 규정 · ' + esc(S.name) + ' 기준으로 <b>안 A(달래기)·안 B(규정 근거)</b>를 만들고 안 A를 등록했습니다.</span>' +
+        '<span>· 사장님이 고른 <b>' + esc(M.name) + '</b> 상태라 확인 없이 처리했고, 왕복 반품배송비 ' + won(p.returnFee) + '원 선 안에서만 답했습니다.</span>' +
+        '<span>· 케어 기록 자동 누적 +1건' + (rec ? ' · 지킨 금액 ' + won(rec.amount) + '원' : '') + '</span>' +
+        '</div></div>';
+      badge.textContent = '자동 등록 완료';
+      badge.className = 'sim-badge done';
+    } else if (sim.phase === 'pending') {
+      var recP = sim.recId ? findRec(sim.recId) : null;
+      html += '<div class="sim-flow wait"><b>⏳ 사장님 확인 대기 1건</b>' +
+        '<div class="sim-lines">' +
+        '<span>· ' + esc(P.short) + ' · ' + esc(S.name) + ' 기준으로 <b>답변 A/B와 셀러 행동 가이드</b>를 만들었습니다.</span>' +
+        '<span>· 1클릭 확인 모드라 자동 등록하지 않고 대기 중입니다.' + (recP ? (recP.amount > 0 ? ' 예상 지킨 금액 ' + won(recP.amount) + '원.' : ' 이 건은 현금이 아니라 평점·노출이 걸린 건입니다.') : '') + '</span>' +
+        '</div><div class="sim-approve"><button class="btn btn-success" type="button" id="simApprove">✅ 1클릭 승인 등록</button><button class="mini" type="button" id="simAdjust">답변 다시 보기</button></div></div>';
+      badge.textContent = '확인 대기';
+      badge.className = 'sim-badge wait';
+    } else if (sim.phase === 'confirmed') {
+      var recC = sim.recId ? findRec(sim.recId) : null;
+      html += '<div class="sim-flow auto"><b>✅ 1클릭 승인 등록 완료</b><div class="sim-lines">' +
+        '<span>· 안 A를 ' + esc(P.short) + ' 판매자센터에 등록한 것으로 처리했습니다(시뮬레이션).</span>' +
+        '<span>· 케어 기록 +1건' + (recC ? ' · 지킨 금액 ' + won(recC.amount) + '원' : '') + '</span></div></div>';
+      badge.textContent = '등록 완료';
+      badge.className = 'sim-badge done';
+    }
+    box.innerHTML = html;
+    btn.textContent = '📩 다음 리뷰·문의 1건 테스트';
+    btn.disabled = sim.phase === 'receiving';
+  }
+
+  function findRec(id) {
+    var recs = readRecords();
+    for (var i = 0; i < recs.length; i++) { if (recs[i].id === id) return recs[i]; }
+    return null;
+  }
+
+  function setDefended(id) {
+    var recs = readRecords(), hit = null;
+    for (var i = 0; i < recs.length; i++) { if (recs[i].id === id) { hit = recs[i]; break; } }
+    if (!hit || hit.defended) return false;
+    hit.defended = true;
+    writeRecords(recs);
+    renderRecords();
+    if (state.current === id) updateDefendBtn();
+    return true;
+  }
+
+  function runSim() {
+    var p = readProfile();
+    if (!p) { openOnb(); return; }
+    if (sim.phase === 'receiving') return;
+    sim.idx = (sim.idx + 1) % SIM_SITUATIONS.length;
+    var sit = SIM_SITUATIONS[sim.idx];
+    var cases = SIM_CASES[p.cat] || SIM_CASES.living;
+    var text = cases[sit] || cases.return;
+    var plat = platformForCat(p.cat, p.platforms);
+    // 체험기 조건을 등록한 업체에 맞춤
+    state.platform = plat;
+    state.cat = p.cat;
+    state.catManual = true;
+    state.situation = sit;
+    state.tone = p.tone;
+    $('#inquiry').value = text;
+    $('#counter').textContent = text.length + ' / 700';
+    renderPlatforms(); renderCats(); renderSituation(); renderExamples();
+    sim.text = text; sim.plat = plat; sim.sit = sit; sim.recId = null; sim.phase = 'receiving';
+    renderSim();
+    var lab = document.getElementById('lab');
+    if (lab && window.innerWidth < 1000) lab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () {
+      if (sim.phase !== 'receiving') return;
+      generate();
+      setTimeout(simAfterGenerate, 1450);
+    }, 650);
+  }
+
+  function simAfterGenerate() {
+    if (sim.phase !== 'receiving') return;
+    var p = readProfile();
+    if (!p) return;
+    if (!state.current) { sim.phase = 'idle'; renderSim(); return; }
+    sim.recId = state.current;
+    if (p.mode === 'auto') {
+      setDefended(sim.recId);
+      sim.phase = 'auto-done';
+      renderSim();
+      toast('완전 자동 등록 ON · 규정 범위 안에서 답변 등록 완료 (시뮬레이션)');
+    } else {
+      sim.phase = 'pending';
+      renderSim();
+      toast('1클릭 확인 모드 · 사장님 확인 대기 1건이 쌓였어요');
+    }
+  }
+
+  function simApprove() {
+    var p = readProfile();
+    if (!p || !sim.recId) return;
+    setDefended(sim.recId);
+    sim.phase = 'confirmed';
+    renderSim();
+    toast('✅ 1클릭 승인 등록 완료 · 케어 기록에 반영');
+  }
+
+  function toggleMode() {
+    var p = readProfile();
+    if (!p) return;
+    p.mode = p.mode === 'auto' ? 'confirm' : 'auto';
+    writeProfile(p);
+    renderStore();
+    renderSim();
+    toast('자동 응답 모드 변경 · ' + MODES[p.mode].name);
+  }
+
+  function clearProfile() {
+    var btn = $('#sbReset');
+    if (!sbResetArmed) {
+      sbResetArmed = true;
+      if (btn) btn.textContent = '한 번 더 누르면 종료';
+      setTimeout(function () {
+        sbResetArmed = false;
+        if (readProfile() && btn) btn.textContent = '체험 종료';
+      }, 3200);
+      return;
+    }
+    sbResetArmed = false;
+    try { localStorage.removeItem(KEY_PROFILE); } catch (e) {}
+    sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+    renderStore();
+    renderSim();
+    toast('업체 체험 등록을 해제했어요 · 케어 기록은 그대로 남습니다');
+  }
+
+  function syncProfileFromSettings() {
+    var p = readProfile();
+    if (!p) return;
+    var s = getSettings();
+    var changed = false;
+    if (s.store && s.store !== p.store) { p.store = s.store.slice(0, 20); changed = true; }
+    if (s.returnFee !== p.returnFee) { p.returnFee = s.returnFee; changed = true; }
+    if (s.cs !== p.cs) { p.cs = s.cs; changed = true; }
+    if (s.policy && s.policy !== p.policy) { p.policy = s.policy; changed = true; }
+    if (changed) { writeProfile(p); renderStore(); }
+  }
+
+  function openOnb() {
+    var p = readProfile();
+    var s = getSettings();
+    onb.platforms = p ? p.platforms.slice() : [state.platform];
+    onb.cat = p ? p.cat : state.cat;
+    onb.mode = p ? p.mode : 'auto';
+    $('#onbStore').value = p ? p.store : (s.store && s.store !== '우리 스토어' && s.store !== '달빛스토어' ? s.store : '');
+    $('#onbFee').value = p ? p.returnFee : s.returnFee;
+    $('#onbCs').value = p ? p.cs : (s.cs && s.cs !== '서울 성동구 성수이로 00 · 010-0000-0000' ? s.cs : '');
+    $('#onbTone').value = p ? p.tone : state.tone;
+    $('#onbErr').hidden = true;
+    renderOnbForm();
+    $('#onbScrim').hidden = false;
+    document.body.classList.add('onb-lock');
+    setTimeout(function () { $('#onbStore').focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeOnb() {
+    $('#onbScrim').hidden = true;
+    document.body.classList.remove('onb-lock');
+  }
+
+  function renderOnbForm() {
+    $('#onbPlats').innerHTML = PLATFORM_ORDER.map(function (id) {
+      var P = PLATFORMS[id], on = onb.platforms.indexOf(id) >= 0;
+      return '<button type="button" class="onb-plat' + (on ? ' on' : '') + '" data-op="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="pmark" style="background:' + P.accent + '">' + P.mark + '</span>' + esc(P.short) + '</button>';
+    }).join('');
+    var ids = ['living', 'food', 'beauty', 'digital', 'fashion', 'knit', 'white', 'denim', 'outer', 'shoes', 'furniture', 'bedding', 'lighting', 'kitchen'];
+    $('#onbCats').innerHTML = ids.map(function (id) {
+      var C = CATS[id], on = onb.cat === id;
+      return '<button type="button" class="onb-cat' + (on ? ' on' : '') + '" data-oc="' + id + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" title="' + esc(C.name + ' · ' + C.desc) + '">' +
+        '<span class="ce" aria-hidden="true">' + C.emoji + '</span>' + esc(C.name) + '</button>';
+    }).join('');
+    var C0 = CATS[onb.cat] || CATS.living;
+    var runPlat = platformForCat(onb.cat, onb.platforms);
+    $('#onbCatNote').innerHTML = '<b>' + C0.emoji + ' ' + esc(C0.name) + '</b> · ' + esc(C0.desc) +
+      '<span style="display:block;margin-top:2px;color:#94a3b8">체험 플랫폼: ' + esc(PLATFORMS[runPlat].short) +
+      (onb.platforms.indexOf(runPlat) < 0 ? ' · 선택한 성향을 다룰 수 있는 플랫폼이라 등록 시 함께 추가됩니다' : '') + '</span>';
+    $('#onbModes').innerHTML = MODE_ORDER.map(function (id) {
+      var M = MODES[id], on = onb.mode === id;
+      return '<label class="onb-mode"><input type="radio" name="onbMode" value="' + id + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="om-mark" aria-hidden="true"></span><span><strong>' + esc(M.name) + (id === 'auto' ? '<span class="om-tag">시뮬레이션</span>' : '') + '</strong><small>' + esc(M.desc) + '</small></span></label>';
+    }).join('');
+  }
+
+  function submitOnb() {
+    var store = ($('#onbStore').value || '').trim().slice(0, 20);
+    var err = $('#onbErr');
+    function fail(msg, el) {
+      err.textContent = msg;
+      err.hidden = false;
+      if (el) { shake(el); if (el.focus) el.focus({ preventScroll: true }); }
+    }
+    if (!store) { fail('업체명(스토어명)을 먼저 입력해 주세요', $('#onbStore')); return; }
+    if (!onb.platforms.length) { fail('주력 플랫폼을 1개 이상 골라 주세요', $('#onbPlats')); return; }
+    if (!CATS[onb.cat]) { fail('주력 상품 성향을 골라 주세요', $('#onbCats')); return; }
+    var s = readSettings();
+    var plats = onb.platforms.slice();
+    var runPlat = platformForCat(onb.cat, plats);
+    if (plats.indexOf(runPlat) < 0) plats.push(runPlat);
+    var p = {
+      store: store,
+      platforms: plats,
+      platform: runPlat,
+      cat: onb.cat,
+      returnFee: Math.max(0, Math.min(50000, num($('#onbFee').value, 6000))),
+      cs: ($('#onbCs').value || '').trim().slice(0, 60),
+      tone: TONES[$('#onbTone').value] ? $('#onbTone').value : 'warm',
+      policy: s.policy,
+      mode: onb.mode === 'confirm' ? 'confirm' : 'auto',
+      simIdx: -1
+    };
+    writeProfile(p);
+    sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+    applyProfile(p);
+    renderStore();
+    renderSim();
+    closeOnb();
+    toast('🏪 ' + store + ' 등록 완료 · ' + MODES[p.mode].short + '로 체험을 시작합니다');
+    var lab = document.getElementById('lab');
+    if (lab) setTimeout(function () { lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  }
+
+  function initStore() {
+    var sel = $('#onbTone');
+    if (sel) {
+      sel.innerHTML = TONE_ORDER.map(function (id) {
+        return '<option value="' + id + '">' + esc(TONES[id].emoji + ' ' + TONES[id].name) + '</option>';
+      }).join('');
+    }
+    $('#onbPlats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-op]');
+      if (!b) return;
+      var id = b.getAttribute('data-op');
+      var i = onb.platforms.indexOf(id);
+      if (i >= 0) { if (onb.platforms.length === 1) { toast('주력 플랫폼은 1개 이상 필요해요'); return; } onb.platforms.splice(i, 1); }
+      else onb.platforms.push(id);
+      renderOnbForm();
+    });
+    $('#onbCats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-oc]');
+      if (!b) return;
+      onb.cat = b.getAttribute('data-oc');
+      renderOnbForm();
+    });
+    $('#onbModes').addEventListener('change', function (e) {
+      if (e.target.name === 'onbMode') onb.mode = e.target.value === 'confirm' ? 'confirm' : 'auto';
+    });
+    $('#onbSubmit').addEventListener('click', submitOnb);
+    $('#onbClose').addEventListener('click', closeOnb);
+    $('#onbCancel').addEventListener('click', closeOnb);
+    $('#onbScrim').addEventListener('click', function (e) { if (e.target === this) closeOnb(); });
+    ['onbStart', 'heroOnbBtn', 'sbEdit'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', openOnb);
+    });
+    $('#sbToggle').addEventListener('click', toggleMode);
+    $('#sbReset').addEventListener('click', clearProfile);
+    $('#simBtn').addEventListener('click', runSim);
+    $('#simInbox').addEventListener('click', function (e) {
+      if (e.target.closest('#simApprove')) { simApprove(); return; }
+      if (e.target.closest('#simAdjust')) {
+        var out = $('#outResult');
+        if (out && !out.hidden) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else toast('답변을 먼저 생성해 주세요');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#onbScrim').hidden) closeOnb();
+    });
+    var p = readProfile();
+    if (p) { applyProfile(p); }
+    renderStore();
+    renderSim();
+  }
+
+  /* =========================================================
      11. wiring
      ========================================================= */
   function selectPlatform(id, scroll) {
@@ -3219,6 +3957,7 @@ body.cs-lock{overflow:hidden}
     renderExamples();
     renderRecords();
     $('#counter').textContent = '0 / 700';
+    initStore();
 
     // settings panel
     $('#setToggle').addEventListener('click', function () {
@@ -3232,7 +3971,7 @@ body.cs-lock{overflow:hidden}
     // settings inputs
     ['storeName', 'returnFee', 'unitPrice', 'coupon', 'csInfo', 'policyNote'].forEach(function (id) {
       var el = document.getElementById(id);
-      el.addEventListener('change', function () { saveSettings(true); refreshLive(); });
+      el.addEventListener('change', function () { saveSettings(true); syncProfileFromSettings(); refreshLive(); });
       el.addEventListener('blur', function () { saveSettings(true); });
     });
     $$('#policyPresets .mini').forEach(function (b) {
