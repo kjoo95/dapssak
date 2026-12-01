@@ -2404,10 +2404,8 @@ body.onb-lock{overflow:hidden}
       if (amount > 0) items.push({ label: label, amount: Math.round(amount), note: note || '' });
     }
     if (c.situation === 'return') {
-      if (c.fault === 'seller') {
-        /* 판매자 귀책 건 — 고객에게 청구되는 배송비는 0원 */
-      } else if (c.fault === 'unclear') {
-        add('왕복 반품 배송비 (단순변심 확정 시)', fee);
+      if (c.fault) {
+        /* 판매자 귀책·귀책 미확정 건 — 검수 전에는 배송비 청구액을 추정치에도 넣지 않는다 */
       } else {
         add('왕복 반품 배송비 (구매자 귀책)', fee);
       }
