@@ -6,6 +6,15 @@
 <title>답싹(Dapssak) — 6개 플랫폼 클레임·규정 방어 매니저</title>
 <meta name="description" content="스마트스토어·쿠팡·지그재그·에이블리·오늘의집·네이버 톡톡까지 6개 플랫폼의 실제 반품·페널티 규정을 반영한 무설치 클레임 방어 매니저. 고객 문의를 붙여넣으면 달래는 답변, 규정 근거 답변, 셀러 행동 가이드가 3초 만에 나옵니다.">
 <meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="답싹">
+<meta name="application-name" content="답싹">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
 :root{
   --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-200:#c7d2fe; --indigo-300:#a5b4fc;
@@ -237,6 +246,16 @@ button,input,textarea,select{font-family:inherit}
 .plat:hover{border-color:var(--indigo-200);background:#fcfcff}
 .plat.on{border-color:var(--indigo-300);background:var(--indigo-50);color:var(--indigo-700);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
 
+/* product category (상품 성향) */
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;transition:.14s;line-height:1.25;white-space:nowrap}
+.cat:hover{border-color:var(--indigo-200);background:#fcfcff;color:var(--indigo-700)}
+.cat.on{border-color:var(--indigo-300);background:var(--indigo-50);color:var(--indigo-700);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.cat .ce{font-size:12px;line-height:1}
+.catnote{font-size:11px;color:var(--muted);line-height:1.55;margin:8px 0 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.catnote b{color:var(--indigo-700);font-weight:800}
+.catnote .cz{display:block;font-size:10.5px;color:#94a3b8;margin-top:2px}
+
 /* situation / tone picks */
 .picks{display:grid;gap:6px}
 .pick{position:relative;display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;transition:.14s}
@@ -287,6 +306,7 @@ button,input,textarea,select{font-family:inherit}
 .kw{background:var(--indigo-50);color:var(--indigo-700);border-radius:6px;padding:3px 7px;font-weight:800}
 .kw.star{background:#fffbeb;color:var(--amber-2)}
 .kw.ro{background:#f1f5f9;color:#475569}
+.kw.catkw{background:#ecfdf5;color:#0f766e;border:1px solid #a7f3d0}
 .meta .time{margin-left:auto;color:var(--muted);font-weight:700}
 .ans{border:1px solid var(--line);border-left:3px solid var(--indigo-500);border-radius:12px;padding:13px 14px 11px;background:#fff;box-shadow:var(--shadow-sm)}
 .ans.b{border-left-color:var(--amber)}
@@ -364,6 +384,7 @@ button,input,textarea,select{font-family:inherit}
 .rec-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px}
 .rec-top .rplat{font-weight:800;color:var(--indigo-700);background:var(--indigo-50);border-radius:5px;padding:2px 6px}
 .rec-top .rsit{font-weight:800;color:#475569;background:#f1f5f9;border-radius:5px;padding:2px 6px}
+.rec-top .rcat{font-weight:800;color:#0f766e;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:5px;padding:2px 6px}
 .rec-top .rdate{color:var(--muted);margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .rec-snip{font-size:12px;color:var(--ink-2);margin:6px 0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rec-bot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -425,6 +446,63 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 .foot .links a{text-decoration:none}
 .foot .links a:hover{color:var(--indigo-600)}
 
+/* ---------- AI 고객센터 위젯 ---------- */
+.cs-fab{position:fixed;right:20px;bottom:22px;z-index:110;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:999px;border:1px solid #1e3b2f;background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 18px 34px -16px rgba(6,52,36,.75);transition:transform .18s,opacity .2s,box-shadow .18s}
+.cs-fab:hover{transform:translateY(-2px);box-shadow:0 22px 38px -16px rgba(6,52,36,.85)}
+.cs-fab .ce{font-size:15px;line-height:1}
+.cs-fab.away{opacity:0;transform:translateY(16px) scale(.88);pointer-events:none}
+.cs-fab:focus-visible{outline:3px solid #a7f3d0;outline-offset:3px}
+.cs-scrim{position:fixed;inset:0;z-index:112;background:rgba(15,23,42,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:csfade .18s ease}
+.cs-panel{position:fixed;z-index:113;right:20px;bottom:88px;width:min(432px,calc(100vw - 40px));max-height:min(76vh,700px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 34px 70px -30px rgba(11,18,32,.5);overflow:hidden;animation:csrise .2s ease}
+@keyframes csrise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes csfade{from{opacity:0}to{opacity:1}}
+.cs-head{display:flex;align-items:flex-start;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff}
+.cs-head-t{flex:1;min-width:0}
+.cs-head strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.cs-head span{display:block;font-size:11px;color:#bbf7d0;margin-top:3px;font-weight:700}
+.cs-head span b{color:#fde047}
+.cs-close{flex:none;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.cs-close:hover{background:rgba(255,255,255,.2)}
+.cs-body{padding:16px;overflow:auto;display:grid;gap:12px;align-content:start}
+.cs-lead{font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.cs-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs-qbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;font-size:12px;font-weight:800;color:var(--ink-2);cursor:pointer;text-align:left;line-height:1.35;transition:.14s}
+.cs-qbtn:hover{border-color:#a7f3d0;background:#f0fdf4;color:#166534}
+.cs-qbtn .ce{font-size:14px;line-height:1}
+.cs-ask{display:grid;gap:7px}
+.cs-ask .textarea{min-height:66px;font-size:13.5px}
+.cs-note{font-size:11px;color:var(--muted);line-height:1.6;background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.cs-note b{color:var(--ink-2)}
+.cs-back{border:0;background:none;padding:0;font-size:11.5px;font-weight:800;color:#166534;cursor:pointer;justify-self:start}
+.cs-back:hover{text-decoration:underline}
+.cs-ans{border:1px solid #bbf7d0;background:linear-gradient(180deg,#f0fdf4,#ffffff);border-radius:13px;padding:13px 14px}
+.cs-badge{display:inline-block;font-size:10.5px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;border-radius:999px;padding:3px 8px}
+.cs-ans h4{font-size:13.8px;font-weight:800;margin:8px 0 8px;color:var(--ink);letter-spacing:-.02em;line-height:1.4}
+.cs-steps{margin:0;padding-left:16px;display:grid;gap:6px;font-size:12.3px;color:var(--ink-2);line-height:1.62}
+.cs-steps li{padding-left:2px}
+.cs-tip{margin-top:10px;font-size:11.5px;color:#166534;background:#dcfce7;border-radius:8px;padding:7px 9px;line-height:1.55}
+.cs-actions{display:flex;flex-wrap:wrap;gap:7px}
+.cs-actions .btn{padding:9px 13px;font-size:12.5px;border-radius:10px}
+.cs-form{display:grid;gap:10px}
+.cs-form .label{margin-bottom:4px}
+.cs-form .input,.cs-form .textarea{font-size:13.5px}
+.cs-form .btn{width:100%;padding:12px;font-size:13.5px}
+.cs-demo{font-size:10.5px;color:var(--muted);line-height:1.55}
+.cs-ticket{border:1.5px dashed #86efac;background:#f0fdf4;border-radius:13px;padding:14px;text-align:center}
+.cs-ticket small{display:block;font-size:11px;font-weight:800;color:#15803d;letter-spacing:.06em}
+.cs-ticket b{display:block;font-size:19px;font-weight:800;color:#14532d;letter-spacing:.02em;margin:5px 0 6px;font-family:var(--mono)}
+.cs-ticket p{font-size:11.5px;color:#166534;line-height:1.6}
+.cs-hist{display:grid;gap:7px}
+.cs-hist h5{font-size:11.5px;font-weight:800;color:var(--muted);margin:2px 0 0;letter-spacing:.02em}
+.cs-trow{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;background:#fff}
+.cs-trow .tno{font-family:var(--mono);font-weight:800;color:#166534;font-size:11px;flex:none}
+.cs-trow .tmeta{flex:1;min-width:0;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-trow .tstat{flex:none;font-size:10px;font-weight:800;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:2px 6px;white-space:nowrap}
+.cs-trow .tdel{border:0;background:none;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;padding:2px 4px}
+.cs-trow .tdel:hover{color:#b91c1c}
+.cs-empty{font-size:11.5px;color:var(--muted);border:1px dashed #cbd5e1;border-radius:10px;padding:11px;text-align:center;line-height:1.55}
+body.cs-lock{overflow:hidden}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#0b1220;color:#fff;padding:11px 17px;border-radius:11px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.24s;z-index:120;box-shadow:0 18px 36px -16px rgba(0,0,0,.6);max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -464,6 +542,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
   .picks.four{grid-template-columns:1fr}
 }
 @media (max-width:560px){
+  .cs-fab{right:14px;bottom:16px;width:50px;height:50px;padding:0;font-size:0;gap:0}
+  .cs-fab .ce{font-size:19px}
+  .cs-panel{left:8px;right:8px;bottom:0;width:auto;max-height:88vh;border-radius:20px 20px 0 0}
+  .cs-quick{grid-template-columns:1fr}
+  .cs-body{padding:14px}
   .modebar .right{display:none}
   .wrap{padding:0 16px}
   .hero h1{font-size:28px}
@@ -528,6 +611,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
         <h1>까다로운 클레임,<br><em>규정으로 막고 문장으로 풀어냅니다</em></h1>
         <p class="hero-sub">
           스마트스토어·쿠팡부터 지그재그·에이블리·오늘의집·톡톡까지 <b>6개 플랫폼의 실제 반품·페널티 규정</b>을 반영했습니다.
+          니트·화이트·데님·슈즈부터 식품·화장품·가전·조립가구·침구까지 <b>상품 성향 14종</b>에 맞춰 근거를 바꿔 드립니다.
           고객 문의를 붙여넣으면 <b>① 달래는 답변 ② 규정 근거 답변 ③ 셀러 행동 가이드</b>가 한 번에 나옵니다.
           복사해서 판매자센터에 붙여넣기만 하세요.
         </p>
@@ -705,7 +789,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       <div class="sec-head">
         <span class="eyebrow">CLAIM DEFENSE LAB</span>
         <h2>지금 받은 클레임으로 바로 테스트</h2>
-        <p>플랫폼 · 상황 · 톤을 고르고 문의를 붙여넣으세요. 실제로 동작하고, 결과는 이 브라우저에만 남습니다.</p>
+        <p>플랫폼 · 상품 성향 · 상황 · 톤을 고르고 문의를 붙여넣으세요. 같은 반품 요구도 니트·화장품·식품·가구에 따라 근거와 문장이 달라집니다.</p>
       </div>
 
       <div class="modebar">
@@ -775,13 +859,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
             <div class="step-head">
               <span class="step-num">1</span>
               <div>
-                <h3 id="s2">플랫폼 · 상황 · 톤</h3>
-                <p>규정과 말투를 고르면 생성 문장이 달라집니다</p>
+                <h3 id="s2">플랫폼 · 상품 성향 · 상황 · 톤</h3>
+                <p>플랫폼과 상품 성향을 고르면 근거와 문장이 달라집니다</p>
               </div>
             </div>
 
             <span class="label" id="platLabel">판매 플랫폼</span>
             <div class="plats" id="platBtns" role="group" aria-labelledby="platLabel"></div>
+
+            <span class="label" id="catLabel" style="margin-top:14px">상품 성향 <span class="opt" id="catOpt"></span></span>
+            <div class="cats" id="catChips" role="radiogroup" aria-labelledby="catLabel"></div>
+            <p class="catnote" id="catNote"></p>
 
             <span class="label" id="sitLabel">상황 유형</span>
             <div class="picks four" id="sitPicks" role="radiogroup" aria-labelledby="sitLabel"></div>
@@ -1070,7 +1158,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span> 답싹 <small>DAPSSAK</small></a>
-      <p>6개 플랫폼 셀러를 위한 클레임·규정 방어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.2 · © 2026 Dapssak<br>
+      <p>6개 플랫폼 셀러를 위한 클레임·규정 방어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.3 (상품 성향 14종) · © 2026 Dapssak<br>
       본 서비스는 법률 자문이 아닙니다. 인용한 플랫폼 정책은 2026년 12월 공개 자료 기준이며, 실제 처리 전 각 판매자센터 공지를 확인하세요.</p>
     </div>
     <div class="links">
@@ -1079,11 +1167,28 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       <a href="#platforms">플랫폼</a>
       <a href="#pricing">요금제</a>
       <a href="#faq">FAQ</a>
+      <a href="#" data-cs-open="1">고객센터</a>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= AI 고객센터 (셀러 본인용) ================= -->
+<button class="cs-fab" id="csFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="csPanel">
+  <span class="ce" aria-hidden="true">💬</span><span class="cs-fab-t">고객센터</span>
+</button>
+<div class="cs-scrim" id="csScrim" hidden></div>
+<aside class="cs-panel" id="csPanel" role="dialog" aria-modal="true" aria-labelledby="csTitle" hidden>
+  <div class="cs-head">
+    <div class="cs-head-t">
+      <strong id="csTitle">답싹 24시 AI 고객센터</strong>
+      <span>클레임 해결함 · 접수 이력 <b id="csHistCount">0</b>건</span>
+    </div>
+    <button class="cs-close" id="csClose" type="button" aria-label="고객센터 닫기">✕</button>
+  </div>
+  <div class="cs-body" id="csBody"></div>
+</aside>
 
 <script>
 (function () {
@@ -1342,6 +1447,210 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
   };
   var PLATFORM_ORDER = ['smartstore', 'coupang', 'zigzag', 'ably', 'ohou', 'talktalk'];
 
+  /* =========================================================
+     상품 성향(카테고리) — 플랫폼별로 다른 상품군을 자동 전환
+     ========================================================= */
+  var PLATFORM_GROUP = {
+    smartstore: 'general', coupang: 'general', talktalk: 'general',
+    zigzag: 'fashion', ably: 'fashion',
+    ohou: 'living'
+  };
+
+  var CAT_GROUPS = {
+    general: {
+      id: 'general', label: '종합몰',
+      hint: '쿠팡·스마트스토어·톡톡은 상품군이 다양해 성향을 직접 고릅니다',
+      opt: '(종합몰)',
+      ids: ['living', 'food', 'beauty', 'digital', 'fashion']
+    },
+    fashion: {
+      id: 'fashion', label: '의류 특화',
+      hint: '지그재그·에이블리는 의류 특화 성향으로 자동 전환됩니다',
+      opt: '(의류 특화 · 자동 전환)',
+      ids: ['knit', 'white', 'denim', 'outer', 'shoes']
+    },
+    living: {
+      id: 'living', label: '리빙 특화',
+      hint: '오늘의집은 리빙 특화 성향으로 자동 전환됩니다',
+      opt: '(리빙 특화 · 자동 전환)',
+      ids: ['furniture', 'bedding', 'lighting', 'kitchen']
+    }
+  };
+
+  var CATS = {
+    living: {
+      id: 'living', name: '생활·잡화', emoji: '🧺',
+      desc: '사용 흔적·구성품 누락이 반품 판정을 가릅니다',
+      proof: '개봉 전 구성품 전체와 사용 흔적(오염·스크래치) 부위를 촬영하고, 소모품은 잔여량까지 남기세요.',
+      A: '생활용품은 한 번 사용하시면 재판매가 어려워 단순변심 반품이 제한될 수 있습니다. 개봉만 하신 상태라면 구성품을 그대로 보관해 주시면 교환 또는 반품으로 접수해 드리겠습니다.',
+      B: '사용·소비로 상품 가치가 현저히 감소한 경우 청약철회 제한(전자상거래법 제17조 제2항 제2호). 내용 확인을 위한 포장 훼손은 제한 사유가 아님',
+      guide: '구성품 전수와 사용 흔적(오염·스크래치) 사진을 수거 전에 확보하고, 소모품은 잔여량을 함께 확인하세요.',
+      risk: '구성품 하나가 빠져도 반품이 거절될 수 있어, 출고 전 구성품 체크리스트를 남기는 편이 안전합니다.'
+    },
+    food: {
+      id: 'food', name: '식품·신선·건기식', emoji: '🥬',
+      desc: '신선도와 개봉 여부가 반품 가능성을 결정합니다',
+      proof: '제품 전체·유통기한 표기·변색이나 곰팡이 부위를 같은 조명에서 촬영하고, 냉장·냉동 상품은 수령 직후 포장 상태도 함께 남기세요.',
+      A: '신선식품은 개봉·보관으로 가치가 빠르게 떨어져 단순변심 반품이 제한됩니다. 다만 변질이나 이물이 확인되면 사진(제품 전체·유통기한·변색 부위)을 보내주시는 대로 교환·환불로 바로 처리하겠습니다.',
+      B: '개봉으로 단기간에 가치가 현저히 감소한 식품은 청약철회 제한(전자상거래법 제17조 제2항 제3호). 변질·이물은 판매자 귀책으로 교환·환불하며, 건기식은 섭취 시 반품 불가',
+      guide: '변질 주장은 유통기한·변색·포장 상태 사진으로 확인하고, 냉장·냉동 상품은 아이스박스 보관과 회수 시각을 문자로 남기세요.',
+      risk: '회수가 늦으면 폐기 손실이 판매자 몫이 됩니다. 냉장은 1~2일, 냉동은 2~3일 안에 회수 일정을 잡으세요.'
+    },
+    beauty: {
+      id: 'beauty', name: '뷰티·화장품', emoji: '💄',
+      desc: '씰·단상자 개봉 여부가 반품의 갈림길입니다',
+      proof: '씰·단상자 개봉 상태와 사용량, 트러블 부위를 촬영하고 구매내역·배송일을 함께 확인하세요.',
+      A: '씰이나 단상자를 개봉하신 화장품은 위생상 재판매가 어려워 반품이 제한됩니다. 사용 후 트러블이 있으시면 피부과 소견서와 사용 전·후 사진을 보내주시면 마켓 정책에 따라 교환·환불 절차를 안내드리겠습니다.',
+      B: '화장품은 씰·단상자 개봉으로 재화 가치가 현저히 감소해 청약철회 제한(전자상거래법 제17조 제2항 제3호). 트러블 주장은 피부과 소견서·구매내역 기준으로 마켓 심의',
+      guide: '씰 개봉 상태와 사용량 사진을 확보하고, 트러블 주장 시 소견서·진료 기록을 요청한 뒤 마켓 고객센터 정책을 확인하세요.',
+      risk: '전성분·사용기한 표기가 빠져 있으면 판매자 귀책이 되므로 라벨과 상세페이지를 함께 점검하세요.'
+    },
+    digital: {
+      id: 'digital', name: '가전·디지털', emoji: '🔌',
+      desc: '초기 불량인지 사용 중 고장인지가 쟁점입니다',
+      proof: '전원을 켜는 10초 작동 영상, 시리얼 라벨, 구성품 전수 사진을 한 번에 받아두세요.',
+      A: '초기 불량인지 확인하기 위해 전원을 켜는 10초 작동 영상과 시리얼·구성품 사진을 부탁드립니다. 확인되면 제조사 A/S 또는 신품 교환으로 처리하고, 불량 판정서가 있으면 왕복 배송비 없이 진행해 드리겠습니다.',
+      B: '초기 불량은 제조사 A/S·불량 판정서로 확인하고, 개봉·사용으로 가치가 감소한 경우 청약철회 제한(전자상거래법 제17조 제2항 제2호). 구성품 누락·시리얼 불일치는 판매자 귀책',
+      guide: '작동 영상·시리얼·구성품 사진을 받고 제조사 A/S 접수번호를 확보한 뒤, 교환과 수리 중 빠른 쪽으로 안내하세요.',
+      risk: '박스·본체·보증서의 시리얼이 다르면 판매자 귀책이 되니 출고 전 대조 기록을 남기세요.'
+    },
+    fashion: {
+      id: 'fashion', name: '패션·의류', emoji: '👕',
+      desc: '택·착용 흔적이 남으면 반품이 어렵습니다',
+      proof: '택·라벨 상태, 착용 흔적(목선·소매), 실측을 줄자와 함께 촬영해 두세요.',
+      A: '의류는 택·라벨이 붙어 있고 착용·세탁 흔적이 없는 상태여야 단순변심 반품이 가능합니다. 사진으로 상태를 확인한 뒤 교환 또는 반품으로 접수해 드리겠습니다.',
+      B: '택 제거·착용·세탁으로 상품 가치가 감소하면 청약철회 제한(전자상거래법 제17조 제2항 제2호·제3호). 색상·소재 차이와 1~3cm 실측 오차는 공정 범위',
+      guide: '수거 전 택·라벨과 오염·향수 냄새를 촬영하고, 상세페이지에 실측표와 색상 안내를 함께 표기하세요.',
+      risk: '실측표가 없으면 사이즈 클레임에서 근거를 세우기 어렵습니다. 측정 기준과 오차 범위를 먼저 적어두세요.'
+    },
+    knit: {
+      id: 'knit', name: '니트·울·여리핏', emoji: '🧶',
+      desc: '보풀·잡사·실밥은 불량이 아닌 공정 범위입니다',
+      proof: '착용 전 상태의 보풀·실밥·뜯김 부위를 확대 촬영하고, 세탁·착용 여부를 확인하세요.',
+      A: '니트는 제작 공정상 미세 잡사·보풀·실밥이 생길 수 있어 불량 사유로 보기 어렵습니다. 다만 착용 전 상태에서 뜯김이나 구멍이 확인되면 바로 교환해 드리고, 세탁·착용 후 변형은 반품이 제한됩니다.',
+      B: '잡사·보풀·실밥은 대량 생산 공정에서 생기는 범위로 불량 아님(에이블리·지그재그 불량 제외 기준). 세탁·착용 후 변형은 청약철회 제한(전자상거래법 제17조 제2항 제2호)',
+      guide: '착용 전 보풀·실밥 사진을 남기고, 소재와 세탁 주의(단독 손세탁·드라이) 문구를 상세페이지 상단에 노출하세요.',
+      risk: '보풀을 불량으로 오인한 클레임이 가장 잦습니다. 안내 문구가 없으면 교환으로 처리될 수 있습니다.'
+    },
+    white: {
+      id: 'white', name: '화이트·아이보리', emoji: '🤍',
+      desc: '시착 중 오염·향수 냄새가 반품을 막습니다',
+      proof: '목선·소매 오염과 향수 냄새 여부를 수거 전 같은 조명에서 촬영해 비교하세요.',
+      A: '화이트·아이보리 컬러는 시착 과정에서 화장품·목선 오염이나 향수 냄새가 남으면 재판매가 어려워 반품이 제한되거나 세탁비가 차감될 수 있습니다. 수거 전 상태 사진을 한 장 보내주시면 부분환불로 도와드릴 수 있어요.',
+      B: '시착 중 화장품·목선 오염·향수 냄새로 상품 가치가 훼손되면 청약철회 제한 또는 세탁비 차감(전자상거래법 제17조 제2항 제2호)',
+      guide: '목선·소매 오염과 향수 냄새를 수거 전에 촬영하고, 검수 사진을 같은 조명에서 남겨 비교 근거로 쓰세요.',
+      risk: '오염 사진이 없으면 착용 흔적을 입증하기 어려워 반품을 받아들여야 할 수 있습니다.'
+    },
+    denim: {
+      id: 'denim', name: '데님·염색의류', emoji: '👖',
+      desc: '물빠짐·워싱 편차는 소재 특성입니다',
+      proof: '첫 세탁 전후 색상과 워싱 편차, 실측을 촬영하고 봉제 불량 부위를 확대해 남기세요.',
+      A: '데님은 생지·워싱 특성상 첫 세탁에서 물빠짐이 생길 수 있고, 개체별로 워싱 농도가 조금씩 다릅니다. 실측도 1~3cm 차이가 날 수 있어 불량으로 보기 어렵지만, 봉제 불량이나 찢김은 바로 교환해 드리겠습니다.',
+      B: '초도 물빠짐과 개체별 워싱 차이는 소재 특성, 1~3cm 실측 오차는 공정 범위로 불량 아님. 봉제 불량·찢김은 교환 대상',
+      guide: '"첫 세탁은 단독 세탁" 안내를 상세페이지와 동봉 카드에 넣고, 워싱 편차 사진을 미리 게시해 두세요.',
+      risk: '물빠짐을 불량으로 접수하면 판매자 부담이 됩니다. 세탁 안내 문구가 근거가 됩니다.'
+    },
+    outer: {
+      id: 'outer', name: '아우터·원피스', emoji: '🧥',
+      desc: '부자재·착용 흔적과 부피 반품비를 함께 봅니다',
+      proof: '단추·지퍼·안감 상태와 착용 흔적을 촬영하고, 부피 상품은 반품비 기준을 함께 확인하세요.',
+      A: '아우터·원피스는 수거 후 검수에서 착용 흔적과 단추·부자재 누락을 확인합니다. 택이 붙어 있고 착용 흔적이 없으면 교환 또는 반품으로 접수해 드리고, 부피 상품이라 반품 배송비가 다르게 적용될 수 있는 점을 미리 안내드리겠습니다.',
+      B: '착용 흔적·부자재 누락은 청약철회 제한 사유, 부피 상품은 실제 반환 비용 기준으로 배송비 부과(전자상거래법 제18조 제9항)',
+      guide: '단추·지퍼·안감과 부자재를 전수 확인하고, 부피 상품 반품비 설정값을 실제 회수 비용에 맞춰 두세요.',
+      risk: '부피 상품은 반품비를 실제 비용보다 낮게 설정하면 차액을 판매자가 부담합니다.'
+    },
+    shoes: {
+      id: 'shoes', name: '슈즈·가방', emoji: '👟',
+      desc: '바닥 오염·박스 훼손이 반품을 막습니다',
+      proof: '바닥·주름·오염과 슈즈박스 상태를 촬영하고, 더스트백·구성품 동봉 여부를 확인하세요.',
+      A: '슈즈는 실내에서 한 번 신어보신 경우에도 바닥 오염이나 주름이 남으면 재판매가 어려워 반품이 제한됩니다. 슈즈박스에 송장을 직접 붙이거나 더스트백을 함께 보내주지 않으면 교환·반품이 어려울 수 있어요.',
+      B: '실내 착화 주름·바닥 오염, 슈즈박스 직접 송장 부착, 더스트백 누락은 상품 가치 훼손으로 청약철회 제한(전자상거래법 제17조 제2항 제2호)',
+      guide: '박스 겉면에 송장을 붙이지 않도록 포장 안내를 먼저 보내고, 더스트백 동봉과 바닥 오염 검수 사진을 남기세요.',
+      risk: '박스에 붙은 송장은 떼면 박스가 훼손돼 반품비 분쟁으로 이어집니다. 포장 안내 문자를 먼저 보내세요.'
+    },
+    furniture: {
+      id: 'furniture', name: '조립·대형가구', emoji: '🪑',
+      desc: '조립을 시작하기 전에만 반품이 열려 있습니다',
+      proof: '조립 전 부품 전수·파손 부위 사진과 설치 전 상태를 촬영하고, 화물 회수비 견적을 함께 확인하세요.',
+      A: '조립을 시작하신 가구는 재판매가 어려워 반품이 제한됩니다. 조립 전 상태라면 부피 상품 회수비가 별도로 발생할 수 있어, 회수 전에 예상 비용을 먼저 안내드리겠습니다.',
+      B: '조립·설치 흔적으로 재판매가 어려우면 청약철회 제한(전자상거래법 제17조 제2항 제2호), 부피·화물 상품은 실제 반환 비용(회수비) 부과(제18조 제9항)',
+      guide: '조립 전 부품 전수와 파손 사진을 남기고, 화물 회수비 견적을 먼저 받아 고객에게 안내한 뒤 접수하세요.',
+      risk: '회수비를 안내하지 않고 접수하면 배송비 분쟁이 생깁니다. 견적 → 안내 → 접수 순서를 지키세요.'
+    },
+    bedding: {
+      id: 'bedding', name: '침구·패브릭·러그', emoji: '🛏️',
+      desc: '세탁·사용 후에는 위생상 반품이 어렵습니다',
+      proof: '개봉 직후 상태와 접힘 자국·초기 냄새를 촬영하고, 세탁 여부를 확인하세요.',
+      A: '침구는 세탁·사용 후에는 위생상 재판매가 어려워 반품이 제한됩니다. 받으신 직후의 접힘 자국이나 초기 냄새는 포장·공정 과정에서 생기는 정상적인 현상이니 사용에 문제가 있는지 먼저 확인해 주세요.',
+      B: '세탁·사용 후 위생상 재판매가 어려우면 청약철회 제한(전자상거래법 제17조 제2항 제2호). 접힘 자국·초기 냄새는 정상 공정',
+      guide: '접힘 자국·냄새 관련 안내 문구를 상세페이지에 넣고, 세탁 전 상태에서 회수하도록 안내하세요.',
+      risk: '세탁 후 반품 요구는 위생 사유로 거절할 수 있지만, 사전 안내가 없으면 분쟁이 길어집니다.'
+    },
+    lighting: {
+      id: 'lighting', name: '조명·리빙가전', emoji: '💡',
+      desc: '설치 전 작동 확인이 귀책을 가릅니다',
+      proof: '전원을 켠 10초 작동 영상과 부속품·전원 규격(220V) 사진을 받아두세요.',
+      A: '조명·리빙가전은 설치 전에 전원을 켜서 불이 들어오는지 10초 영상으로 확인해 주시면 초기 불량 여부를 바로 판단할 수 있습니다. 설치·배선 흔적이 있으면 반품이 제한될 수 있어요.',
+      B: '설치·배선 흔적으로 재판매가 어려우면 청약철회 제한(전자상거래법 제17조 제2항 제2호), 초기 불량은 작동 영상·제조사 A/S로 확인',
+      guide: '설치 전 작동 영상과 부속품 전수 확인을 요청하고, 파손은 배송 기사 방문 전에 촬영해 두세요.',
+      risk: '설치 후 불량 주장은 귀책 구분이 어려워, 설치 전 작동 영상이 유일한 근거가 되는 경우가 많습니다.'
+    },
+    kitchen: {
+      id: 'kitchen', name: '주방·수납잡화', emoji: '🍳',
+      desc: '세척·식품 접촉 후에는 위생상 반품이 어렵습니다',
+      proof: '구성품 전수와 파손 부위를 촬영하고, 사용·세척 여부를 확인하세요.',
+      A: '주방용품은 사용 후 세척하거나 식품이 닿은 경우 위생상 재판매가 어려워 반품이 제한됩니다. 개봉만 하신 상태라면 구성품을 그대로 보관해 주시면 교환·반품으로 접수해 드리겠습니다.',
+      B: '사용·세척 후 위생상 재판매가 어려우면 청약철회 제한(전자상거래법 제17조 제2항 제2호). 조립형 수납장은 조립 흔적 시 재판매 불가',
+      guide: '구성품 전수와 파손 사진을 남기고, 조립형 수납장은 부품 누락 여부를 먼저 확인하세요.',
+      risk: '파손·부품 누락은 판매자 부담이 되므로 출고 전 검수 사진을 남겨두세요.'
+    }
+  };
+
+  /* 문의·예시 문장에서 상품 성향을 추론 (앞쪽 규칙이 우선) */
+  var CAT_KEYWORDS = [
+    { id: 'knit', re: /(니트|울|모직|가디건|스웨터|보풀|실밥|잡사|뜯김)/ },
+    { id: 'white', re: /(화이트|아이보리|흰색|목선|향수)/ },
+    { id: 'denim', re: /(데님|청바지|물빠짐|염색|워싱)/ },
+    { id: 'shoes', re: /(슈즈|신발|스니커즈|구두|부츠|가방|더스트백|착화)/ },
+    { id: 'outer', re: /(아우터|코트|원피스|자켓|점퍼|패딩)/ },
+    { id: 'food', re: /(식품|신선|과일|채소|육류|건기식|영양제|유통기한|변질|상했|냉동|냉장)/ },
+    { id: 'beauty', re: /(화장품|뷰티|크림|세럼|앰플|쿠션|씰|트러블|피부|스킨|로션)/ },
+    { id: 'digital', re: /(가전|디지털|이어폰|노트북|충전|시리얼|작동|전원|모니터|키보드)/ },
+    { id: 'furniture', re: /(가구|조립|책상|책장|소파|침대|설치|수납장)/ },
+    { id: 'bedding', re: /(침구|이불|러그|패브릭|커튼|베개|매트|담요)/ },
+    { id: 'lighting', re: /(조명|스탠드|램프|무드등|리빙가전)/ },
+    { id: 'kitchen', re: /(주방|식기|냄비|텀블러|정리함|수납|도마)/ },
+    { id: 'fashion', re: /(의류|옷|티셔츠|맨투맨|셔츠|바지|스커트|핏)/ },
+    { id: 'living', re: /(생활|잡화|세제|소모품|수건|청소)/ }
+  ];
+
+  /* 의류 계열은 착용·택 관련 문장을 그대로 쓰고, 나머지 상품군은 해당 문장을 건너뜁니다 */
+  var APPAREL = { fashion: 1, knit: 1, white: 1, denim: 1, outer: 1, shoes: 1 };
+  var CAT_CUE_SKIP = {
+    living: ['worn', 'tag', 'size'], food: ['worn', 'tag', 'size'], beauty: ['worn', 'tag', 'size'],
+    digital: ['worn', 'tag', 'size'], furniture: ['worn', 'tag', 'size'], bedding: ['worn', 'tag', 'size'],
+    lighting: ['worn', 'tag', 'size'], kitchen: ['worn', 'tag', 'size']
+  };
+
+  function catsOf(platform) {
+    var g = CAT_GROUPS[PLATFORM_GROUP[platform] || 'general'];
+    return g.ids;
+  }
+  function getCat() {
+    var ids = catsOf(state.platform);
+    if (ids.indexOf(state.cat) === -1) state.cat = ids[0];
+    return CATS[state.cat];
+  }
+  function inferCat(text, ids) {
+    if (!text) return null;
+    var t = String(text);
+    for (var i = 0; i < CAT_KEYWORDS.length; i++) {
+      var k = CAT_KEYWORDS[i];
+      if (ids.indexOf(k.id) !== -1 && k.re.test(t)) return k.id;
+    }
+    return null;
+  }
+
   var SITUATIONS = {
     review1: { id: 'review1', name: '악성 1점 리뷰', emoji: '⭐', desc: '별점·노출 리스크', tag: '리뷰' },
     return: { id: 'return', name: '단순변심 무료반품 요구', emoji: '📦', desc: '배송비·재판매 손실', tag: '반품' },
@@ -1393,7 +1702,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       { s: 'damage', t: '박스가 찌그러져 왔고 안에 제품이 깨져 있네요. 사진 첨부합니다. 새 걸로 교환해 주세요.' },
       { s: 'hold', t: '정산이 왜 안 들어오나요? 반품 처리도 안 해주고. 소비자원에 신고할게요.' },
       { s: 'talk', t: '톡톡 답변 늦네요. 지금 바로 환불 안 해주면 댓글 다 돌릴 거예요.' },
-      { s: 'review1', t: '사이즈가 너무 커요. 상세페이지에 실측도 없잖아요. 별점 테러합니다.' }
+      { s: 'review1', t: '사이즈가 너무 커요. 상세페이지에 실측도 없잖아요. 별점 테러합니다.' },
+      { s: 'return', t: '영양제 한 알만 먹어봤는데 저한테 안 맞아서 환불할게요.', c: 'food' },
+      { s: 'review1', t: '화장품 쓴 다음날 얼굴이 빨개졌어요. 별점 1점.', c: 'beauty' }
     ],
     coupang: [
       { s: 'review1', t: '로켓배송인 줄 알았는데 일반배송이네요. 기다리다 지쳐서 1점 드립니다.' },
@@ -1401,15 +1712,19 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       { s: 'damage', t: '택배가 던져놓고 갔는지 제품 모서리가 찍혀 왔어요. 교환 요청합니다.' },
       { s: 'hold', t: '가품 아닌가요? 정품 인증서가 없는데. 판매자 신고합니다.' },
       { s: 'talk', t: '24시간 내 답변 안 하면 판매자점수 깎인다던데, 빨리 답 주세요.' },
-      { s: 'return', t: '옷 태그 떼고 세탁했는데 사이즈가 안 맞아서 반품할게요.' }
+      { s: 'return', t: '옷 태그 떼고 세탁했는데 사이즈가 안 맞아서 반품할게요.' },
+      { s: 'damage', t: '노트북 전원이 안 켜집니다. 초기 불량 같아요.', c: 'digital' },
+      { s: 'return', t: '옷 택 떼고 한 번 입어봤는데 반품되나요?', c: 'fashion' }
     ],
     zigzag: [
       { s: 'return', t: '한 번 입어봤는데 핏이 별로예요. 반품할게요. 세탁은 안 했어요.' },
-      { s: 'review1', t: '화이트 니트인데 목 부분에 얼룩이 있어요. 별점 1점.' },
+      { s: 'review1', t: '화이트 니트인데 목 부분에 얼룩이 있어요. 별점 1점.', c: 'white' },
       { s: 'return', t: '택은 제거했는데 사이즈 교환 안 되나요? 7일 안인데요.' },
       { s: 'damage', t: '박스 없이 비닐에만 담겨 와서 옷이 눌려있어요. 교환해주세요.' },
       { s: 'talk', t: '지그재그 고객센터에 신고해서 강제 반품시킬 거예요.' },
-      { s: 'review1', t: '실측이랑 3cm 차이나요. 이건 불량 아닌가요? 환불해주세요.' }
+      { s: 'review1', t: '실측이랑 3cm 차이나요. 이건 불량 아닌가요? 환불해주세요.' },
+      { s: 'return', t: '데님 첫 세탁했더니 물이 빠져서 불량 아닌가요?', c: 'denim' },
+      { s: 'return', t: '신발 실내에서 신어봤는데 발이 아파서 반품할게요.', c: 'shoes' }
     ],
     ably: [
       { s: 'return', t: '니트에서 털이 엄청 나요. 불량이니 무료 반품해주세요.' },
@@ -1417,7 +1732,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       { s: 'return', t: '입어보니 사이즈 안 맞아서 반품할게요. 보풀이 좀 생겼어요.' },
       { s: 'damage', t: '구성품 하나가 빠져서 왔어요. 교환 가능한가요?' },
       { s: 'talk', t: '에이블리 고객센터에 계속 문의하면 강제 환불 가능하다고 들었어요.' },
-      { s: 'review1', t: '실밥이 많고 초크 자국이 있어요. 1점 드립니다.' }
+      { s: 'review1', t: '실밥이 많고 초크 자국이 있어요. 1점 드립니다.' },
+      { s: 'return', t: '울 니트인데 잡사가 많고 보풀이 올라와요. 불량이죠?', c: 'knit' },
+      { s: 'review1', t: '화이트 니트인데 목선에 화장품이 묻어 왔어요.', c: 'white' }
     ],
     ohou: [
       { s: 'return', t: '조립 다 했는데 방 색이랑 안 맞아서 반품할게요.' },
@@ -1425,7 +1742,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       { s: 'return', t: '사이즈 재보니 자리보다 커요. 반품비 얼마인가요?' },
       { s: 'hold', t: '설치 기사님이 벽을 긁고 갔어요. 배상해주세요.' },
       { s: 'talk', t: '조립 전인데 반품 안 된다고요? 소비자원에 신고할게요.' },
-      { s: 'review1', t: '원목 무늬가 사진과 달라요. 반쪽 환불해주세요.' }
+      { s: 'review1', t: '원목 무늬가 사진과 달라요. 반쪽 환불해주세요.' },
+      { s: 'return', t: '이불 세탁했더니 보풀이 생겼어요. 반품 가능한가요?', c: 'bedding' },
+      { s: 'damage', t: '조명 설치했는데 불이 안 들어옵니다. 교환해주세요.', c: 'lighting' }
     ],
     talktalk: [
       { s: 'talk', t: '지금 톡톡 보고 있으면 바로 답 주세요. 안 되면 별점 1점이요.' },
@@ -1433,7 +1752,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       { s: 'return', t: '톡톡으로 반품 신청했는데 아직도 회수 안 와요.' },
       { s: 'damage', t: '제품이 파손됐어요. 사진 보내드렸는데 확인 안 하시네요.' },
       { s: 'review1', t: '톡톡 답변 너무 느려요. 응답률 떨어뜨려야겠네.' },
-      { s: 'hold', t: '환불 안 해주면 소비자원 신고하고 리뷰 테러할게요.' }
+      { s: 'hold', t: '환불 안 해주면 소비자원 신고하고 리뷰 테러할게요.' },
+      { s: 'hold', t: '화장품 트러블인데 마켓에서 환불 거절당했어요.', c: 'beauty' }
     ]
   };
 
@@ -1606,6 +1926,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
      ========================================================= */
   var state = {
     platform: 'smartstore',
+    cat: 'living',
+    catManual: false,
     situation: 'return',
     tone: 'warm',
     cues: [],
@@ -1753,7 +2075,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     }
     if (c.situation === 'return') {
       add('왕복 반품 배송비 (구매자 귀책)', fee);
-      if (has('worn') || has('tag')) add('재판매 불가 상품 대금', unit, '착용·택 제거로 청약철회 제한 시');
+      if (has('worn') || has('tag')) add('재판매 불가 상품 대금', unit, APPAREL[c.cat] ? '착용·택 제거로 청약철회 제한 시' : '개봉·사용으로 청약철회 제한 시');
       if (has('free')) add('무료배송 초도 배송비', Math.round(fee / 2), '무료 조건 미충족분');
     } else if (c.situation === 'damage') {
       if (has('worn') || has('tag')) add('사용 흔적 확인 시 제한 가능분', Math.round(unit * 0.5));
@@ -1794,7 +2116,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 
   function cueLines(c, which) {
     var order = (SITUATION_CUES[c.situation] || []).slice();
-    var skip = HANDLED_BY_RESOLVE[c.situation] || [];
+    var skip = (HANDLED_BY_RESOLVE[c.situation] || []).slice();
+    if (!APPAREL[c.cat]) skip = skip.concat(CAT_CUE_SKIP[c.cat] || []);
     order = order.filter(function (id) { return skip.indexOf(id) === -1; });
     // 택 제거 + 착용 흔적이 함께 있으면 더 무거운 '착용' 기준으로 한 번만 안내
     if (c.situation === 'return' && c.cues.indexOf('worn') >= 0 && c.cues.indexOf('tag') >= 0) {
@@ -1811,7 +2134,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       if (block && block[which]) out.push(block[which]);
     });
     if (c.cues.indexOf('noPhoto') >= 0 && which === 'A' && c.situation !== 'damage') {
-      out.push('개봉 전 박스와 문제 부위를 찍어 보내주시면 그 자리에서 바로 접수해 드리겠습니다.');
+      out.push(APPAREL[c.cat]
+        ? '상품 전체와 문제 부위를 찍어 보내주시면 그 자리에서 바로 접수해 드리겠습니다.'
+        : '개봉 전 포장과 문제 부위를 찍어 보내주시면 그 자리에서 바로 접수해 드리겠습니다.');
     }
     return out;
   }
@@ -1824,7 +2149,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 
     if (c.situation === 'return') {
       if (has('tag') || has('worn')) {
-        p.push('이 경우에도 그냥 돌려보내지 마시고, 상태 사진을 한 장 보내주시면 부분환불로 접수해 드리겠습니다.');
+        p.push(APPAREL[c.cat]
+          ? '이 경우에도 그냥 돌려보내지 마시고, 상태 사진을 한 장 보내주시면 부분환불로 접수해 드리겠습니다.'
+          : '개봉·사용 흔적이 확인되면 부분환불이나 교환으로 조정해 드릴 수 있으니 상태 사진을 한 장 보내주세요.');
       } else {
         p.push('수령 후 7일 이내라면 단순변심 반품이 가능하고, 왕복 반품 배송비 ' + fee + '원만 부담하시면 됩니다. 수거는 ' + (c.st.cs || '저희CS') + '로 접수해 드릴게요.');
       }
@@ -1860,12 +2187,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 
   function buildA(c) {
     var T = TONES[c.tone];
+    var cat = CATS[c.cat];
     var p = [];
     p.push(pick(T.greet, 'greet' + c.tone)(c.st.store));
     var emp = [EMPATHY[c.situation].A[c.tone] || EMPATHY[c.situation].A.warm];
     var alt = EMPATHY_ALT[c.situation] && EMPATHY_ALT[c.situation][c.tone];
     if (alt) emp.push(alt);
     p.push(pick(emp, 'emp' + c.situation + c.tone));
+    if (cat && c.tone !== 'lite') p.push(cat.A);
     var lines = cueLines(c, 'A');
     if (c.tone === 'lite') lines = lines.slice(0, 1);
     lines.slice(0, c.tone === 'lite' ? 1 : 2).forEach(function (l) { p.push(l); });
@@ -1885,14 +2214,18 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     if (c.situation === 'return') {
       rows.push('기한: 수령 후 7일 이내 단순변심 반품 가능');
       rows.push('비용: 반환에 필요한 배송비 ' + won(c.st.returnFee) + '원은 구매자 부담 (전자상거래법 제18조 제9항)');
-      if (has('worn') || has('tag')) rows.push('제한: 착용·세탁·택 제거로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
+      if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
+        ? '제한: 착용·세탁·택 제거로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.'
+        : '제한: 개봉·사용으로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
       rows.push('플랫폼: ' + P.citeReturn);
       rows.push('처리: 배송비 확인 후 3영업일 안에 환불, 미확인 시 환불 보류');
     } else if (c.situation === 'damage') {
       rows.push('접수: 파손·오배송은 판매자 귀책으로 보고 왕복 배송비 없이 교환 또는 환불 (전자상거래법 제17조 제3항·제18조 제10항)');
       rows.push('증빙: 박스 외관과 문제 부위 사진, 개봉 영상이 있으면 함께 요청');
       rows.push('기한: 수령 후 3개월 이내 또는 그 사실을 안 날부터 30일 이내');
-      if (has('worn') || has('tag')) rows.push('검수: 사용 흔적으로 하자와 구분이 어려우면 사진 검수 후 안내 (전자상거래법 제17조 제2항)');
+      if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
+        ? '검수: 사용 흔적으로 하자와 구분이 어려우면 사진 검수 후 안내 (전자상거래법 제17조 제2항)'
+        : '검수: 개봉·사용 흔적으로 하자와 구분이 어려우면 사진 검수 후 안내 (전자상거래법 제17조 제2항)');
       rows.push('플랫폼: ' + P.citeDamage);
     } else if (c.situation === 'review1') {
       rows.push('확인: 남겨주신 내용의 주문·배송 기록 확인');
@@ -1918,8 +2251,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 
   function buildB(c) {
     var T = TONES[c.tone];
+    var cat = CATS[c.cat];
     var head = pick(T.greet, 'bgreet' + c.tone)(c.st.store);
     var rows = resolveB(c).split('\n');
+    if (cat) rows.splice(1, 0, '상품 성향(' + cat.name + '): ' + cat.B);
     var extras = B_EXTRA[c.situation] || [];
     if (extras.length) rows.push(extras[state.seed % extras.length]);
     var intro = pick(B_INTRO[c.situation], 'bintro' + c.situation);
@@ -2118,13 +2453,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 
   function buildGuide(c) {
     var P = PLATFORMS[c.platform];
+    var cat = CATS[c.cat];
     var est = estimate(c);
     var steps = [
-      { t: '증빙부터 확보', d: proofFor(c) },
-      { t: '플랫폼에서 처리', d: P.paths[pkey(c.situation)] },
-      { t: '답변 보내고 기록', d: sendTip(c) }
+      { t: '증빙부터 확보', d: cat ? (cat.proof + (c.situation === 'return' ? '' : ' ' + proofFor(c))) : proofFor(c) }
     ];
-    return { steps: steps, est: est, risk: riskFor(c), path: P.paths[pkey(c.situation)] };
+    if (cat) steps.push({ t: cat.emoji + ' ' + cat.name + ' 기준 처리', d: cat.guide });
+    steps.push({ t: '플랫폼에서 처리', d: P.paths[pkey(c.situation)] });
+    steps.push({ t: '답변 보내고 기록', d: sendTip(c) });
+    var risk = riskFor(c);
+    if (cat && cat.risk) risk += ' ' + cat.risk;
+    return { steps: steps, est: est, risk: risk, path: P.paths[pkey(c.situation)], cat: cat };
   }
 
   function buildAll() {
@@ -2135,6 +2474,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     state.demand = a.demand;
     var c = {
       platform: state.platform,
+      cat: getCat().id,
       situation: state.situation,
       tone: state.tone,
       cues: a.cues,
@@ -2149,6 +2489,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       A: buildA(c),
       B: buildB(c),
       guide: buildGuide(c),
+      cat: CATS[c.cat],
       platform: PLATFORMS[c.platform],
       situation: SITUATIONS[c.situation]
     };
@@ -2165,9 +2506,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     lastCopy.a = out.A; lastCopy.b = out.B;
 
     var chips = ['<span class="kw ro">' + esc(P.short) + '</span>', '<span class="kw ro">' + esc(S.name) + '</span>'];
+    if (out.cat) chips.push('<span class="kw catkw">' + out.cat.emoji + ' ' + esc(out.cat.name) + '</span>');
     if (c.stars) chips.push('<span class="kw star">★' + c.stars + '</span>');
     c.cues.forEach(function (id) {
       if (id === 'photo' || id === 'noPhoto') return;
+      if (!APPAREL[c.cat] && (id === 'worn' || id === 'tag' || id === 'size')) return;
       chips.push('<span class="kw">' + esc(CUE_LABEL[id] || id) + '</span>');
     });
     if (c.cues.indexOf('noPhoto') >= 0) chips.push('<span class="kw star">사진 미첨부</span>');
@@ -2211,7 +2554,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       '<article class="ans b"><div class="ans-head"><span class="tag b">안 B · 규정 근거 &amp; 페널티 방어형</span><small>법령 · ' + esc(P.short) + ' 정책 인용</small></div>' +
         '<p class="ans-text" data-t="b"></p><div class="ans-foot"><button class="copy" type="button" data-copy="b">📋 복사</button></div></article>' +
       '<article class="guide"><div class="guide-head"><h4>🛡️ 셀러 행동 가이드 &amp; 손실 방어 체크</h4><span class="gbadge">' + esc(P.short) + '</span></div>' +
-        '<p class="sub">지금 이 순서로 처리하면 페널티와 손실을 막을 수 있습니다</p>' +
+        '<p class="sub">' + (out.cat ? esc(out.cat.emoji + ' ' + out.cat.name) + ' 상품 기준 · ' : '') + '지금 이 순서로 처리하면 페널티와 손실을 막을 수 있습니다</p>' +
         '<div class="gsteps">' + steps + '</div>' +
         amountHtml + breakdown +
         '<div class="grisk">⚠ ' + esc(out.guide.risk) + '</div>' +
@@ -2234,6 +2577,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       $('#outResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     updateDefendBtn();
+    fabAvoid();
   }
 
   function updateDefendBtn() {
@@ -2260,7 +2604,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var rec = {
       id: id, ts: Date.now(),
-      platform: out.ctx.platform, situation: out.ctx.situation, tone: out.ctx.tone,
+      platform: out.ctx.platform, cat: out.ctx.cat, situation: out.ctx.situation, tone: out.ctx.tone,
       snippet: snippet, amount: out.guide.est.total, defended: false,
       a: out.A, b: out.B
     };
@@ -2269,7 +2613,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
         recs[0].situation === rec.situation && (Date.now() - recs[0].ts) < 600000) {
       recs[0].ts = Date.now();
       recs[0].a = out.A; recs[0].b = out.B;
-      recs[0].tone = rec.tone; recs[0].amount = rec.amount;
+      recs[0].tone = rec.tone; recs[0].amount = rec.amount; recs[0].cat = rec.cat;
       writeRecords(recs);
       state.current = recs[0].id;
       renderRecords();
@@ -2342,9 +2686,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     body.innerHTML = '<div class="rec-list">' + recs.map(function (r) {
       var P = PLATFORMS[r.platform] || { short: r.platform };
       var S = SITUATIONS[r.situation] || { name: r.situation, emoji: '•' };
+      var C = CATS[r.cat] || null;
       var open = state.openDetail === r.id;
       return '<div class="rec" data-id="' + esc(r.id) + '">' +
-        '<div class="rec-top"><span class="rplat">' + esc(P.short) + '</span><span class="rsit">' + esc(S.emoji + ' ' + S.name) + '</span><span class="rdate">' + fmtTime(r.ts) + '</span></div>' +
+        '<div class="rec-top"><span class="rplat">' + esc(P.short) + '</span>' + (C ? '<span class="rcat">' + C.emoji + ' ' + esc(C.name) + '</span>' : '') + '<span class="rsit">' + esc(S.emoji + ' ' + S.name) + '</span><span class="rdate">' + fmtTime(r.ts) + '</span></div>' +
         '<div class="rec-snip">' + esc(r.snippet || '입력 내용 없음') + '</div>' +
         '<div class="rec-bot">' +
           '<span class="rec-amt' + (r.amount ? '' : ' zero') + '">' + (r.amount ? (r.defended ? '방어 ' : '예상 ') + won(r.amount) + '원' : (r.defended ? '방어 건수 +1' : '금액 0원 · 건수 집계')) + '</span>' +
@@ -2423,6 +2768,20 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     }).join('');
   }
 
+  function renderCats() {
+    var g = CAT_GROUPS[PLATFORM_GROUP[state.platform] || 'general'];
+    var ids = g.ids;
+    var cur = getCat();
+    $('#catChips').innerHTML = ids.map(function (id) {
+      var c = CATS[id];
+      return '<button type="button" class="cat' + (cur.id === id ? ' on' : '') + '" data-cat="' + id + '" aria-pressed="' + (cur.id === id) + '" title="' + esc(c.name + ' · ' + c.desc) + '">' +
+        '<span class="ce" aria-hidden="true">' + c.emoji + '</span>' + esc(c.name) + '</button>';
+    }).join('');
+    $('#catOpt').textContent = g.opt;
+    $('#catNote').innerHTML = '<b>' + cur.emoji + ' ' + esc(cur.name) + '</b> · ' + esc(cur.desc) +
+      '<span class="cz">' + esc(g.hint) + '</span>';
+  }
+
   function renderSituation() {
     $('#sitPicks').innerHTML = SITUATION_ORDER.map(function (id) {
       var s = SITUATIONS[id];
@@ -2470,6 +2829,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     state.busy = true;
     state.seed = (state.seed + 1) % 97;
 
+    // 직접 고른 성향이 없으면 문의 내용으로 상품 성향 자동 감지
+    if (!state.catManual) {
+      var guess = inferCat(text, catsOf(state.platform));
+      if (guess && guess !== state.cat) { state.cat = guess; renderCats(); }
+    }
+    var catNow = CATS[state.cat];
+
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
     $('#genBtn').classList.add('loading');
     $('#genBtn').disabled = true;
@@ -2502,7 +2868,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       $('#genBtn').disabled = false;
       $('#genLabel').textContent = '다시 생성하기';
       state.busy = false;
-      toast('A·B 답변과 행동 가이드가 나왔어요 · 기록에도 저장됨');
+      toast(catNow.name + ' 기준 A·B 답변과 행동 가이드가 나왔어요 · 저장됨');
     }, 1250);
   }
 
@@ -2516,6 +2882,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
     for (var i = 0; i < recs.length; i++) {
       if (recs[i].id === state.current) {
         recs[i].platform = state.platform;
+        recs[i].cat = state.cat;
         recs[i].situation = state.situation;
         recs[i].tone = state.tone;
         recs[i].a = out.A; recs[i].b = out.B;
@@ -2528,16 +2895,249 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
   }
 
   /* =========================================================
+     12. AI 고객센터 (셀러 본인용 불만·클레임 해결함)
+     ========================================================= */
+  var KEY_CS = 'dapssak.v3.complaints';
+  var csOpen = false;
+  var csPendingMsg = '';
+
+  var CS_TOPICS = {
+    billing: {
+      id: 'billing', emoji: '💳', name: '결제·환불/해지',
+      title: '7일 이내 미사용이면 전액 환불, 해지는 바로 됩니다',
+      steps: [
+        '첫 결제 후 7일 안에 사용하지 않았다면 결제 금액 전액을 환불받을 수 있습니다(스타터·프로·콜 플랜 모두 같은 기준).',
+        '해지는 답싹 > 설정 > 구독 관리에서 즉시 가능하고, 다음 결제일부터 청구되지 않습니다. 남은 기간은 그대로 쓸 수 있습니다.',
+        '중복 결제·카드 오류는 결제일로부터 24시간 안에 접수되면 승인 취소로 처리됩니다.',
+        '사용한 기간이 있으면 사용일수를 뺀 금액으로 환불하고, 계산 내역을 접수 후 메일로 보내드립니다.'
+      ],
+      tip: '콜 플랜은 사용한 콜을 차감하고 남은 콜을 환불합니다. 잔여 콜은 다음 달로 이월되지 않습니다.'
+    },
+    quality: {
+      id: 'quality', emoji: '✍️', name: 'AI 답변 품질 불만',
+      title: '다시 생성하면 문장이 달라집니다 — 3가지만 바꿔보세요',
+      steps: [
+        '문의·리뷰를 요약하지 말고 그대로 붙여넣으세요. 사이즈·착용·택·협박 같은 단어가 있어야 그에 맞는 문장이 붙습니다.',
+        '플랫폼과 상품 성향(니트·화이트·데님·화장품·식품·조립가구 등)을 실제 상품에 맞추면 근거와 안내가 그 성향 기준으로 바뀝니다.',
+        '톤을 규정·단호형으로 바꾸면 규정 근거가 앞세워지고, 초간단 핵심형은 3줄로 줄어듭니다.',
+        '같은 조건에서도 다시 생성하면 표현이 달라집니다(문장 변주 풀). 마음에 드는 문장이 나올 때까지 무제한으로 생성할 수 있습니다.'
+      ],
+      tip: '그래도 근거가 틀렸거나 부적절한 문장이 나오면 아래로 접수해 주세요. 48시간 안에 해당 조합을 점검하고, 확인되면 사용 크레딧을 돌려드립니다.'
+    },
+    tech: {
+      id: 'tech', emoji: '⚙️', name: '기능 오류·연동 문제',
+      title: '대부분은 브라우저 저장 설정이나 확장 권한 문제입니다',
+      steps: [
+        '시크릿 모드나 저장 차단 설정에서는 기록·설정이 저장되지 않습니다. 일반 창에서 다시 열어 주세요.',
+        '예전 화면이 보이면 새로고침(모바일은 아래로 당겨 새로고침) 후 다시 시도해 주세요.',
+        '프로 원클릭(크롬 확장 베타)은 판매자센터 탭에서 권한을 다시 허용해야 버튼이 나타납니다.',
+        '그래도 오류가 계속되면 접수할 때 브라우저·기기·발생 시각을 함께 적어주세요.'
+      ],
+      tip: '입력한 문의 내용은 서버로 전송되지 않고 브라우저에서만 처리됩니다. 저장된 기록은 방어 기록의 전체 삭제로 초기화됩니다.'
+    },
+    call: {
+      id: 'call', emoji: '📞', name: 'AI 전화 CS 클레임',
+      title: '통화 오작동은 즉시 중단하고 콜 차감을 복구합니다',
+      steps: [
+        'AI 전화 CS는 고객 동의 후에만 발신하고, 통화 2~3분 안에 사실 확인과 처리 안내를 마칩니다.',
+        '통화 중 스크립트와 다른 안내나 잘못된 금액이 나가면 바로 중단하고, 해당 콜은 차감 복구됩니다.',
+        '녹취와 통화 요약은 30일 보관하고, 요약 리포트는 문자·메일로 다시 보내드립니다.',
+        '원치 않는 발신은 설정에서 자동 발신을 끄면 문자·톡톡 대응으로 전환됩니다.'
+      ],
+      tip: '오작동이 확인되면 해당 통화 녹취와 스크립트를 함께 점검해 1영업일 안에 회신합니다.'
+    }
+  };
+  var CS_TOPIC_ORDER = ['billing', 'quality', 'tech', 'call'];
+  var CS_FALLBACK = {
+    id: '', emoji: '🧭', name: '일반 문의',
+    title: '바로 안내하기 어려운 문의는 접수로 넘깁니다',
+    steps: [
+      '문의 유형을 고르면 결제·품질·오류·전화 CS는 바로 해결 안내를 받을 수 있습니다.',
+      '접수하면 접수번호가 발급되고 이 브라우저에 이력이 남습니다.',
+      '운영자(진표님) CS가 1영업일 안에 회신합니다.'
+    ],
+    tip: '정적 데모라 실제 메일은 아직 발송되지 않습니다. 백엔드 연동 후 접수 내용이 운영자 메일로 전달됩니다.'
+  };
+
+  function readTickets() {
+    try {
+      var raw = localStorage.getItem(KEY_CS);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function writeTickets(arr) {
+    try { localStorage.setItem(KEY_CS, JSON.stringify(arr.slice(0, 30))); } catch (e) {}
+  }
+  function newTicketNo() {
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for (var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    return 'DS-' + ymd + '-' + s;
+  }
+  function csMatch(text) {
+    var t = String(text || '');
+    if (/(전화|콜|통화|발신|수신)/.test(t)) return 'call';
+    if (/(결제|환불|해지|구독|청구|카드|요금|플랜|취소)/.test(t)) return 'billing';
+    if (/(답변|문장|품질|이상해|어색|근거|재생성|톤|말투|규정)/.test(t)) return 'quality';
+    if (/(오류|에러|안\s*돼|안\s*되|연동|확장|크롬|느려|저장|접속|로그인|버그)/.test(t)) return 'tech';
+    return '';
+  }
+
+  function csHistoryHtml() {
+    var tks = readTickets();
+    if (!tks.length) {
+      return '<div class="cs-hist"><h5>접수 이력</h5><div class="cs-empty">아직 접수한 클레임이 없습니다.<br>해결이 안 되면 접수번호가 발급되고 여기에 쌓입니다.</div></div>';
+    }
+    return '<div class="cs-hist"><h5>접수 이력 ' + tks.length + '건</h5>' + tks.slice(0, 5).map(function (t) {
+      var topic = CS_TOPICS[t.topic] || { name: '일반 문의' };
+      return '<div class="cs-trow"><span class="tno">' + esc(t.no) + '</span>' +
+        '<span class="tmeta">' + esc(topic.name) + ' · ' + fmtTime(t.ts) + '</span>' +
+        '<span class="tstat">회신 대기</span>' +
+        '<button class="tdel" type="button" data-cs="del" data-no="' + esc(t.no) + '" aria-label="이 접수 삭제">✕</button></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderCsHome() {
+    $('#csBody').innerHTML =
+      '<p class="cs-lead">결제·해지부터 답변 품질, 연동 오류, AI 전화 CS까지 — 답싹을 쓰는 사장님 본인의 불만도 여기서 바로 확인하고 접수할 수 있습니다.</p>' +
+      '<div class="cs-quick">' + CS_TOPIC_ORDER.map(function (id) {
+        var t = CS_TOPICS[id];
+        return '<button class="cs-qbtn" type="button" data-cs="topic" data-topic="' + id + '"><span class="ce" aria-hidden="true">' + t.emoji + '</span>' + esc(t.name) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="cs-ask"><label class="sr" for="csInput">문의 내용</label>' +
+        '<textarea class="textarea short" id="csInput" maxlength="400" placeholder="예) 프로 결제했는데 오늘 안 써봤어요. 환불되나요?"></textarea>' +
+        '<button class="btn btn-primary btn-sm" type="button" id="csSend">바로 답변 받기</button></div>' +
+      '<div class="cs-note">AI가 1차 답변을 드리고, 해결되지 않으면 <b>접수번호</b>를 발급해 운영자(진표님) CS로 넘깁니다.</div>' +
+      csHistoryHtml();
+    $('#csHistCount').textContent = readTickets().length;
+  }
+
+  function renderCsAnswer(topicId) {
+    var t = CS_TOPICS[topicId] || CS_FALLBACK;
+    $('#csBody').innerHTML =
+      '<button class="cs-back" type="button" data-cs="home">← 문의 유형 다시 고르기</button>' +
+      '<div class="cs-ans"><span class="cs-badge">' + t.emoji + ' ' + esc(t.name) + '</span>' +
+        '<h4>' + esc(t.title) + '</h4>' +
+        '<ol class="cs-steps">' + t.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+        '<p class="cs-tip">' + esc(t.tip) + '</p></div>' +
+      (csPendingMsg ? '<div class="cs-note">문의하신 내용 · ' + esc(csPendingMsg.slice(0, 140)) + '</div>' : '') +
+      '<div class="cs-actions">' +
+        '<button class="btn btn-primary" type="button" data-cs="form" data-topic="' + t.id + '">해결이 안 됐어요 · 접수하기</button>' +
+        '<button class="btn btn-ghost" type="button" data-cs="home">다른 문의 보기</button></div>';
+  }
+
+  function renderCsForm(topicId) {
+    var t = CS_TOPICS[topicId] || null;
+    $('#csBody').innerHTML =
+      '<button class="cs-back" type="button" data-cs="home">← 돌아가기</button>' +
+      '<div class="cs-ans" style="background:#fff;border-color:var(--line)"><span class="cs-badge">불만·클레임 접수</span>' +
+        '<h4>접수번호를 발급해 운영자 CS로 넘깁니다</h4>' +
+        '<p style="font-size:11.5px;color:var(--muted);line-height:1.6">회신받을 이메일과 내용을 남겨주시면 접수번호가 바로 발급되고, 1영업일 안에 회신합니다.</p></div>' +
+      '<form class="cs-form" id="csForm" novalidate>' +
+        '<div><label class="label" for="csEmail">회신받을 이메일</label>' +
+        '<input class="input" id="csEmail" type="email" inputmode="email" autocomplete="email" placeholder="seller@example.com" required></div>' +
+        '<div><label class="label" for="csTopic">문의 유형</label>' +
+        '<select class="input" id="csTopic">' + CS_TOPIC_ORDER.map(function (id) {
+          return '<option value="' + id + '"' + (t && t.id === id ? ' selected' : '') + '>' + CS_TOPICS[id].emoji + ' ' + esc(CS_TOPICS[id].name) + '</option>';
+        }).join('') + '</select></div>' +
+        '<div><label class="label" for="csMsg">문의 내용</label>' +
+        '<textarea class="textarea short" id="csMsg" maxlength="600" required placeholder="상황과 원하는 해결을 적어주세요">' + esc(csPendingMsg) + '</textarea></div>' +
+        '<button class="btn btn-primary" type="submit">접수하고 접수번호 받기</button>' +
+        '<p class="cs-demo">정적 데모: 실제 메일 전송은 백엔드 연동 후 제공되며, 지금은 이 브라우저(localStorage)에만 저장됩니다.</p>' +
+      '</form>';
+    var f = $('#csForm');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); submitTicket(); });
+  }
+
+  function submitTicket() {
+    var email = ($('#csEmail').value || '').trim();
+    var msg = ($('#csMsg').value || '').trim();
+    var topic = $('#csTopic').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('회신받을 이메일을 정확히 적어주세요'); $('#csEmail').focus(); return; }
+    if (msg.length < 5) { toast('문의 내용을 5자 이상 적어주세요'); $('#csMsg').focus(); return; }
+    var t = { no: newTicketNo(), ts: Date.now(), topic: topic, email: email, msg: msg, status: 'received' };
+    var arr = readTickets();
+    arr.unshift(t);
+    writeTickets(arr);
+    renderCsTicket(t);
+    toast('접수 완료 · ' + t.no);
+  }
+
+  function renderCsTicket(t) {
+    var topic = CS_TOPICS[t.topic] || { name: '일반 문의' };
+    $('#csBody').innerHTML =
+      '<div class="cs-ticket"><small>접수 완료 · 클레임 해결함</small><b>' + esc(t.no) + '</b>' +
+        '<p>' + esc(topic.name) + ' · ' + fmtTime(t.ts) + '<br>회신 예정: 1영업일 이내 · ' + esc(t.email) + '</p></div>' +
+      '<div class="cs-note">접수 내용은 <b>운영자(진표님) CS 큐</b>로 넘어가는 구조입니다. 지금은 정적 데모라 실제 메일 대신 이 브라우저에만 저장되며, 백엔드 연동 후 자동 전달됩니다.</div>' +
+      '<div class="cs-actions"><button class="btn btn-ghost" type="button" data-cs="copy" data-no="' + esc(t.no) + '">접수번호 복사</button>' +
+        '<button class="btn btn-primary" type="button" data-cs="home">해결함으로 돌아가기</button></div>' +
+      csHistoryHtml();
+    $('#csHistCount').textContent = readTickets().length;
+  }
+
+  function openCs() {
+    if (csOpen) return;
+    csOpen = true;
+    csPendingMsg = '';
+    renderCsHome();
+    $('#csPanel').hidden = false;
+    $('#csScrim').hidden = false;
+    $('#csFab').setAttribute('aria-expanded', 'true');
+    $('#csFab').classList.add('away');
+    document.body.classList.add('cs-lock');
+    var first = $('#csPanel .cs-qbtn');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeCs() {
+    if (!csOpen) return;
+    csOpen = false;
+    $('#csPanel').hidden = true;
+    $('#csScrim').hidden = true;
+    $('#csFab').setAttribute('aria-expanded', 'false');
+    $('#csFab').classList.remove('away');
+    document.body.classList.remove('cs-lock');
+    $('#csFab').focus({ preventScroll: true });
+    fabAvoid();
+  }
+
+  /* 고객센터 버튼이 답변 생성·복사 같은 주요 버튼을 가리지 않도록 */
+  function fabAvoid() {
+    var fab = $('#csFab');
+    if (!fab) return;
+    if (csOpen) { fab.classList.add('away'); return; }
+    var r = fab.getBoundingClientRect();
+    var pad = 8, hit = false;
+    var els = $$('#genBtn, #defendBtn, #clearAll, .copy, .gfoot .btn, .rec-bot .mini-btn, .tdel');
+    for (var i = 0; i < els.length; i++) {
+      var b = els[i].getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      if (b.right > r.left - pad && b.left < r.right + pad && b.bottom > r.top - pad && b.top < r.bottom + pad) { hit = true; break; }
+    }
+    fab.classList.toggle('away', hit);
+  }
+
+  /* =========================================================
      11. wiring
      ========================================================= */
   function selectPlatform(id, scroll) {
     if (!PLATFORMS[id]) return;
+    var changed = state.platform !== id;
     state.platform = id;
+    if (changed) {
+      // 플랫폼을 바꾸면 그 플랫폼의 대표(첫) 상품 성향으로 자동 전환
+      state.cat = catsOf(id)[0];
+      state.catManual = false;
+    }
     $$('#platBtns .plat').forEach(function (b) {
       var on = b.getAttribute('data-p') === id;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    renderCats();
     renderExamples();
     refreshLive();
     if (scroll) {
@@ -2549,6 +3149,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
   function init() {
     applySettings(readSettings());
     renderPlatforms();
+    renderCats();
     renderSituation();
     renderExamples();
     renderRecords();
@@ -2588,6 +3189,18 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       if (b) selectPlatform(b.getAttribute('data-p'), true);
     });
 
+    // 상품 성향
+    $('#catChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      var id = b.getAttribute('data-cat');
+      if (!CATS[id] || state.cat === id) return;
+      state.cat = id;
+      state.catManual = true;
+      renderCats();
+      refreshLive();
+    });
+
     // situation / tone
     $('#sitPicks').addEventListener('change', function (e) {
       if (e.target.name === 'situation') {
@@ -2613,8 +3226,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
       $('#counter').textContent = ex.t.length + ' / 700';
       state.situation = ex.s;
       $$('#sitPicks input').forEach(function (r) { r.checked = (r.value === ex.s); });
+      var cid = ex.c || inferCat(ex.t, catsOf(state.platform));
+      if (cid && CATS[cid]) { state.cat = cid; state.catManual = false; renderCats(); refreshLive(); }
       $('#inquiry').focus();
-      toast('예시를 넣었어요 · 생성 버튼을 눌러보세요');
+      toast('예시를 넣었어요 · ' + CATS[state.cat].name + ' 성향으로 맞췄습니다');
     });
 
     // counter
@@ -2683,9 +3298,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
         if (idx < 0) return;
         var r = recs[idx];
         state.platform = r.platform; state.situation = r.situation; state.tone = r.tone;
+        state.cat = (r.cat && catsOf(r.platform).indexOf(r.cat) >= 0) ? r.cat : catsOf(r.platform)[0];
+        state.catManual = false;
         $('#inquiry').value = r.snippet;
         $('#counter').textContent = r.snippet.length + ' / 700';
-        renderPlatforms(); renderSituation(); renderExamples();
+        renderPlatforms(); renderCats(); renderSituation(); renderExamples();
         $('#inquiry').focus();
         document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
         toast('같은 조건을 데모에 불러왔어요');
@@ -2719,6 +3336,47 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
         if (d.open) $$('#faq details').forEach(function (o) { if (o !== d) o.open = false; });
       });
     });
+
+    // AI 고객센터
+    $('#csFab').addEventListener('click', openCs);
+    $('#csClose').addEventListener('click', closeCs);
+    $('#csScrim').addEventListener('click', closeCs);
+    $$('[data-cs-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openCs(); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && csOpen) closeCs();
+    });
+    $('#csBody').addEventListener('click', function (e) {
+      var send = e.target.closest('#csSend');
+      if (send) {
+        var v = ($('#csInput') && $('#csInput').value || '').trim();
+        csPendingMsg = v;
+        renderCsAnswer(csMatch(v));
+        return;
+      }
+      var b = e.target.closest('[data-cs]');
+      if (!b) return;
+      var act = b.getAttribute('data-cs');
+      if (act === 'topic') { csPendingMsg = ''; renderCsAnswer(b.getAttribute('data-topic')); }
+      else if (act === 'home') { csPendingMsg = ''; renderCsHome(); }
+      else if (act === 'form') { renderCsForm(b.getAttribute('data-topic') || ''); }
+      else if (act === 'copy') { copyText(b.getAttribute('data-no'), b); }
+      else if (act === 'del') {
+        var no = b.getAttribute('data-no');
+        writeTickets(readTickets().filter(function (t) { return t.no !== no; }));
+        renderCsHome();
+        toast('접수 이력을 삭제했어요');
+      }
+    });
+    var fabTick = false;
+    window.addEventListener('scroll', function () {
+      if (fabTick) return;
+      fabTick = true;
+      requestAnimationFrame(function () { fabTick = false; fabAvoid(); });
+    }, { passive: true });
+    window.addEventListener('resize', fabAvoid);
+    fabAvoid();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
