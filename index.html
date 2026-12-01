@@ -550,6 +550,46 @@ body.cs-lock,body.onb-lock{overflow:hidden}
 /* pmark shared */
 .pmark{display:inline-grid;place-items:center;color:#fff;font-weight:900;flex:none;letter-spacing:-.02em;border-radius:7px}
 
+/* ---------- 3단계 흐름 · 주문 정보 · 다음 할 일 ---------- */
+.flow{display:flex;gap:6px;max-width:640px;margin:0 auto 18px;padding:0;list-style:none}
+.fstep{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;min-width:0;transition:border-color .16s,background .16s}
+.fstep .fn{flex:none;width:21px;height:21px;border-radius:50%;background:var(--soft-2);border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;display:grid;place-items:center;transition:.16s}
+.fstep .ft{min-width:0}
+.fstep b{display:block;font-size:12px;font-weight:800;color:var(--body);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep small{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstep.done .fn{background:var(--green-3);border-color:var(--green-3);color:#fff}
+.fstep.on{border-color:var(--mint-line);background:var(--mint)}
+.fstep.on .fn{background:var(--green);border-color:var(--green);color:#fff}
+.fstep.on b{color:var(--green)}
+
+.ordcard{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px}
+.ord-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.ord-head .oi{font-size:13px;line-height:1}
+.ord-head b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.ord-head small{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.4}
+.ord-head .mini{margin-left:auto;padding:3px 8px;font-size:10.5px}
+.ord-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ord-f{min-width:0}
+.ord-f label{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-bottom:3px}
+.ord-f .input{font-size:12.5px;padding:8px 10px;border-radius:9px;background:#fff}
+.ord-f .input::placeholder{color:#b6c2bd}
+.ord-f input[type="date"]{min-height:34px}
+.ord-sum{margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
+.ord-sum b{color:var(--body);font-weight:800}
+.kw.ordkw{background:var(--soft-2);color:var(--green-3)}
+
+.nextbar{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.nb-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.nb-head .fn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.nb-head b{font-size:12.5px;font-weight:800}
+.nb-head small{flex:1 1 200px;font-size:11px;color:var(--muted);font-weight:600;line-height:1.5}
+.nb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.nb-actions .btn{flex:1 1 auto;padding:11px 12px;font-size:12.5px;border-radius:11px}
+.nb-fee{margin:8px 0 0;font-size:10.8px;color:var(--muted);line-height:1.55}
+.nb-fee b{color:var(--green);font-weight:800}
+.nb-fee.zero{color:var(--green-3)}
+.nextbar .saved-note{margin-top:7px}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .lab{grid-template-columns:1fr}
@@ -609,6 +649,13 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   .ans-text{font-size:13.6px}
   .out{padding:16px}
   .pad{padding:16px}
+  .flow{gap:4px;margin-bottom:14px}
+  .fstep{padding:7px 8px;gap:6px}
+  .fstep small{display:none}
+  .fstep b{font-size:11px}
+  .fstep .fn{width:19px;height:19px}
+  .ord-head small{font-size:10px}
+  .nb-head small{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -649,8 +696,24 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     <div class="wrap">
       <div class="lab-head">
         <h2>지금 받은 클레임으로 바로 테스트</h2>
-        <p>플랫폼과 상품 성향을 고르고 문의를 붙여넣으세요.</p>
+        <p>주문 정보와 문의를 한 화면에서 확인하고, 답변을 복사한 뒤 반품·교환 안내까지 이어서 끝내세요.</p>
       </div>
+
+      <!-- 3단계 작업 흐름 -->
+      <ol class="flow" id="flow" aria-label="작업 순서">
+        <li class="fstep on" data-fs="1" aria-current="step">
+          <span class="fn" aria-hidden="true">1</span>
+          <span class="ft"><b>주문·문의 확인</b><small>주문 정보와 문의를 한 화면에서</small></span>
+        </li>
+        <li class="fstep" data-fs="2">
+          <span class="fn" aria-hidden="true">2</span>
+          <span class="ft"><b>답변 선택·복사</b><small>안 A·안 B 중 골라 복사</small></span>
+        </li>
+        <li class="fstep" data-fs="3">
+          <span class="fn" aria-hidden="true">3</span>
+          <span class="ft"><b>후속 처리</b><small>수거 안내·케어 완료까지</small></span>
+        </li>
+      </ol>
 
       <!-- 업체 미등록 : 1줄 배너 -->
       <div class="onb-card" id="onbCard">
@@ -696,6 +759,23 @@ body.cs-lock,body.onb-lock{overflow:hidden}
           <section class="card pad" aria-labelledby="s2">
             <h3 id="s2" class="sr">클레임 입력</h3>
 
+            <!-- 주문 정보 (문의와 한 화면) -->
+            <div class="ordcard" id="ordCard">
+              <div class="ord-head">
+                <span class="oi" aria-hidden="true">📦</span>
+                <b>주문 정보</b>
+                <small>자동 입력 · 수정 가능</small>
+                <button class="mini" type="button" id="ordClear">비우기</button>
+              </div>
+              <div class="ord-grid">
+                <div class="ord-f"><label for="ordName">고객명</label><input class="input" id="ordName" type="text" maxlength="20" placeholder="예: 김민지"></div>
+                <div class="ord-f"><label for="ordDate">수령일</label><input class="input" id="ordDate" type="date"></div>
+                <div class="ord-f"><label for="ordItem">상품명</label><input class="input" id="ordItem" type="text" maxlength="40" placeholder="예: 울 혼방 니트"></div>
+                <div class="ord-f"><label for="ordOpt">옵션</label><input class="input" id="ordOpt" type="text" maxlength="40" placeholder="예: 아이보리 / F"></div>
+              </div>
+              <p class="ord-sum" id="ordSum">결제·반품배송비 조건은 내 스토어 설정을 따릅니다</p>
+            </div>
+
             <span class="label" id="platLabel">판매 플랫폼</span>
             <div class="plats" id="platBtns" role="group" aria-labelledby="platLabel"></div>
 
@@ -719,7 +799,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
             <button class="mini extoggle" type="button" id="exToggle" aria-expanded="false">예시 더보기</button>
 
             <div class="textarea-wrap" style="margin-top:16px">
-              <label class="sr" for="inquiry">고객 문의·리뷰·톡톡 내용</label>
+              <label class="label" for="inquiry">받은 문의 <span class="opt">(위 주문 정보와 함께 확인)</span></label>
               <textarea class="textarea" id="inquiry" maxlength="700" placeholder="받은 문의를 그대로 붙여넣으세요. 예) 한 번 입어봤는데 핏이 별로예요. 택은 뗐고 세탁은 안 했어요. 반품할게요."></textarea>
               <span class="counter" id="counter">0 / 700</span>
             </div>
@@ -792,7 +872,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
           <div class="empty" id="outEmpty">
             <div class="big" aria-hidden="true">💚</div>
             <strong>아직 대응 문장이 없어요</strong>
-            <p>왼쪽에서 플랫폼과 상황을 고르고 <b>3단 클레임 대응 생성</b>을 눌러보세요.<br>안 A·안 B·케어 가이드가 탭으로 나옵니다.</p>
+            <p>주문 정보와 문의를 확인하고 <b>3단 클레임 대응 생성</b>을 누르면 안 A·안 B·케어 가이드와 <b>다음 할 일</b>까지 한 번에 나옵니다.</p>
           </div>
 
           <div class="loading-box" id="outLoading" hidden>
@@ -1933,8 +2013,108 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     busy: false,
     current: null,      // current record id
     openDetail: null,
-    clearArmed: false
+    clearArmed: false,
+    orderAuto: false,
+    order: { name: '', item: '', opt: '', date: '' }
   };
+
+  /* =========================================================
+     2-1. 주문 정보 — 문의와 한 화면에서 확인, 답변에 반영
+     ========================================================= */
+  var ORDER_META = {
+    living: { item: '3단 수납 트레이', opts: ['아이보리', '그레이'] },
+    food: { item: '무농약 사과 5kg', opts: ['5kg · 18~22과'] },
+    beauty: { item: '수분 세럼 30ml', opts: ['30ml · 1개'] },
+    digital: { item: '무선 이어폰', opts: ['화이트', '블랙'] },
+    fashion: { item: '오버핏 맨투맨', opts: ['차콜 / M', '아이보리 / L'] },
+    knit: { item: '울 혼방 니트', opts: ['아이보리 / F', '차콜 / F'] },
+    white: { item: '화이트 아이보리 니트', opts: ['아이보리 / F', '화이트 / M'] },
+    denim: { item: '생지 데님 팬츠', opts: ['연청 / 28', '진청 / 30'] },
+    outer: { item: '울 코트', opts: ['베이지 / M', '블랙 / L'] },
+    shoes: { item: '스니커즈', opts: ['화이트 / 250', '블랙 / 270'] },
+    furniture: { item: '원목 3단 책장', opts: ['내추럴 / 3단'] },
+    bedding: { item: '호텔식 이불 세트', opts: ['퀸 / 화이트'] },
+    lighting: { item: 'LED 스탠드', opts: ['화이트 / 220V'] },
+    kitchen: { item: '스테인리스 냄비 세트', opts: ['3종 세트'] }
+  };
+  var ORDER_NAMES = ['김민지', '이서준', '박하늘', '최유진', '정도현', '한지우'];
+
+  function ordIso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function ordLabel(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? (+m[2]) + '/' + (+m[3]) : '';
+  }
+  function orderSample(text, cat) {
+    var meta = ORDER_META[cat] || ORDER_META.living;
+    var h = hash(String(text || '') + cat);
+    var d = new Date();
+    d.setDate(d.getDate() - (2 + h % 3));
+    return {
+      name: ORDER_NAMES[h % ORDER_NAMES.length],
+      item: meta.item,
+      opt: meta.opts[h % meta.opts.length],
+      date: ordIso(d)
+    };
+  }
+  function readOrderInputs() {
+    return {
+      name: (($('#ordName') && $('#ordName').value) || '').trim().slice(0, 20),
+      item: (($('#ordItem') && $('#ordItem').value) || '').trim().slice(0, 40),
+      opt: (($('#ordOpt') && $('#ordOpt').value) || '').trim().slice(0, 40),
+      date: (($('#ordDate') && $('#ordDate').value) || '').trim()
+    };
+  }
+  function setOrder(o, opts) {
+    o = o || {};
+    state.order = { name: o.name || '', item: o.item || '', opt: o.opt || '', date: o.date || '' };
+    if ($('#ordName')) { $('#ordName').value = state.order.name; $('#ordItem').value = state.order.item; $('#ordOpt').value = state.order.opt; $('#ordDate').value = state.order.date; }
+    if (!(opts && opts.noRefresh)) refreshLive();
+  }
+  function clearOrder() {
+    state.orderAuto = false;
+    setOrder({});
+    toast('주문 정보를 비웠어요');
+  }
+  function updateOrdSum() {
+    var el = $('#ordSum');
+    if (!el) return;
+    var s = getSettings();
+    el.innerHTML = '결제 <b>' + won(s.unitPrice) + '원</b> · 왕복 반품배송비 ' +
+      (s.returnFee ? '<b>' + won(s.returnFee) + '원</b>' : '<b>무료</b>') +
+      ' · 판매자 귀책(파손·오배송·불량)이면 <b>0원</b>';
+  }
+  /* 안 A·안 B에 주문 정보를 자연스럽게 녹여 넣기 */
+  function orderRef(c, short) {
+    var o = c.order || {};
+    if (!o.item) return '';
+    var who = o.name ? o.name + ' 고객님' : '고객님';
+    var item = '「' + o.item + (o.opt ? ' · ' + o.opt : '') + '」';
+    if (short) return who + ', ' + item + ' 주문 건으로 확인했습니다.';
+    var when = o.date ? ' (' + ordLabel(o.date) + ' 수령)' : '';
+    return who + '께서 받으신 ' + item + ' 주문 건으로 확인했습니다' + when + '.';
+  }
+  function orderRefB(c) {
+    var o = c.order || {};
+    if (!o.item) return '';
+    var who = o.name ? o.name + ' 고객님' : '고객님';
+    return '주문: ' + who + ' · ' + o.item + (o.opt ? ' (' + o.opt + ')' : '') + (o.date ? ' · ' + ordLabel(o.date) + ' 수령' : '');
+  }
+
+  /* 3단계 작업 흐름 표시: 1 확인 → 2 복사 → 3 후속 처리(4=모두 완료) */
+  function setFlow(n) {
+    var box = $('#flow');
+    if (!box) return;
+    $$('.fstep', box).forEach(function (li) {
+      var i = parseInt(li.getAttribute('data-fs'), 10);
+      var done = i < n, on = i === n;
+      li.classList.toggle('done', done);
+      li.classList.toggle('on', on);
+      var fn = li.querySelector('.fn');
+      if (fn) fn.textContent = done ? '✓' : String(i);
+      if (on) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+    });
+  }
 
   function readSettings() {
     var s = {
@@ -1966,6 +2146,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     $('#coupon').value = s.coupon;
     $('#csInfo').value = s.cs;
     $('#policyNote').value = s.policy;
+    updateOrdSum();
   }
 
   function saveSettings(showFlag) {
@@ -1978,6 +2159,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       policy: ($('#policyNote').value || '').trim()
     };
     try { localStorage.setItem(KEY_SET, JSON.stringify(s)); } catch (e) {}
+    updateOrdSum();
     if (showFlag) {
       var el = $('#setState');
       el.classList.add('on');
@@ -2261,6 +2443,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     var alt = EMPATHY_ALT[c.situation] && EMPATHY_ALT[c.situation][c.tone];
     if (alt) emp.push(alt);
     p.push(pick(emp, 'emp' + c.situation + c.tone));
+    var oref = orderRef(c, c.tone === 'lite');
+    if (oref) p.push(oref);
     /* 판매자 귀책 건에서는 '단순변심 반품 제한' 성격의 상품 성향 문장을 앞세우지 않는다 */
     if (cat && c.tone !== 'lite' && c.fault !== 'seller') p.push(cat.A);
     var lines = cueLines(c, 'A');
@@ -2337,6 +2521,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     var cat = CATS[c.cat];
     var head = pick(T.greet, 'bgreet' + c.tone)(c.st.store);
     var rows = resolveB(c).split('\n');
+    var ob = orderRefB(c);
+    if (ob) rows.unshift(ob);
     if (cat && !(c.fault === 'seller' && chargeRisk(cat.B))) rows.splice(1, 0, '상품 성향(' + cat.name + '): ' + cat.B);
     var extras = B_EXTRA[c.situation] || [];
     if (extras.length) {
@@ -2561,6 +2747,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     state.cues = a.cues;
     state.stars = a.stars;
     state.demand = a.demand;
+    var order = readOrderInputs();
+    state.order = order;
     var c = {
       platform: state.platform,
       cat: getCat().id,
@@ -2572,6 +2760,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       fault: faultOf(text, state.situation),
       st: getSettings(),
       text: text,
+      order: order,
       seed: state.seed
     };
     return {
@@ -2611,12 +2800,122 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     }
   }
 
+  /* =========================================================
+     6-1. 3단계 후속 처리 — 상황별 다음 할 일
+     판매자 귀책 건에서는 안내문에 배송비 금액을 넣지 않는다(max 0원 안전장지 유지).
+     ========================================================= */
+  var lastNext = null;
+
+  function nextPlan(c) {
+    var o = c.order || {};
+    var s = c.st;
+    var fee = won(s.returnFee);
+    var item = o.item ? '「' + o.item + (o.opt ? ' · ' + o.opt : '') + '」' : '주문하신 상품';
+    var who = o.name ? o.name + ' 고객님' : '고객님';
+    var cs = s.cs || '저희 CS';
+    var head = '[' + (s.store || '저희 스토어') + '] ';
+
+    if (c.situation === 'return') {
+      if (c.fault === 'seller') {
+        return {
+          label: '📦 수거 접수 안내문 복사',
+          text: head + '반품·교환 수거 접수 안내\n\n' + who + ', ' + item + ' 수거 접수를 완료했습니다.\n' +
+            '· 수거지: ' + cs + '\n' +
+            '· 회수 일정: 접수 후 1~3영업일 안에 기사님이 방문하며, 방문 전 연락드립니다.\n' +
+            '· 배송비: 저희 측 확인 결과 판매자 귀책으로 처리되어 회수·교환 배송비는 전액 저희가 부담합니다. 고객님 추가 비용은 0원입니다.\n' +
+            '· 보내주실 때: 받으신 상태 그대로, 구성품·택·박스까지 함께 부탁드립니다.\n\n' +
+            '검수 후 교환품 발송 또는 환불까지 단계마다 문자로 안내드리겠습니다. 감사합니다.',
+          fee: '배송비 <b>0원</b> · 판매자 귀책으로 회수·교환 비용 전액 판매자 부담',
+          zero: true,
+          note: '수거·재발송 기한을 문자로 남겨두면 반품처리지연 페널티를 피할 수 있습니다.'
+        };
+      }
+      if (c.fault === 'unclear') {
+        return {
+          label: '📦 수거 접수 안내문 복사',
+          text: head + '반품·교환 수거 접수 안내\n\n' + who + ', ' + item + ' 접수 내용 확인했습니다.\n' +
+            '· 수거지: ' + cs + '\n' +
+            '· 회수 일정: 접수 후 1~3영업일 안에 기사님이 방문합니다.\n' +
+            '· 배송비: 검수 결과 제작 불량·오배송으로 확인되면 전액 저희가 부담하고, 정상 상품의 단순변심으로 확인되면 왕복 ' + fee + '원이 안내됩니다.\n' +
+            '· 보내주실 때: 받으신 상태 그대로 보관해 주세요.\n\n' +
+            '검수 결과와 배송비 부담 주체를 확인 후 바로 안내드리겠습니다.',
+          fee: '검수 후 확정 · 판매자 귀책 <b>0원</b> / 단순변심이면 왕복 ' + fee + '원',
+          note: '실물 확인 전에는 배송비 청구를 확정하지 말고, 검수 결과로 부담 주체를 나눠 안내하세요.'
+        };
+      }
+      return {
+        label: '📦 수거 접수 안내문 복사',
+        text: head + '반품 수거 접수 안내\n\n' + who + ', ' + item + ' 반품 접수를 완료했습니다.\n' +
+          '· 수거지: ' + cs + '\n' +
+          '· 회수 일정: 접수 후 1~3영업일 안에 기사님이 방문합니다.\n' +
+          '· 배송비: 왕복 ' + fee + '원은 환불금에서 차감되거나 별도 결제로 진행됩니다.\n' +
+          '· 보내주실 때: 택·라벨이 붙은 상태 그대로, 구성품과 박스까지 함께 부탁드립니다.\n\n' +
+          '수거 완료 후 3영업일 안에 환불 처리해 드리겠습니다.',
+        fee: '왕복 배송비 <b>' + fee + '원</b> · 구매자 단순변심 기준',
+        note: '배송비 확인 전에는 환불보류로 두고, 수거 완료 후 3영업일 안에 처리하세요.'
+      };
+    }
+
+    if (c.situation === 'damage') {
+      return {
+        label: '📦 교환 수거 안내문 복사',
+        text: head + '교환 수거 접수 안내\n\n' + who + ', ' + item + ' 파손·오배송으로 접수해 드렸습니다.\n' +
+          '· 수거지: ' + cs + '\n' +
+          '· 회수 일정: 접수 후 1~3영업일 안에 방문 수거하며, 교환품은 검수 후 1~2영업일 안에 발송됩니다.\n' +
+          '· 배송비: 판매자 귀책으로 처리되어 회수·교환 배송비는 전액 저희가 부담합니다. 고객님 추가 비용은 0원입니다.\n' +
+          '· 보내주실 때: 박스 외관과 문제 부위 사진을 함께 보내주시면 검수가 빨라집니다.\n\n' +
+          '불편 드려 죄송합니다. 처리 단계마다 문자로 안내드리겠습니다.',
+        fee: '배송비 <b>0원</b> · 파손·오배송은 판매자 귀책(전자상거래법 제17조 제3항)',
+        zero: true,
+        note: '사진 요청 → 귀책 확인 → 회수·재발송 기한 문자까지 한 번에 끝내세요.'
+      };
+    }
+
+    if (c.situation === 'hold') {
+      return {
+        label: '🧾 소명 자료 체크리스트 복사',
+        text: '[소명 자료 체크리스트]\n' +
+          (o.item ? '· 주문: ' + who + ' · ' + o.item + (o.opt ? ' (' + o.opt + ')' : '') + '\n' : '') +
+          '· 주문·송장·입출고 기록\n' +
+          '· 매입처 세금계산서 또는 거래명세서\n' +
+          '· 정품 인증서·브랜드 정품 확인 자료\n' +
+          '· 고객과의 상담·안내 기록 캡처\n' +
+          '· 정산 보류 사유 화면 캡처\n\n' +
+          '접수 번호와 제출 일시를 함께 남겨 두면 처리 경과를 추적하기 쉽습니다.',
+        fee: '정산·가품 소명은 접수 후 영업일 기준 3~7일 · 접수 번호 보관',
+        note: '정품 증빙과 처리 예정일을 함께 안내하면 재문의가 줄어듭니다.'
+      };
+    }
+
+    if (c.situation === 'talk') {
+      return {
+        label: '💬 문자 안내문 복사',
+        text: head + '문의 답변 안내\n\n' + who + ', 남겨주신 내용 확인했습니다.\n' +
+          '· 확인 중인 내용: ' + (o.item ? item + ' ' : '') + '주문 상태와 처리 가능 범위\n' +
+          '· 회신 일정: 오늘 안에 처리 방향과 기한을 다시 안내드립니다.\n' +
+          '· 교환·환불은 플랫폼 규정에 따라 진행되며, 확인되는 대로 가장 빠른 방법으로 접수해 드리겠습니다.\n\n' +
+          '급하게 문의 주셔서 감사합니다. 추가로 궁금한 점은 이 번호로 회신 주세요.',
+        fee: '첫 답장은 24시간 안에 · 응답률에 반영',
+        note: '협박성 메시지는 삭제하지 말고 캡처해 두세요.'
+      };
+    }
+
+    /* 단순 리뷰 — 복사한 답글을 등록하고 케어 완료로 기록 */
+    return {
+      label: '',
+      text: '',
+      fee: '공개 답글은 24시간 안에 · 처리 후 케어 완료로 기록',
+      note: '리뷰는 구매자님이 직접 수정·삭제할 수 있어요. 해결하고 케어 완료로 남기면 통계에 쌓입니다.'
+    };
+  }
+
   function renderResult(out, opts) {
     opts = opts || {};
     var P = out.platform, S = out.situation, c = out.ctx;
     lastCopy.a = out.A; lastCopy.b = out.B;
 
     var chips = ['<span class="kw ro">' + esc(P.short) + '</span>', '<span class="kw ro">' + esc(S.name) + '</span>'];
+    if (c.order && c.order.item) chips.push('<span class="kw ordkw">📦 ' + esc(c.order.item) + (c.order.opt ? ' · ' + esc(c.order.opt) : '') + '</span>');
     if (out.cat) chips.push('<span class="kw catkw">' + out.cat.emoji + ' ' + esc(out.cat.name) + '</span>');
     if (c.stars) chips.push('<span class="kw star">★' + c.stars + '</span>');
     c.cues.forEach(function (id) {
@@ -2660,6 +2959,9 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       return '<div class="gstep"><span class="gn">' + (i + 1) + '</span><div><strong>' + esc(s.t) + '</strong><p>' + esc(s.d) + '</p></div></div>';
     }).join('');
 
+    var plan = nextPlan(c);
+    lastNext = plan;
+
     $('#outResult').innerHTML =
       '<div class="meta">' + chips.join('') + '<span class="time">' + (opts.time ? esc(opts.time) + '초 만에 완성' : '규정 반영 완료') + '</span></div>' +
       '<div class="tabs" role="tablist" aria-label="대응 결과 보기">' +
@@ -2683,9 +2985,14 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         '<div class="grisk">⚠ ' + esc(out.guide.risk) + '</div>' +
         '<div class="gpath"><b>이의제기·확인 경로</b> · ' + esc(out.guide.path) + '</div></div>' +
       '</div>' +
-      '<div class="act-row">' +
-        '<button class="btn btn-ghost" type="button" data-copy="a" id="copyBtn">📋 안 A 복사</button>' +
-        '<button class="btn btn-success" type="button" id="defendBtn">💚 케어 완료로 기록</button>' +
+      '<div class="nextbar">' +
+        '<div class="nb-head"><span class="fn" aria-hidden="true">3</span><b>다음 할 일</b><small>' + esc(plan.note) + '</small></div>' +
+        '<div class="nb-actions">' +
+          (plan.label ? '<button class="btn btn-primary" type="button" data-next="1">' + esc(plan.label) + '</button>' : '') +
+          '<button class="btn btn-ghost" type="button" data-copy="a" id="copyBtn">📋 안 A 복사</button>' +
+          '<button class="btn btn-success" type="button" id="defendBtn">💚 케어 완료로 기록</button>' +
+        '</div>' +
+        '<p class="nb-fee' + (plan.zero ? ' zero' : '') + '">' + plan.fee + '</p>' +
         '<span class="saved-note" id="savedNote">기록에 저장됨 ✓</span>' +
       '</div>' +
       '<p class="hintline" style="text-align:center">같은 조건에서도 ‘다시 생성하기’를 누르면 문장이 달라집니다 · 생성 시 자동 저장</p>';
@@ -2740,6 +3047,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       id: id, ts: Date.now(),
       platform: out.ctx.platform, cat: out.ctx.cat, situation: out.ctx.situation, tone: out.ctx.tone,
       snippet: snippet, amount: out.guide.est.total, defended: false,
+      order: out.ctx.order || null,
       a: out.A, b: out.B
     };
     // 같은 조건으로 연달아 생성하면 새로 쌓지 않고 갱신
@@ -2747,7 +3055,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         recs[0].situation === rec.situation && (Date.now() - recs[0].ts) < 600000) {
       recs[0].ts = Date.now();
       recs[0].a = out.A; recs[0].b = out.B;
-      recs[0].tone = rec.tone; recs[0].amount = rec.amount; recs[0].cat = rec.cat;
+      recs[0].tone = rec.tone; recs[0].amount = rec.amount; recs[0].cat = rec.cat; recs[0].order = rec.order;
       writeRecords(recs);
       state.current = recs[0].id;
       renderRecords();
@@ -2770,6 +3078,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     writeRecords(recs);
     renderRecords();
     updateDefendBtn();
+    setFlow(4);
     toast('💚 케어 완료 기록 · ' + (rec.amount > 0 ? won(rec.amount) + '원 지킴' : '건수로 집계'));
   }
 
@@ -2845,7 +3154,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   /* =========================================================
      8. copy
      ========================================================= */
-  function copyText(text, btn) {
+  function copyText(text, btn, after) {
     function done() {
       var original = btn ? btn.textContent : '';
       if (btn) {
@@ -2857,6 +3166,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         }, 1800);
       }
       toast('클립보드에 복사했어요 · 판매자센터에 붙여넣기');
+      if (after) after();
     }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text, done); });
@@ -2969,6 +3279,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     }
     state.busy = true;
     state.seed = (state.seed + 1) % 97;
+    setFlow(1);
 
     // 직접 고른 성향이 없으면 문의 내용으로 상품 성향 자동 감지
     if (!state.catManual) {
@@ -3003,6 +3314,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       renderResult(out, { time: elapsed });
       saveRecord(out);
       updateDefendBtn();
+      setFlow(2);
 
       $('#outLoading').hidden = true;
       $('#genBtn').classList.remove('loading');
@@ -3028,6 +3340,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         recs[i].tone = state.tone;
         recs[i].a = out.A; recs[i].b = out.B;
         recs[i].amount = out.guide.est.total;
+        recs[i].order = out.ctx.order || null;
         writeRecords(recs);
         break;
       }
@@ -3255,7 +3568,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     if (csOpen) { fab.classList.add('away'); return; }
     var pad = 8, need = 0;
     var r = fab.getBoundingClientRect();
-    var els = $$('#genBtn, #defendBtn, #clearAll, .copy, .gfoot .btn, .rec-bot .mini-btn');
+    var els = $$('#genBtn, #defendBtn, #clearAll, .copy, .gfoot .btn, .nextbar .btn, .rec-bot .mini-btn');
     for (var i = 0; i < els.length; i++) {
       var b = els[i].getBoundingClientRect();
       if (!b.width || !b.height) continue;
@@ -3568,6 +3881,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     state.tone = p.tone;
     $('#inquiry').value = text;
     $('#counter').textContent = text.length + ' / 700';
+    setOrder(orderSample(text, p.cat), { noRefresh: true });
+    state.orderAuto = true;
     renderPlatforms(); renderCats(); renderSituation(); renderExamples();
     sim.text = text; sim.plat = plat; sim.sit = sit; sim.recId = null; sim.phase = 'receiving';
     renderSim();
@@ -3803,6 +4118,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderCats();
+    /* 자동으로 채운 주문 정보면 성향에 맞는 예시 상품으로 다시 맞춤 */
+    if (state.orderAuto) setOrder(orderSample(($('#inquiry').value || ''), state.cat), { noRefresh: true });
     renderExamples();
     refreshLive();
     if (scroll) {
@@ -3820,6 +4137,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     renderRecords();
     $('#counter').textContent = '0 / 700';
     initStore();
+    setFlow(1);
+    updateOrdSum();
 
     // settings panel
     $('#setToggle').addEventListener('click', function () {
@@ -3844,6 +4163,16 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         toast('정책 프리셋을 적용했어요');
       });
     });
+
+    // 주문 정보 — 직접 수정하면 답변에 바로 반영
+    ['ordName', 'ordItem', 'ordOpt', 'ordDate'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () { state.orderAuto = false; state.order = readOrderInputs(); refreshLive(); });
+      el.addEventListener('blur', function () { state.order = readOrderInputs(); });
+    });
+    var ordClear = $('#ordClear');
+    if (ordClear) ordClear.addEventListener('click', clearOrder);
 
     // platform
     $('#platBtns').addEventListener('click', function (e) {
@@ -3894,9 +4223,12 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       var ssel = $('#sitSelect');
       if (ssel) ssel.value = ex.s;
       var cid = ex.c || inferCat(ex.t, catsOf(state.platform));
-      if (cid && CATS[cid]) { state.cat = cid; state.catManual = false; renderCats(); refreshLive(); }
+      if (cid && CATS[cid]) { state.cat = cid; state.catManual = false; renderCats(); }
+      setOrder(orderSample(ex.t, state.cat), { noRefresh: true });
+      state.orderAuto = true;
+      refreshLive();
       $('#inquiry').focus();
-      toast('예시를 넣었어요 · ' + CATS[state.cat].name + ' 성향으로 맞췄습니다');
+      toast('예시와 주문 정보를 넣었어요 · ' + CATS[state.cat].name + ' 성향');
     });
     var exBtn = $('#exToggle');
     if (exBtn) {
@@ -3920,17 +4252,22 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     $('#outResult').addEventListener('click', function (e) {
       var tb = e.target.closest('[data-tab]');
       if (tb) { setResultTab(tb.getAttribute('data-tab')); return; }
+      var nx = e.target.closest('[data-next]');
+      if (nx) {
+        if (lastNext && lastNext.text) copyText(lastNext.text, nx, function () { setFlow(3); });
+        return;
+      }
       var btn = e.target.closest('[data-copy]');
       if (btn) {
         var k = btn.getAttribute('data-copy');
-        if (k === 'a') copyText(lastCopy.a, btn);
-        else if (k === 'b') copyText(lastCopy.b, btn);
+        if (k === 'a') copyText(lastCopy.a, btn, function () { setFlow(3); });
+        else if (k === 'b') copyText(lastCopy.b, btn, function () { setFlow(3); });
         else if (k === 'guide') {
           var txt = $$('.gstep', this).map(function (s, i) {
             return (i + 1) + '. ' + s.querySelector('strong').textContent + ' — ' + s.querySelector('p').textContent;
           }).join('\n');
           var amt = $('.amount b', this);
-          copyText('[셀러 행동 가이드]\n' + txt + '\n보호한 매출: ' + (amt ? amt.textContent.replace(/\s+/g, '') : ''), btn);
+          copyText('[셀러 행동 가이드]\n' + txt + '\n보호한 매출: ' + (amt ? amt.textContent.replace(/\s+/g, '') : ''), btn, function () { setFlow(3); });
         }
         return;
       }
@@ -3978,6 +4315,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         state.catManual = false;
         $('#inquiry').value = r.snippet;
         $('#counter').textContent = r.snippet.length + ' / 700';
+        state.orderAuto = false;
+        setOrder(r.order || {}, { noRefresh: true });
         renderPlatforms(); renderCats(); renderSituation(); renderExamples();
         $('#inquiry').focus();
         document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
