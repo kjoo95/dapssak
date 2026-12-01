@@ -447,7 +447,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 .foot .links a:hover{color:var(--indigo-600)}
 
 /* ---------- AI 고객센터 위젯 ---------- */
-.cs-fab{position:fixed;right:20px;bottom:22px;z-index:110;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:999px;border:1px solid #1e3b2f;background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 18px 34px -16px rgba(6,52,36,.75);transition:transform .18s,opacity .2s,box-shadow .18s}
+.cs-fab{position:fixed;right:20px;bottom:22px;z-index:110;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:999px;border:1px solid #1e3b2f;background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 18px 34px -16px rgba(6,52,36,.75);transition:transform .18s,opacity .2s,box-shadow .18s,bottom .18s}
 .cs-fab:hover{transform:translateY(-2px);box-shadow:0 22px 38px -16px rgba(6,52,36,.85)}
 .cs-fab .ce{font-size:15px;line-height:1}
 .cs-fab.away{opacity:0;transform:translateY(16px) scale(.88);pointer-events:none}
@@ -502,6 +502,25 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 44px}
 .cs-trow .tdel:hover{color:#b91c1c}
 .cs-empty{font-size:11.5px;color:var(--muted);border:1px dashed #cbd5e1;border-radius:10px;padding:11px;text-align:center;line-height:1.55}
 body.cs-lock{overflow:hidden}
+
+/* ---------- launch CTA / waitlist ---------- */
+.waitlist{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;background:linear-gradient(135deg,#0f3d2e,#166534);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 20px 40px -28px rgba(6,52,36,.8)}
+.waitlist .wl-txt{flex:1;min-width:240px}
+.waitlist strong{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.waitlist p{font-size:11.8px;color:#bbf7d0;line-height:1.62;margin-top:4px}
+.waitlist .btn{background:#fde047;color:#14532d;border-color:#fde047;padding:11px 16px;font-size:13px;white-space:nowrap}
+.waitlist .btn:hover{background:#facc15;color:#14532d}
+.cta-band{background:linear-gradient(140deg,#0b1220,#0f3d2e 72%);color:#fff;border-radius:24px;padding:28px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:0 30px 60px -34px rgba(6,52,36,.75)}
+.cta-band .cb-txt{flex:1;min-width:260px}
+.cta-band .eyebrow{color:#6ee7b7}
+.cta-band h2{font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:8px 0 8px;letter-spacing:-.03em}
+.cta-band p{font-size:13px;color:#c7d2fe;line-height:1.72}
+.cta-band p b{color:#fff}
+.cta-band .cb-act{display:flex;gap:8px;flex-wrap:wrap}
+.cta-band .btn-primary{background:#fde047;color:#14532d;box-shadow:0 12px 24px -14px rgba(253,224,71,.8)}
+.cta-band .btn-primary:hover{background:#facc15;color:#14532d}
+.cta-band .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#0b1220;color:#fff;padding:11px 17px;border-radius:11px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.24s;z-index:120;box-shadow:0 18px 36px -16px rgba(0,0,0,.6);max-width:92vw;text-align:center}
@@ -618,6 +637,7 @@ body.cs-lock{overflow:hidden}
         <div class="hero-cta">
           <a class="btn btn-primary" href="#lab">지금 내 클레임으로 테스트 ⚡</a>
           <a class="btn btn-ghost" href="#pricing">요금제 보기</a>
+          <a class="btn btn-ghost" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">🔔 정식 출시 알림 신청 · 초기 혜택</a>
         </div>
         <div class="hero-points">
           <div><b>6개</b>플랫폼 규정</div>
@@ -691,12 +711,13 @@ body.cs-lock{overflow:hidden}
             <span class="mode-step">MODE 2 · 원클릭 모드</span>
             <span class="mode-badge beta">프로 플랜 · 크롬 확장 베타</span>
           </div>
-          <h3>판매자센터 옆에 답싹 버튼</h3>
-          <p class="mdesc">프로 플랜은 크롬 확장으로 동작합니다. 리뷰·문의 화면 옆에 <b>⚡ 답싹</b> 버튼이 떠서, 클릭 한 번으로 내용을 읽고 A/B 답변을 바로 입력창에 넣습니다.</p>
+          <h3>판매자센터 옆에 답싹 버튼, 등록까지 자동</h3>
+          <p class="mdesc">프로 플랜은 크롬 확장으로 동작합니다. 리뷰·문의 화면 옆에 <b>⚡ 답싹</b> 버튼이 떠서 A/B 답변을 입력창에 넣고, 원하면 <b>완전 자동 등록</b>까지 켜둘 수 있습니다.</p>
           <ul>
             <li><b>프로(월 7,900원)</b> 제공 방식</li>
             <li>리뷰·문의 읽기 → 답변 2종 → 입력창 삽입까지 <b>클릭 1회</b></li>
-            <li>복붙 실수·톤 흔들림 없이 같은 품질 유지</li>
+            <li><b>완전 자동 등록 ON/OFF</b> — 일반·긍정 리뷰는 <b>24시간 안에 자동 등록</b></li>
+            <li>악성 클레임은 사장님이 미리 정한 <b>반품·규정 선 안에서만 자동 발송</b>, 선을 넘으면 <b>1클릭 확인</b>으로 대기</li>
             <li>스마트스토어·쿠팡·지그재그 판매자센터부터 순차 지원</li>
           </ul>
           <div class="mfoot">
@@ -714,7 +735,7 @@ body.cs-lock{overflow:hidden}
               <div class="extfloat"><span class="extbtn">⚡ 답싹 3단 대응</span></div>
             </div>
           </div>
-          <p class="extnote">지금 이 페이지의 데모는 <b>복붙 모드</b>로 바로 동작합니다. 원클릭 확장은 프로 플랜 신청 후 베타 순서에 따라 제공됩니다.</p>
+          <p class="extnote">지금 이 페이지의 데모는 <b>복붙 모드</b>로 바로 동작합니다. 원클릭·자동 등록은 프로 플랜 신청 후 베타 순서에 따라 제공됩니다.</p>
         </article>
       </div>
     </div>
@@ -994,6 +1015,11 @@ body.cs-lock{overflow:hidden}
               <td class="ours">급하면 <b>복붙</b>, 반복되면 <b>프로 원클릭</b>(판매자센터 옆 버튼)</td>
             </tr>
             <tr>
+              <th scope="row">등록 방식</th>
+              <td class="them">사람이 확인하고 직접 등록<br><span style="font-size:11px">자동 응답은 정형 문구만</span></td>
+              <td class="ours"><b>완전 자동 등록 ON/OFF</b> — 일반·긍정 리뷰는 24시간 자동, 악성 클레임은 미리 정한 규정 선 안에서만 자동·넘으면 1클릭 확인</td>
+            </tr>
+            <tr>
               <th scope="row">플랫폼 범위</th>
               <td class="them">주로 스마트스토어·쿠팡 2개 중심</td>
               <td class="ours"><b>6개 플랫폼</b> — 스마트스토어·쿠팡·지그재그·에이블리·오늘의집·톡톡</td>
@@ -1081,11 +1107,12 @@ body.cs-lock{overflow:hidden}
           <ul>
             <li>스타터의 모든 기능 + <b>복붙 모드</b></li>
             <li><b>원클릭 크롬 확장</b> (베타 · 판매자센터 옆 답싹 버튼)</li>
+            <li><b>완전 자동 등록 ON/OFF</b> — 일반·긍정 리뷰 24시간 자동 등록, 악성 클레임은 규정 선 안에서 자동 발송 또는 1클릭 확인</li>
             <li>6개 플랫폼 + <b>방어 이력·손실 방어 리포트</b></li>
             <li>팀 공유 3명 · 매장 정책 프리셋 3개</li>
             <li>정책 변경 알림 · 이의제기 템플릿 · 우선 지원</li>
           </ul>
-          <a class="btn btn-dark" href="#faq">프로 플랜 상담 신청</a>
+          <a class="btn btn-dark" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">프로 플랜 신청 · 알림 받기</a>
         </div>
       </div>
       <div class="callplan">
@@ -1095,6 +1122,13 @@ body.cs-lock{overflow:hidden}
         </div>
         <div class="cp-price">19,900원<small>월 15콜 포함 · 통화 API 연동 예정</small></div>
         <a class="btn btn-primary" href="#call">리포트 미리보기</a>
+      </div>
+      <div class="waitlist">
+        <div class="wl-txt">
+          <strong>🔔 정식 출시 알림 신청 · 초기 혜택 받기</strong>
+          <p>지금은 무료 체험만 열려 있습니다. 스타터·프로 결제와 크롬 확장, 콜 플랜 오픈 소식을 신청하신 이메일로 먼저 보내드리고 초기 할인·우선 초대를 드립니다.</p>
+        </div>
+        <a class="btn" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">구글 폼으로 신청하기 →</a>
       </div>
       <p class="plan-note">부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화되고, 스타터는 경쟁 SaaS 최저 요금(월 19,900원대)의 <b>약 1/5 가격</b>입니다.</p>
     </div>
@@ -1146,9 +1180,34 @@ body.cs-lock{overflow:hidden}
           <p>통화 전 문자로 먼저 안내하고, 받지 않거나 거절하면 <b>문자·톡톡 대응으로 자동 전환</b>됩니다. 통화 내용은 요약만 저장하고 주문 정보는 마스킹하며, 녹취는 고객 동의 후 30일 보관 후 파기하는 구조로 준비하고 있습니다.</p>
         </details>
         <details>
+          <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
+          <p>프로 플랜의 원클릭 모드는 <b>완전 자동 등록 ON/OFF</b>를 선택할 수 있습니다. <b>ON</b>으로 두면 일반·긍정 리뷰는 24시간 안에 자동 등록되고, 악성 클레임도 사장님이 미리 정해둔 <b>반품·규정 선</b>(예: 왕복 배송비 6,000원, 부분환불 30%까지) 안에서는 자동 발송됩니다. 그 선을 넘는 요구(현금 보상·반품 불가 상품 환불 등)는 자동으로 나가지 않고 <b>1클릭 확인</b> 대기로 남습니다. 답변 누르기조차 싫은 분은 ON, 매 건 직접 보고 싶은 분은 OFF로 두면 됩니다.</p>
+        </details>
+        <details>
+          <summary>정식 출시 전인데 결제할 수 있나요?</summary>
+          <p>지금은 <b>무료 체험</b>만 열려 있고, 스타터·프로·콜 플랜 결제는 정식 오픈 후 열립니다. <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>을 남겨주시면 초기 할인과 우선 초대를 먼저 보내드립니다. 신청은 구글 폼으로만 접수하며 카드 정보는 받지 않습니다.</p>
+        </details>
+        <details>
           <summary>플랫폼을 추가할 계획이 있나요?</summary>
           <p>11번가·G마켓·SSG·카카오톡 채널 순으로 검토하고 있습니다. 프로 플랜은 정책이 추가되면 알림으로 먼저 안내드립니다.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAUNCH CTA ================= -->
+  <section class="section" id="launch">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cb-txt">
+          <span class="eyebrow">EARLY ACCESS · 정식 출시 알림</span>
+          <h2>정식 출시 알림 신청 · 초기 혜택 받기</h2>
+          <p>스타터·프로 결제, 프로 크론 확장(<b>완전 자동 등록 ON/OFF</b>), AI 전화 CS 콜 플랜이 열리는 날 <b>신청하신 이메일로 먼저</b> 알려드립니다. 초기 할인과 우선 초대도 함께 보내드립니다. 카드 정보는 받지 않습니다.</p>
+        </div>
+        <div class="cb-act">
+          <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청 →</a>
+          <a class="btn btn-ghost" href="#lab">먼저 무료로 써보기</a>
+        </div>
       </div>
     </div>
   </section>
@@ -3104,20 +3163,26 @@ body.cs-lock{overflow:hidden}
     fabAvoid();
   }
 
-  /* 고객센터 버튼이 답변 생성·복사 같은 주요 버튼을 가리지 않도록 */
+  /* 고객센터 버튼이 답변 생성·복사 같은 주요 버튼을 가리지 않도록: 겹치면 위로 비켜섭니다 */
   function fabAvoid() {
     var fab = $('#csFab');
     if (!fab) return;
+    if (fab._base == null) fab._base = parseFloat(getComputedStyle(fab).bottom) || 16;
+    fab.style.bottom = '';
+    fab.classList.remove('away');
     if (csOpen) { fab.classList.add('away'); return; }
+    var pad = 8, need = 0;
     var r = fab.getBoundingClientRect();
-    var pad = 8, hit = false;
-    var els = $$('#genBtn, #defendBtn, #clearAll, .copy, .gfoot .btn, .rec-bot .mini-btn, .tdel');
+    var els = $$('#genBtn, #defendBtn, #clearAll, .copy, .gfoot .btn, .rec-bot .mini-btn');
     for (var i = 0; i < els.length; i++) {
       var b = els[i].getBoundingClientRect();
       if (!b.width || !b.height) continue;
-      if (b.right > r.left - pad && b.left < r.right + pad && b.bottom > r.top - pad && b.top < r.bottom + pad) { hit = true; break; }
+      if (b.right > r.left - pad && b.left < r.right + pad && b.bottom > r.top - pad && b.top < r.bottom + pad) {
+        need = Math.max(need, Math.ceil(r.bottom - b.top + 14));
+      }
     }
-    fab.classList.toggle('away', hit);
+    if (need > 0 && need <= 240) fab.style.bottom = (fab._base + need) + 'px';
+    else if (need > 240) fab.classList.add('away');
   }
 
   /* =========================================================
