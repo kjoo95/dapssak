@@ -1788,7 +1788,7 @@ body.onb-lock{overflow:hidden}
       id: 'digital', name: '가전·디지털', emoji: '🔌',
       desc: '초기 불량인지 사용 중 고장인지가 쟁점입니다',
       proof: '전원을 켜는 10초 작동 영상, 시리얼 라벨, 구성품 전수 사진을 한 번에 받아두세요.',
-      A: '초기 불량인지 확인하기 위해 전원을 켜는 10초 작동 영상과 시리얼·구성품 사진을 부탁드립니다. 확인되면 제조사 A/S 또는 신품 교환으로 처리하고, 불량 판정서가 있으면 왕복 배송비 없이 진행해 드리겠습니다.',
+      A: '초기 불량인지 확인하기 위해 전원을 켜는 10초 작동 영상과 시리얼·구성품 사진을 부탁드립니다. 확인되면 제조사 A/S 또는 신품 교환으로 처리하고, 불량 판정서가 있으면 배송비 부담 없이 진행해 드리겠습니다.',
       B: '초기 불량은 제조사 A/S·불량 판정서로 확인하고, 개봉·사용으로 가치가 감소한 경우 청약철회 제한(전자상거래법 제17조 제2항 제2호). 구성품 누락·시리얼 불일치는 판매자 귀책',
       guide: '작동 영상·시리얼·구성품 사진을 받고 제조사 A/S 접수번호를 확보한 뒤, 교환과 수리 중 빠른 쪽으로 안내하세요.',
       risk: '박스·본체·보증서의 시리얼이 다르면 판매자 귀책이 되니 출고 전 대조 기록을 남기세요.'
@@ -2127,7 +2127,7 @@ body.onb-lock{overflow:hidden}
     damage: {
       damage: {
         A: '사진 2장(박스 외관 + 문제 부위)만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다.',
-        B: '파손이 확인되면 판매자 귀책으로 왕복 배송비 없이 교환 또는 환불 처리합니다(전자상거래법 제17조 제3항·제18조 제10항).'
+        B: '파손이 확인되면 판매자 귀책으로 배송비 부담 없이 교환 또는 환불 처리합니다(전자상거래법 제17조 제3항·제18조 제10항).'
       },
       worn: {
         A: '사용 흔적이 함께 보이면 제조 하자와 구분이 필요해 검수 사진을 한 장 더 요청드릴 수 있어요.',
@@ -2343,6 +2343,57 @@ body.onb-lock{overflow:hidden}
   };
 
   /* =========================================================
+     3-1. 판매자 귀책 감지 — 배송비 0원 안전장치
+     파손·오배송·불량/하자·유통기한 경과처럼 판매자 잘못이 의심되거나
+     명백한 건에서는 왕복 배송비 청구 문구(6,000원 등)를 절대 만들지 않는다.
+     ========================================================= */
+  var FAULT_RE = {
+    wrong: /(오배송|다른\s*(상품|제품|색상|색|사이즈|옷|물건)[^.!?]{0,10}(왔|보내|배송|도착|받)|잘못\s*(보내|배송|왔|들어)|누락|빠져\s*있|빠진|빠짐|하나\s*(가\s*)?없|구성품[^.!?]{0,10}(없|부족))|(받은\s*게|온\s*게)[^.!?]{0,10}다른\s*(상품|색|사이즈)/,
+    damage: /(파손|깨져|깨졌|깨짐|부서져|부서진|불량|하자|고장|작동[^.!?]{0,8}(안|않|불)|전원[^.!?]{0,8}(안|않|불)|찢어|찢어진|터져|터진|구멍|흠집|긁힘|긁혀|눌려|찍혀)/,
+    expire: /((유통기한|소비기한)[^.!?]{0,12}(지났|지난|지남|경과|넘|임박)|변질|상했|상한|이물|곰팡이|쉬은|썩)/,
+    doubt: /(불량|하자|이상한|이상해|이상함|문제가\s*있는\s*것\s*같|고장\s*같)/,
+    hard: /(파손|깨져|깨졌|깨짐|부서져|부서진|찢어|찢어진|터져|터진|구멍|흠집|긁힘|긁혀|눌려|찍혀|고장)/,
+    soft: /(색상|색깔|소재|재질|사이즈|실측|보풀|실밥|잡사|털|물빠짐|워싱|냄새)/
+  };
+
+  /* 'seller' = 판매자 귀책 명백/강한 의심 → 배송비 청구 금지
+     'unclear' = 불량 주장 + 공정 범위·단순변심 단서 → 검수 후 분기 안내
+     'none'    = 구매자 귀책(단순변심 등) → 기존 배송비 안내 유지 */
+  function faultOf(text, situation) {
+    var t = text || '';
+    if (situation === 'damage') return 'seller';
+    if (FAULT_RE.wrong.test(t) || FAULT_RE.expire.test(t)) return 'seller';
+    if (FAULT_RE.damage.test(t)) {
+      if (!FAULT_RE.hard.test(t) && FAULT_RE.soft.test(t)) return 'unclear';
+      return 'seller';
+    }
+    if (FAULT_RE.doubt.test(t)) return 'unclear';
+    return 'none';
+  }
+
+  var FAULT_COPY = {
+    seller: {
+      A: '저희 측 확인 및 귀책 사유에 해당하는 경우 회수·교환 배송비는 전액 저희가 부담합니다 (고객님 추가 비용 0원).',
+      photo: '사진 2장(박스 외관 + 문제 부위)만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다.',
+      B: '비용: 파손·오배송·불량으로 확인되면 회수·교환 배송비는 전액 판매자 부담 (고객님 추가 비용 0원, 전자상거래법 제17조 제3항·제18조 제10항)',
+      footer: '· 교환·반품: 수령 후 7일 이내 신청 / 저희 측 확인 및 귀책 사유에 해당하는 경우 회수·교환 배송비는 전액 저희가 부담합니다 (고객님 추가 비용 0원)',
+      tip: '판매자 귀책이 의심되는 건입니다. 배송비 청구 문구 없이 사진 확인 → 교환·환불 접수로 안내하고, 회수·재발송 기한을 문자로 남기세요.'
+    },
+    unclear: {
+      A: '검수 결과 제작 불량·오배송으로 확인되면 배송비는 전액 저희가 부담하며, 정상 상품의 단순변심인 경우에만 왕복 배송비가 안내됩니다.',
+      photo: '사진 한 장만 보내주시면 검수 후 배송비 부담 주체까지 함께 안내드리겠습니다.',
+      B: '비용: 검수 결과 제작 불량·오배송으로 확인되면 배송비 전액 판매자 부담, 정상 상품의 단순변심인 경우에만 왕복 배송비 구매자 부담(전자상거래법 제18조 제9항)',
+      footer: '· 교환·반품: 수령 후 7일 이내 신청 / 검수 결과 제작 불량·오배송이면 배송비 전액 저희 부담, 정상 상품의 단순변심인 경우에만 왕복 배송비 안내',
+      tip: '실물 확인 전에는 배송비 청구를 확정하지 말고, 검수 결과에 따라 부담 주체가 나뉜다는 점을 먼저 안내하세요.'
+    }
+  };
+
+  /* 문구가 배송비·회수비 청구를 암시하는지 (판매자 귀책 건에서 걸러내기) */
+  function chargeRisk(t) {
+    return /((배송비|회수비|반품비)[^.!?]{0,6}(다르게|별도|추가|발생|부과|청구|차감))/.test(t || '');
+  }
+
+  /* =========================================================
      4. loss estimate
      ========================================================= */
   function estimate(c) {
@@ -2353,7 +2404,13 @@ body.onb-lock{overflow:hidden}
       if (amount > 0) items.push({ label: label, amount: Math.round(amount), note: note || '' });
     }
     if (c.situation === 'return') {
-      add('왕복 반품 배송비 (구매자 귀책)', fee);
+      if (c.fault === 'seller') {
+        /* 판매자 귀책 건 — 고객에게 청구되는 배송비는 0원 */
+      } else if (c.fault === 'unclear') {
+        add('왕복 반품 배송비 (단순변심 확정 시)', fee);
+      } else {
+        add('왕복 반품 배송비 (구매자 귀책)', fee);
+      }
       if (has('worn') || has('tag')) add('재판매 불가 상품 대금', unit, APPAREL[c.cat] ? '착용·택 제거로 청약철회 제한 시' : '개봉·사용으로 청약철회 제한 시');
       if (has('free')) add('무료배송 초도 배송비', Math.round(fee / 2), '무료 조건 미충족분');
     } else if (c.situation === 'damage') {
@@ -2379,9 +2436,15 @@ body.onb-lock{overflow:hidden}
 
   function policyBlock(c) {
     var lines = [];
-    lines.push('· 교환·반품: 수령 후 7일 이내 신청 / 왕복 배송비 ' + won(c.st.returnFee) + '원 (불량·오배송은 무료)');
+    var F = FAULT_COPY[c.fault] || null;
+    if (F) {
+      /* 판매자 귀책·귀책 미확정 건: 배송비 금액을 푸터에 절대 넣지 않는다 */
+      lines.push(F.footer);
+    } else {
+      lines.push('· 교환·반품: 수령 후 7일 이내 신청 / 왕복 배송비 ' + won(c.st.returnFee) + '원 (불량·오배송은 무료)');
+    }
     if (c.st.cs) lines.push('· 반품 수거지·CS: ' + c.st.cs);
-    if (c.st.policy) lines.push('· 정책: ' + c.st.policy);
+    if (c.st.policy && !F) lines.push('· 정책: ' + c.st.policy);
     return '[교환·반품 안내]\n' + lines.join('\n');
   }
 
@@ -2397,6 +2460,9 @@ body.onb-lock{overflow:hidden}
     var order = (SITUATION_CUES[c.situation] || []).slice();
     var skip = (HANDLED_BY_RESOLVE[c.situation] || []).slice();
     if (!APPAREL[c.cat]) skip = skip.concat(CAT_CUE_SKIP[c.cat] || []);
+    // 판매자 귀책 건에서는 '배송비 청구'·'구매자 귀책' 프레임 문장을 붙이지 않는다
+    if (c.fault === 'seller') skip = skip.concat(['free', 'worn', 'tag']);
+    else if (c.fault === 'unclear') skip = skip.concat(['free']);
     order = order.filter(function (id) { return skip.indexOf(id) === -1; });
     // 택 제거 + 착용 흔적이 함께 있으면 더 무거운 '착용' 기준으로 한 번만 안내
     if (c.situation === 'return' && c.cues.indexOf('worn') >= 0 && c.cues.indexOf('tag') >= 0) {
@@ -2425,34 +2491,41 @@ body.onb-lock{overflow:hidden}
     var T = TONES[c.tone];
     var has = function (id) { return c.cues.indexOf(id) >= 0; };
     var p = [];
+    var F = FAULT_COPY[c.fault] || null;
 
     if (c.situation === 'return') {
-      if (has('tag') || has('worn')) {
+      if (F) {
+        p.push(F.A);
+        p.push(F.photo);
+      } else if (has('tag') || has('worn')) {
         p.push(APPAREL[c.cat]
           ? '이 경우에도 그냥 돌려보내지 마시고, 상태 사진을 한 장 보내주시면 부분환불로 접수해 드리겠습니다.'
           : '개봉·사용 흔적이 확인되면 부분환불이나 교환으로 조정해 드릴 수 있으니 상태 사진을 한 장 보내주세요.');
       } else {
         p.push('수령 후 7일 이내라면 단순변심 반품이 가능하고, 왕복 반품 배송비 ' + fee + '원만 부담하시면 됩니다. 수거는 ' + (c.st.cs || '저희CS') + '로 접수해 드릴게요.');
       }
-      if (has('free')) {
+      if (!F && has('free')) {
         p.push('상품 안내에 무료 반품 조건이 적혀 있지 않다면 배송비는 규정대로 청구되는 점 양해 부탁드립니다. 대신 ' + coupon + '원 쿠폰을 함께 드려 실제 부담은 ' + won(Math.max(0, c.st.returnFee - c.st.coupon)) + '원 정도로 줄여드리겠습니다.');
       }
-      if (!has('size')) p.push('대안으로 무료 교환 1회도 가능합니다. 원하시는 쪽으로 바로 접수해 드릴게요.');
+      if (!F && !has('size')) p.push('대안으로 무료 교환 1회도 가능합니다. 원하시는 쪽으로 바로 접수해 드릴게요.');
     } else if (c.situation === 'damage') {
-      p.push('사진 2장(박스 외관 + 문제 부위)만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다. 파손·오배송은 왕복 배송비 없이 진행됩니다.');
+      p.push(F ? F.A : '저희 측 확인 및 귀책 사유에 해당하는 경우 회수·교환 배송비는 전액 저희가 부담합니다 (고객님 추가 비용 0원).');
+      p.push(F ? F.photo : '사진 2장(박스 외관 + 문제 부위)만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다.');
       if (has('wrong')) p.push('오배송이면 회수 후 맞는 상품으로 다시 보내드리고, 급하시면 새 상품을 먼저 발송해 드리는 방법도 있습니다.');
       p.push('회수는 접수 후 1~3영업일, 교환품 발송은 검수 후 1~2영업일 안에 도착하도록 준비하겠습니다.');
     } else if (c.situation === 'review1') {
       p.push('말씀하신 부분은 바로 확인했습니다. 실제 하자라면 교환·환불로 처리하고, 저희 안내가 부족했다면 상세페이지의 실측·소재 안내를 바로 보강하겠습니다.');
       p.push('리뷰는 구매자님 판단에 맡기고, 저희는 문제 해결로 보답하겠습니다.');
+      if (F) p.push(F.A);
     } else if (c.situation === 'hold') {
       p.push('정산 상태와 보류 사유를 확인했습니다. 해제 예정일과 처리 절차를 오늘 안에 다시 정리해 안내드리겠습니다.');
       p.push('정품 관련 문의는 매입처 세금계산서와 정품 인증 자료로 바로 소명하겠습니다.');
     } else if (c.situation === 'talk') {
       p.push('확인되는 대로 교환·부분환불 중 빠른 쪽으로 정리해 당일 안에 안내드리겠습니다.');
+      if (F) p.push(F.A);
     }
 
-    if (c.situation !== 'review1' && c.st.policy && c.tone === 'lite') {
+    if (c.situation !== 'review1' && c.st.policy && c.tone === 'lite' && !F) {
       p.push('저희는 ' + c.st.policy + ' 기준으로 처리하고 있습니다.');
     }
     if (c.tone === 'comeback' && c.situation !== 'review1') {
@@ -2473,7 +2546,8 @@ body.onb-lock{overflow:hidden}
     var alt = EMPATHY_ALT[c.situation] && EMPATHY_ALT[c.situation][c.tone];
     if (alt) emp.push(alt);
     p.push(pick(emp, 'emp' + c.situation + c.tone));
-    if (cat && c.tone !== 'lite') p.push(cat.A);
+    /* 판매자 귀책 건에서는 '단순변심 반품 제한' 성격의 상품 성향 문장을 앞세우지 않는다 */
+    if (cat && c.tone !== 'lite' && c.fault !== 'seller') p.push(cat.A);
     var lines = cueLines(c, 'A');
     if (c.tone === 'lite') lines = lines.slice(0, 1);
     lines.slice(0, c.tone === 'lite' ? 1 : 2).forEach(function (l) { p.push(l); });
@@ -2489,17 +2563,32 @@ body.onb-lock{overflow:hidden}
     var P = PLATFORMS[c.platform];
     var rows = [];
     var has = function (id) { return c.cues.indexOf(id) >= 0; };
+    var F = FAULT_COPY[c.fault] || null;
 
     if (c.situation === 'return') {
-      rows.push('기한: 수령 후 7일 이내 단순변심 반품 가능');
-      rows.push('비용: 반환에 필요한 배송비 ' + won(c.st.returnFee) + '원은 구매자 부담 (전자상거래법 제18조 제9항)');
-      if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
-        ? '제한: 착용·세탁·택 제거로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.'
-        : '제한: 개봉·사용으로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
-      rows.push('플랫폼: ' + P.citeReturn);
-      rows.push('처리: 배송비 확인 후 3영업일 안에 환불, 미확인 시 환불 보류');
+      if (F && c.fault === 'seller') {
+        rows.push('기한: 수령 후 7일 이내 신청 (파손·오배송은 3개월 또는 안 날부터 30일)');
+        rows.push(F.B);
+        rows.push('증빙: 박스 외관·문제 부위 사진, 개봉 영상이 있으면 함께 요청');
+        rows.push('처리: 확인 즉시 교환 또는 환불로 접수, 회수·재발송 기한을 문자로 안내');
+        rows.push('플랫폼: ' + P.citeDamage);
+      } else if (F) {
+        rows.push('기한: 수령 후 7일 이내 신청');
+        rows.push(F.B);
+        rows.push('증빙: 문제 부위·포장 사진, 실측·색상 비교 사진');
+        rows.push('처리: 검수 결과에 따라 부담 주체를 확정하고 3영업일 안에 교환·환불');
+        rows.push('플랫폼: ' + P.citeReturn);
+      } else {
+        rows.push('기한: 수령 후 7일 이내 단순변심 반품 가능');
+        rows.push('비용: 반환에 필요한 배송비 ' + won(c.st.returnFee) + '원은 구매자 부담 (전자상거래법 제18조 제9항)');
+        if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
+          ? '제한: 착용·세탁·택 제거로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.'
+          : '제한: 개봉·사용으로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
+        rows.push('플랫폼: ' + P.citeReturn);
+        rows.push('처리: 배송비 확인 후 3영업일 안에 환불, 미확인 시 환불 보류');
+      }
     } else if (c.situation === 'damage') {
-      rows.push('접수: 파손·오배송은 판매자 귀책으로 보고 왕복 배송비 없이 교환 또는 환불 (전자상거래법 제17조 제3항·제18조 제10항)');
+      rows.push('접수: 파손·오배송은 판매자 귀책으로 보고 배송비 부담 없이 교환 또는 환불 (전자상거래법 제17조 제3항·제18조 제10항)');
       rows.push('증빙: 박스 외관과 문제 부위 사진, 개봉 영상이 있으면 함께 요청');
       rows.push('기한: 수령 후 3개월 이내 또는 그 사실을 안 날부터 30일 이내');
       if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
@@ -2533,12 +2622,15 @@ body.onb-lock{overflow:hidden}
     var cat = CATS[c.cat];
     var head = pick(T.greet, 'bgreet' + c.tone)(c.st.store);
     var rows = resolveB(c).split('\n');
-    if (cat) rows.splice(1, 0, '상품 성향(' + cat.name + '): ' + cat.B);
+    if (cat && !(c.fault === 'seller' && chargeRisk(cat.B))) rows.splice(1, 0, '상품 성향(' + cat.name + '): ' + cat.B);
     var extras = B_EXTRA[c.situation] || [];
-    if (extras.length) rows.push(extras[state.seed % extras.length]);
+    if (extras.length) {
+      var extra = extras[state.seed % extras.length];
+      if (!(c.fault && /(배송비|회수비|반품비)/.test(extra))) rows.push(extra);
+    }
     var intro = pick(B_INTRO[c.situation], 'bintro' + c.situation);
     var body = head + '\n\n' + intro + '\n\n' + rows.map(function (r) { return '· ' + r; }).join('\n');
-    if (c.st.policy) body += '\n\n· 판매자 정책: ' + c.st.policy;
+    if (c.st.policy && !c.fault) body += '\n\n· 판매자 정책: ' + c.st.policy;
     if (c.tone === 'lite') {
       body = c.st.store + '입니다.\n\n' + rows.slice(0, 3).map(function (r) { return '· ' + r; }).join('\n');
     }
@@ -2688,6 +2780,8 @@ body.onb-lock{overflow:hidden}
       case 'review1':
         return '공개 답글은 24시간 안에 등록하세요. 리뷰 삭제를 조건으로 쿠폰·현금을 제안하면 표시·광고법·플랫폼 정책 위반 소지가 있어 금지입니다.';
       case 'return':
+        if (c.fault === 'seller') return FAULT_COPY.seller.tip;
+        if (c.fault === 'unclear') return FAULT_COPY.unclear.tip;
         return '답변에 반품 기한과 왕복 배송비 ' + fee + '원을 명시하면 분쟁이 줄어듭니다. 배송비 입금 전에는 환불보류로 막아두세요.';
       case 'damage':
         return '사진 요청 → 귀책 확인 → 교환·부분환불까지 한 번에 안내하고, 회수·재발송 기한을 문자로 남기세요.';
@@ -2734,15 +2828,16 @@ body.onb-lock{overflow:hidden}
     var P = PLATFORMS[c.platform];
     var cat = CATS[c.cat];
     var est = estimate(c);
+    var pathKey = (c.fault === 'seller' && pkey(c.situation) === 'return') ? 'damage' : pkey(c.situation);
     var steps = [
       { t: '증빙부터 확보', d: cat ? (cat.proof + (c.situation === 'return' ? '' : ' ' + proofFor(c))) : proofFor(c) }
     ];
     if (cat) steps.push({ t: cat.emoji + ' ' + cat.name + ' 기준 처리', d: cat.guide });
-    steps.push({ t: '플랫폼에서 처리', d: P.paths[pkey(c.situation)] });
+    steps.push({ t: '플랫폼에서 처리', d: P.paths[pathKey] });
     steps.push({ t: '답변 보내고 기록', d: sendTip(c) });
     var risk = riskFor(c);
     if (cat && cat.risk) risk += ' ' + cat.risk;
-    return { steps: steps, est: est, risk: risk, path: P.paths[pkey(c.situation)], cat: cat };
+    return { steps: steps, est: est, risk: risk, path: P.paths[pathKey], cat: cat };
   }
 
   function buildAll() {
@@ -2759,6 +2854,7 @@ body.onb-lock{overflow:hidden}
       cues: a.cues,
       stars: a.stars,
       demand: a.demand,
+      fault: faultOf(text, state.situation),
       st: getSettings(),
       text: text,
       seed: state.seed
@@ -2793,6 +2889,8 @@ body.onb-lock{overflow:hidden}
       chips.push('<span class="kw">' + esc(CUE_LABEL[id] || id) + '</span>');
     });
     if (c.cues.indexOf('noPhoto') >= 0) chips.push('<span class="kw star">사진 미첨부</span>');
+    if (c.fault === 'seller') chips.push('<span class="kw star">판매자 귀책 · 배송비 0원</span>');
+    else if (c.fault === 'unclear') chips.push('<span class="kw star">귀책 미확정 · 검수 후 분기</span>');
 
     var est = out.guide.est;
     var zeroNote = {
@@ -2810,7 +2908,7 @@ body.onb-lock{overflow:hidden}
       talk: '현금성 손실 없음 · 응답률 보호'
     };
     var amountHtml = est.total > 0
-      ? '<div class="amount"><div><small>보호한 매출 (현금 기준)</small><b>' + won(est.total) + '<span>원</span></b></div><div class="risknote">대표 상품 단가 ' + won(c.st.unitPrice) + '원 · 왕복 배송비 ' + won(c.st.returnFee) + '원 기준 추정</div></div>'
+      ? '<div class="amount"><div><small>보호한 매출 (현금 기준)</small><b>' + won(est.total) + '<span>원</span></b></div><div class="risknote">대표 상품 단가 ' + won(c.st.unitPrice) + '원' + (c.fault === 'seller' ? ' · 판매자 귀책 건(고객 배송비 부담 0원)' : c.fault === 'unclear' ? ' · 귀책 확정 전(검수 후 배송비 부담 결정)' : ' · 왕복 배송비 ' + won(c.st.returnFee) + '원') + ' 기준 추정</div></div>'
       : '<div class="amount"><div><small>보호한 매출 (현금 기준)</small><b>0<span>원</span></b></div><div class="risknote">' + zeroNote[c.situation] + '</div></div>';
 
     var breakdown = '';
@@ -2837,7 +2935,7 @@ body.onb-lock{overflow:hidden}
         '<div class="gsteps">' + steps + '</div>' +
         amountHtml + breakdown +
         '<div class="grisk">⚠ ' + esc(out.guide.risk) + '</div>' +
-        '<div class="gpath"><b>이의제기·확인 경로</b> · ' + esc(P.paths[pkey(c.situation)]) + '</div>' +
+        '<div class="gpath"><b>이의제기·확인 경로</b> · ' + esc(out.guide.path) + '</div>' +
         '<div class="gfoot"><button class="btn btn-success" type="button" id="defendBtn">💚 케어 완료로 기록</button>' +
           '<button class="btn btn-ghost" type="button" data-copy="guide">가이드 복사</button>' +
           '<span class="saved-note" id="savedNote">기록에 저장됨 ✓</span></div>' +
@@ -3645,7 +3743,7 @@ body.onb-lock{overflow:hidden}
       html += '<div class="sim-flow auto"><b>✅ 규정 범위 내 자동 답변 처리 완료</b> <span style="font-weight:700">(시뮬레이션)</span>' +
         '<div class="sim-lines">' +
         '<span>· ' + esc(P.short) + ' 규정 · ' + esc(S.name) + ' 기준으로 <b>안 A(달래기)·안 B(규정 근거)</b>를 만들고 안 A를 등록했습니다.</span>' +
-        '<span>· 사장님이 고른 <b>' + esc(M.name) + '</b> 상태라 확인 없이 처리했고, 왕복 반품배송비 ' + won(p.returnFee) + '원 선 안에서만 답했습니다.</span>' +
+        '<span>· 사장님이 고른 <b>' + esc(M.name) + '</b> 상태라 확인 없이 처리했고, ' + (faultOf(sim.text, sim.sit) === 'seller' ? '판매자 귀책 건이라 배송비 청구 없이 교환·환불 안내로만 답했습니다.' : '왕복 반품배송비 ' + won(p.returnFee) + '원 선 안에서만 답했습니다.') + '</span>' +
         '<span>· 케어 기록 자동 누적 +1건' + (rec ? ' · 지킨 금액 ' + won(rec.amount) + '원' : '') + '</span>' +
         '</div></div>';
       badge.textContent = '자동 등록 완료';
