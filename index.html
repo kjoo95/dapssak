@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>답싹(Dapssak) — 스마트스토어·쿠팡 셀러를 위한 3초 CS·리뷰 매니저</title>
+<meta name="description" content="까다로운 문의와 리뷰에 감정 소모 없이, 스토어 말투와 규정만 넣으면 3초 만에 정중한 답변이 나오는 셀러 전용 CS·리뷰 매니저 답싹(Dapssak).">
+<style>
+:root{
+  --indigo-50:#eef2ff; --indigo-100:#e0e7ff; --indigo-200:#c7d2fe;
+  --indigo-500:#6366f1; --indigo-600:#4f46e5; --indigo-700:#4338ca;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0;
+  --bg:#ffffff; --bg-2:#f8fafc;
+  --amber:#f59e0b; --ok:#10b981;
+  --radius:20px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;color:var(--ink);background:var(--bg);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{letter-spacing:-.03em;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.bolt{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;color:#fde047;background:linear-gradient(135deg,#818cf8,#4338ca);box-shadow:0 4px 10px -3px rgba(79,70,229,.55);flex:none}
+.logo small{font-weight:700;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-left:-2px}
+.nav-links{display:flex;gap:26px;margin-left:auto}
+.nav-links a{font-size:14.5px;font-weight:600;color:var(--ink-2);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--indigo-600)}
+.nav .btn{padding:9px 16px;font-size:13.5px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:13px;font-family:inherit;font-weight:800;font-size:15px;line-height:1.2;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;box-shadow:0 10px 24px -12px rgba(67,56,202,.85)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 28px -12px rgba(67,56,202,.95)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--indigo-200);color:var(--indigo-700);background:var(--indigo-50)}
+.btn:focus-visible{outline:3px solid var(--indigo-200);outline-offset:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:118px 0 66px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-38%;left:-8%;width:70%;height:120%;background:radial-gradient(circle at 40% 40%,rgba(99,102,241,.17),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-10%;top:8%;width:45%;height:80%;background:radial-gradient(circle at 50% 50%,rgba(250,204,21,.13),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:54px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--indigo-200);color:var(--indigo-700);font-size:12.5px;font-weight:800;padding:6px 13px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;margin:18px 0 16px;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#4f46e5 10%,#7c3aed 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.75}
+.hero-sub b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-cta .btn{padding:15px 24px;font-size:15.5px}
+.hero-points{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-points div{font-size:12.5px;color:var(--muted);font-weight:600}
+.hero-points b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.03em;font-weight:800}
+
+/* hero mock */
+.mock{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px -30px rgba(15,23,42,.35);padding:20px;transform:rotate(.6deg)}
+.mock-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted);padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.mock-head .stars{color:#f59e0b;letter-spacing:1px;font-size:12px}
+.mock-head .who{margin-left:auto;font-weight:600;color:#94a3b8}
+.mock-review{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px;color:var(--ink-2);margin:14px 0 0;line-height:1.65}
+.mock-flow{display:flex;align-items:center;gap:8px;margin:12px 0 10px;font-size:11.5px;font-weight:800;color:var(--indigo-600)}
+.mock-flow i{flex:1;height:1px;background:linear-gradient(90deg,var(--indigo-200),transparent)}
+.mock-reply{background:linear-gradient(180deg,#f5f3ff,#eef2ff);border:1px solid var(--indigo-100);border-radius:14px;padding:14px 15px}
+.mock-reply .tagline{font-size:11px;font-weight:800;color:var(--indigo-700);background:#fff;display:inline-block;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.mock-reply p{font-size:13px;color:#3730a3;line-height:1.7}
+.mock-foot{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.mock-foot .tick{color:var(--ok);font-weight:800}
+
+/* ---------- section ---------- */
+.section{padding:90px 0}
+.section-alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:660px;margin:0 auto 44px;text-align:center}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--indigo-600)}
+.sec-head h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:15px}
+
+/* ---------- workspace ---------- */
+.ws{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:stretch}
+.ws-col{display:grid;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.step{padding:21px}
+.step-head{display:flex;gap:11px;align-items:flex-start;margin-bottom:16px}
+.step-num{flex:none;width:26px;height:26px;border-radius:9px;background:var(--indigo-50);color:var(--indigo-700);font-size:12.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.step-head h3{font-size:16px;margin:0;font-weight:800}
+.step-head p{font-size:12.5px;color:var(--muted);margin:1px 0 0}
+.label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);margin:0 0 7px}
+.input,.textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border-color .15s,box-shadow .15s;outline:none;line-height:1.55}
+.input:focus,.textarea:focus{border-color:#a5b4fc;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+.textarea{min-height:112px;resize:vertical;padding-bottom:26px}
+.fields{display:grid;gap:14px}
+
+/* tone */
+.tones{display:grid;gap:8px}
+.tone{position:relative;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:11px 13px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.tone:hover{border-color:var(--indigo-200);background:#fcfcff}
+.tone input{position:absolute;opacity:0;width:1px;height:1px}
+.tone .mark{flex:none;width:17px;height:17px;border-radius:50%;border:2px solid #cbd5e1;margin-top:3px;display:grid;place-items:center;transition:.15s}
+.tone .mark::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.tone strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.tone small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:1px}
+.tone input:checked ~ .mark{border-color:var(--indigo-600);background:var(--indigo-600)}
+.tone input:checked ~ .mark::after{transform:scale(1)}
+.tone:has(input:checked){border-color:var(--indigo-300,#a5b4fc);background:var(--indigo-50);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.tone:has(input:focus-visible){outline:3px solid var(--indigo-200);outline-offset:2px}
+
+/* rules */
+.rule{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid #f1f5f9}
+.rule:first-of-type{border-top:0}
+.switch{position:relative;flex:none;width:38px;height:22px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:background .18s}
+.switch span::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .18s}
+.switch input:checked + span{background:var(--indigo-600)}
+.switch input:checked + span::after{transform:translateX(16px)}
+.switch input:focus-visible + span{outline:3px solid var(--indigo-200);outline-offset:2px}
+.rule-txt{flex:1;min-width:0}
+.rule-txt strong{display:block;font-size:13px;font-weight:700}
+.rule-txt small{display:block;font-size:11.5px;color:var(--muted);line-height:1.45}
+.rule-input{width:96px;flex:none;padding:7px 9px;font-size:12.5px;text-align:center;border-radius:9px}
+.rule-input:disabled{background:var(--bg-2);color:#94a3b8}
+
+/* type seg */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f1f5f9;padding:5px;border-radius:13px;margin-bottom:14px}
+.seg button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:9px 4px;border-radius:9px;cursor:pointer;transition:.15s;letter-spacing:-.01em}
+.seg button:hover{color:var(--ink-2)}
+.seg button.active{background:#fff;color:var(--indigo-700);box-shadow:0 1px 3px rgba(15,23,42,.13)}
+.seg button:focus-visible{outline:2px solid var(--indigo-300,#a5b4fc);outline-offset:1px}
+
+/* examples */
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:.15s;line-height:1.3}
+.chip:hover{border-color:var(--indigo-200);background:var(--indigo-50);color:var(--indigo-700);transform:translateY(-1px)}
+.chip:focus-visible{outline:2px solid var(--indigo-300,#a5b4fc);outline-offset:2px}
+.textarea-wrap{position:relative}
+.counter{position:absolute;right:10px;bottom:8px;font-size:11px;color:#94a3b8;background:#fff;padding:0 3px;pointer-events:none}
+
+/* generate */
+.gen{width:100%;margin-top:13px;padding:15px;font-size:15.5px;border-radius:14px}
+.gen .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.gen.loading .spin{display:block}
+.gen.loading .bolt-i{display:none}
+.gen:disabled{opacity:.85;cursor:progress}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:9px}
+
+/* output */
+.out{padding:20px;display:flex;flex-direction:column;min-height:520px}
+.out-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.out-head h3{font-size:16px;margin:0;font-weight:800}
+.out-head .badge{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--indigo-700);background:var(--indigo-50);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.empty{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;border:1.5px dashed #cbd5e1;border-radius:16px;padding:38px 22px;color:var(--muted)}
+.empty .big{font-size:38px;line-height:1;margin-bottom:14px;filter:grayscale(.2)}
+.empty strong{display:block;color:var(--ink-2);font-size:14.5px;margin-bottom:6px}
+.empty p{font-size:13px;max-width:300px;line-height:1.65}
+
+.loading-box{flex:1;display:grid;place-content:center;gap:12px;padding:30px 10px}
+.loading-box .lstep{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#94a3b8;font-weight:600;transition:.2s}
+.loading-box .lstep.on{color:var(--indigo-700)}
+.loading-box .lstep.done{color:var(--ink-2)}
+.lstep .dot{width:16px;height:16px;border-radius:50%;border:2px solid #e2e8f0;display:grid;place-items:center;font-size:9px;flex:none}
+.lstep.on .dot{border-color:var(--indigo-500);border-top-color:transparent;animation:spin .7s linear infinite}
+.lstep.done .dot{border-color:var(--indigo-600);background:var(--indigo-600);color:#fff;animation:none}
+
+.result{display:grid;gap:13px}
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+.kw{background:var(--indigo-50);color:var(--indigo-700);border-radius:6px;padding:3px 8px;font-weight:800}
+.kw.star{background:#fffbeb;color:#b45309}
+.elapsed{margin-left:auto;color:var(--muted);font-weight:600}
+.reply{border:1px solid var(--line);border-left:3px solid var(--indigo-500);border-radius:13px;padding:15px 16px 12px;background:#fff;box-shadow:var(--shadow-sm)}
+.reply.b{border-left-color:var(--amber)}
+.reply-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap;row-gap:4px}
+.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.a{background:var(--indigo-50);color:var(--indigo-700)}
+.tag.b{background:#fff7ed;color:#c2410c}
+.reply-head small{font-size:11.5px;color:var(--muted)}
+.reply-text{white-space:pre-line;font-size:13.8px;color:var(--ink-2);line-height:1.78;margin:0;word-break:keep-all}
+.reply-foot{display:flex;justify-content:flex-end;margin-top:11px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.copy:hover{border-color:var(--indigo-200);color:var(--indigo-700);background:var(--indigo-50)}
+.copy.done{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.copy:focus-visible{outline:2px solid var(--indigo-300,#a5b4fc);outline-offset:2px}
+.out-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:2px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------- dashboard ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 18px;box-shadow:var(--shadow-sm)}
+.stat small{font-size:12.5px;color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:25px;letter-spacing:-.035em;margin:5px 0 2px;font-weight:800}
+.stat b span{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px}
+.stat .diff{font-size:11.5px;font-weight:800;color:#059669}
+.dash-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}
+.panel h4{margin:0 0 3px;font-size:15px;font-weight:800}
+.panel .sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:10px;margin-bottom:11px;font-size:12.5px}
+.bar-row .nm{color:var(--ink-2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:9px;border-radius:999px;background:#eef2ff;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#818cf8,#4f46e5)}
+.bar-row .pc{text-align:right;color:var(--muted);font-weight:700;font-size:12px}
+.week{display:flex;align-items:flex-end;gap:9px;height:158px;margin-top:6px}
+.week .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font-size:11px;color:var(--muted);height:100%}
+.week .col i{flex:none;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#a5b4fc,#4f46e5);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.week .col span{font-weight:700}
+.dash-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:16px}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-sm)}
+.plan.pop{border-color:var(--indigo-200);box-shadow:0 26px 50px -30px rgba(67,56,202,.55)}
+.plan.pop::before{content:"가장 인기";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:16px;margin:0 0 4px;font-weight:800}
+.plan .desc{font-size:12.5px;color:var(--muted);min-height:36px}
+.price{font-size:31px;font-weight:800;letter-spacing:-.04em;margin:12px 0 0}
+.price small{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px;font-size:13px;color:var(--ink-2)}
+.plan li{display:flex;gap:8px;line-height:1.5}
+.plan li::before{content:"✓";color:var(--indigo-600);font-weight:900;flex:none}
+.plan .btn{margin-top:auto;width:100%;padding:12px;font-size:14px}
+.plan-note{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+
+/* ---------- faq ---------- */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+details summary{cursor:pointer;list-style:none;padding:16px 18px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";margin-left:auto;color:var(--indigo-600);font-size:18px;font-weight:700;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 18px 17px;font-size:13.5px;color:var(--ink-2);line-height:1.75}
+details[open]{border-color:var(--indigo-200);box-shadow:0 10px 24px -18px rgba(67,56,202,.5)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#fff;padding:40px 0 46px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:space-between}
+.foot .logo{font-size:16px}
+.foot p{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.foot .links{display:flex;gap:16px;font-size:12.5px;color:var(--muted);font-weight:600}
+.foot .links a{text-decoration:none}
+.foot .links a:hover{color:var(--indigo-600)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 16px 34px -14px rgba(0,0,0,.55);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero{padding:104px 0 52px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .mock{transform:none;max-width:460px}
+  .ws{grid-template-columns:1fr}
+  .out{min-height:0}
+  .empty{padding:34px 18px}
+  .dash-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;gap:14px}
+  .plan.pop{transform:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .section{padding:70px 0}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .nav-in{gap:12px}
+  .nav .btn{margin-left:auto}
+}
+@media (max-width:560px){
+  .hero h1{font-size:29px}
+  .hero-sub{font-size:14.5px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-points{gap:14px}
+  .hero-points div{font-size:11.5px}
+  .sec-head{margin-bottom:32px}
+  .section{padding:60px 0}
+  .stat b{font-size:22px}
+  .seg button{font-size:12px}
+  .rule{align-items:center}
+  .rule-input{width:80px}
+  .reply-text{font-size:13.3px}
+  .input,.textarea{font-size:16px}
+  .nav .btn{padding:9px 13px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="답싹 홈으로">
+      <span class="bolt" aria-hidden="true">⚡</span>
+      답싹 <small>Dapssak</small>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#workspace">3초 답변 체험</a>
+      <a href="#dashboard">주간 리포트</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn btn-primary" href="#workspace">무료로 체험하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">⚡ MVP 프로토타입 · 설치 없이 지금 바로 체험</span>
+        <h1>스마트스토어·쿠팡 셀러를 위한<br><em>3초 CS·리뷰 매니저</em></h1>
+        <p class="hero-sub">
+          별점 테러 리뷰, 배송 지연 클레임, 똑같은 교환 문의… <b>감정 소모 없이</b> 답하려면 매번 30분이 걸렸죠.
+          스토어 말투와 규정만 한 번 넣어두면, <b>3초 만에 정중한 답변 두 가지</b>가 나옵니다. 복사해서 판매자센터에 붙여넣기만 하세요.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#workspace">바로 체험하기 ⚡</a>
+          <a class="btn btn-ghost" href="#pricing">요금제 보기</a>
+        </div>
+        <div class="hero-points">
+          <div><b>3초</b>답변 생성</div>
+          <div><b>2가지</b>말투별 버전</div>
+          <div><b>1클릭</b>복사·붙여넣기</div>
+          <div><b>0원</b>월 15건 무료</div>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-head">
+          <span class="stars">★☆☆☆☆</span>
+          <span>스마트스토어 리뷰</span>
+          <span class="who">구매자 김*님</span>
+        </div>
+        <p class="mock-review">"주문한 지 5일째인데 아직도 배송 준비 중이래요. 이게 맞나 싶네요."</p>
+        <div class="mock-flow"><span>⚡ 답싹</span><i></i><span>1.4초</span></div>
+        <div class="mock-reply">
+          <span class="tagline">공감 + 해결형</span>
+          <p>안녕하세요, 달빛스토어입니다 :)<br>기다리시는 마음에 저희도 마음이 무거워요. 출고 일정이 밀려 답답하셨을 텐데, 늦어진 점 정말 죄송합니다.<br><br>주문 내역 확인해 보니 발송이 하루 늦어졌어요. 오늘 중으로 출고되면 보통 1~2일 안에 도착하고, 송장 번호는 출고되는 대로 알림으로 바로 보내드릴게요.</p>
+        </div>
+        <div class="mock-foot"><span class="tick">✓</span> 감정 소모 없이, 정중하게 · 복사 완료</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKSPACE ============ -->
+  <section class="section section-alt" id="workspace">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">LIVE DEMO</span>
+        <h2>진짜로 답변이 나오는 체험 화면</h2>
+        <p>스토어 설정 → 문의 입력 → 3초 생성. 지금 이 자리에서 눌러보세요. 실제로 동작합니다.</p>
+      </div>
+
+      <div class="ws">
+        <!-- left column -->
+        <div class="ws-col">
+          <!-- step 1 -->
+          <section class="card step reveal" aria-labelledby="s1">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <div>
+                <h3 id="s1">내 스토어 설정</h3>
+                <p>한 번만 저장하면 계속 그 말투로 답해요</p>
+              </div>
+            </div>
+
+            <div class="fields">
+              <div>
+                <label class="label" for="storeName">스토어명</label>
+                <input class="input" id="storeName" type="text" value="달빛스토어" placeholder="예: 달빛스토어" autocomplete="organization" maxlength="20">
+              </div>
+
+              <div>
+                <span class="label" id="toneLabel">말투</span>
+                <div class="tones" role="radiogroup" aria-labelledby="toneLabel">
+                  <label class="tone">
+                    <input type="radio" name="tone" value="friendly" checked>
+                    <span class="mark" aria-hidden="true"></span>
+                    <span>
+                      <strong>😊 친근한 2030</strong>
+                      <small>해요체 · 이모지 살짝 · 리뷰 답글에 강해요</small>
+                    </span>
+                  </label>
+                  <label class="tone">
+                    <input type="radio" name="tone" value="formal">
+                    <span class="mark" aria-hidden="true"></span>
+                    <span>
+                      <strong>🎩 정중한 프리미엄</strong>
+                      <small>합니다체 · 격식 있고 신뢰감 있는 톤</small>
+                    </span>
+                  </label>
+                  <label class="tone">
+                    <input type="radio" name="tone" value="clean">
+                    <span class="mark" aria-hidden="true"></span>
+                    <span>
+                      <strong>📋 깔끔한 규정 안내</strong>
+                      <small>짧고 단정하게 · 사실과 규정 중심</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <span class="label">답변에 함께 넣을 안내</span>
+                <div class="rule">
+                  <label class="switch"><input type="checkbox" id="ruleShip" checked><span></span></label>
+                  <span class="rule-txt"><strong>배송 안내</strong><small>출고 소요일을 답변 하단에 붙여요</small></span>
+                  <input class="input rule-input" id="shipDays" value="1~2일" aria-label="출고 소요일" maxlength="12">
+                </div>
+                <div class="rule">
+                  <label class="switch"><input type="checkbox" id="ruleReturn" checked><span></span></label>
+                  <span class="rule-txt"><strong>교환·반품 규정</strong><small>기한과 배송비 기준을 함께 안내</small></span>
+                  <input class="input rule-input" id="returnDays" value="7일" aria-label="교환·반품 가능 기한" maxlength="12">
+                </div>
+                <div class="rule">
+                  <label class="switch"><input type="checkbox" id="ruleHours" checked><span></span></label>
+                  <span class="rule-txt"><strong>고객센터 운영시간</strong><small>주말 답변이 늦을 수 있다는 안내</small></span>
+                  <input class="input rule-input" id="hours" value="10~17시" aria-label="고객센터 운영시간" maxlength="14">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- step 2 -->
+          <section class="card step reveal" aria-labelledby="s2">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <div>
+                <h3 id="s2">고객 문의·리뷰 입력</h3>
+                <p>받은 그대로 붙여넣으면 됩니다 (오타도 괜찮아요)</p>
+              </div>
+            </div>
+
+            <div class="seg" role="tablist" aria-label="문의 유형">
+              <button type="button" role="tab" class="active" data-type="qna" aria-selected="true">Q&amp;A 문의</button>
+              <button type="button" role="tab" data-type="claim" aria-selected="false">불만·클레임</button>
+              <button type="button" role="tab" data-type="review" aria-selected="false">일반·포토리뷰</button>
+            </div>
+
+            <div class="examples" aria-label="빠른 예시">
+              <button type="button" class="chip" data-ex="0">⭐ 배송 지연 1점 리뷰</button>
+              <button type="button" class="chip" data-ex="1">🔁 단순변심 교환 문의</button>
+              <button type="button" class="chip" data-ex="2">💛 5점 재구매 리뷰</button>
+            </div>
+
+            <div class="textarea-wrap">
+              <label class="sr" for="inquiry">고객 문의 또는 리뷰 내용</label>
+              <textarea class="textarea" id="inquiry" maxlength="600" placeholder="예) 주문한 지 5일째인데 아직도 배송 준비 중이래요. 기다리다 지쳐서 별점 1점 드립니다."></textarea>
+              <span class="counter" id="counter">0 / 600</span>
+            </div>
+
+            <button type="button" class="btn btn-primary gen" id="genBtn">
+              <span class="bolt-i" aria-hidden="true">⚡</span>
+              <span class="spin" aria-hidden="true"></span>
+              <span id="genLabel">답싹 3초 답변 생성</span>
+            </button>
+            <p class="hint">입력한 내용은 서버로 전송되지 않아요 · 브라우저 안에서만 생성됩니다</p>
+          </section>
+        </div>
+
+        <!-- right column : output -->
+        <section class="card out reveal" aria-labelledby="s3" aria-live="polite">
+          <div class="out-head">
+            <h3 id="s3">③ 생성된 답변</h3>
+            <span class="badge" id="outBadge">2가지 버전</span>
+          </div>
+
+          <div class="empty" id="emptyState">
+            <div class="big" aria-hidden="true">⚡</div>
+            <strong>아직 답변이 없어요</strong>
+            <p>왼쪽에서 스토어 말투를 고르고 고객 문의를 넣은 뒤,<br><b>답싹 3초 답변 생성</b>을 눌러보세요.</p>
+          </div>
+
+          <div class="loading-box" id="loadingState" hidden>
+            <div class="lstep" data-step="0"><span class="dot"></span>스토어 규정 불러오는 중</div>
+            <div class="lstep" data-step="1"><span class="dot"></span>문의 키워드 분석 중</div>
+            <div class="lstep" data-step="2"><span class="dot"></span>말투에 맞춰 답변 작성 중</div>
+          </div>
+
+          <div class="result" id="result" hidden></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="section" id="dashboard">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">WEEKLY REPORT</span>
+        <h2>이번 주 CS·리뷰, 한 장으로</h2>
+        <p>“무슨 불만이 많은지”만 알아도 상세페이지와 포장이 바뀝니다. 매주 월요일 아침에 요약해 드려요.</p>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <small>평균 답변 시간</small>
+          <b>1분 12초</b>
+          <span class="diff">↓ 이전 18분 대비 93% 단축</span>
+        </div>
+        <div class="stat">
+          <small>이번 주 처리</small>
+          <b>148<span>건</span></b>
+          <span class="diff">↑ 지난주 121건</span>
+        </div>
+        <div class="stat">
+          <small>리뷰 답글률</small>
+          <b>96<span>%</span></b>
+          <span class="diff">↑ 목표 90% 달성</span>
+        </div>
+        <div class="stat">
+          <small>재구매 문의 전환</small>
+          <b>27<span>%</span></b>
+          <span class="diff">↑ 쿠폰 안내 후 8%p</span>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel reveal">
+          <h4>주요 불만 키워드 TOP 5</h4>
+          <p class="sub">이번 주 문의·리뷰 148건에서 자동 추출</p>
+
+          <div class="bar-row"><span class="nm">배송 지연</span><span class="bar"><i style="width:34%"></i></span><span class="pc">34%</span></div>
+          <div class="bar-row"><span class="nm">포장 파손</span><span class="bar"><i style="width:22%"></i></span><span class="pc">22%</span></div>
+          <div class="bar-row"><span class="nm">사이즈 문의</span><span class="bar"><i style="width:17%"></i></span><span class="pc">17%</span></div>
+          <div class="bar-row"><span class="nm">교환 지연</span><span class="bar"><i style="width:12%"></i></span><span class="pc">12%</span></div>
+          <div class="bar-row"><span class="nm">기타</span><span class="bar"><i style="width:15%"></i></span><span class="pc">15%</span></div>
+
+          <div style="margin-top:18px;padding:13px 14px;background:var(--indigo-50);border-radius:12px;font-size:12.5px;color:#3730a3;line-height:1.65">
+            <b>답싹 제안</b> · ‘배송 지연’이 1위예요. 상세페이지 상단에 출고 일정(평일 오후 2시 이전 결제 → 당일 출고)을 먼저 적어두면 문의가 30% 이상 줄어드는 경우가 많아요.
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <h4>요일별 문의량</h4>
+          <p class="sub">월~일 · 답변 완료 기준 (건)</p>
+          <div class="week">
+            <div class="col"><i style="height:46%"></i><span>월</span></div>
+            <div class="col"><i style="height:60%"></i><span>화</span></div>
+            <div class="col"><i style="height:39%"></i><span>수</span></div>
+            <div class="col"><i style="height:76%"></i><span>목</span></div>
+            <div class="col"><i style="height:88%"></i><span>금</span></div>
+            <div class="col"><i style="height:54%"></i><span>토</span></div>
+            <div class="col"><i style="height:33%"></i><span>일</span></div>
+          </div>
+          <div style="margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.65">
+            금요일 오후에 문의가 몰려요. 금요일 15시에 <b style="color:var(--ink-2)">미답변 알림</b>을 보내드릴까요?
+          </div>
+        </div>
+      </div>
+      <p class="dash-note">※ 위 수치는 화면 구성을 보여드리기 위한 예시(데모) 데이터입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section section-alt" id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">PRICING</span>
+        <h2>커피 두 잔 값으로, CS 스트레스 정리</h2>
+        <p>카드 등록 없이 무료로 시작하고, 답변이 편해지면 올리세요. 언제든 해지할 수 있어요.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>무료</h3>
+          <p class="desc">일단 써보고 싶은 셀러님께</p>
+          <div class="price">0<small>원 / 월</small></div>
+          <ul>
+            <li>월 15건 답변 생성</li>
+            <li>스토어 규정 1개 저장</li>
+            <li>3가지 말투 모두 사용</li>
+            <li>복사·붙여넣기 지원</li>
+            <li>카드 등록 없이 시작</li>
+          </ul>
+          <a class="btn btn-ghost" href="#workspace">무료로 시작하기</a>
+        </div>
+
+        <div class="plan pop reveal">
+          <h3>베이직</h3>
+          <p class="desc">매일 CS를 혼자 감당하는 1인 셀러</p>
+          <div class="price">9,900<small>원 / 월</small></div>
+          <ul>
+            <li><b>무제한</b> 답변 생성</li>
+            <li>스토어 규정 <b>3개</b> 저장</li>
+            <li>주간 CS·리뷰 요약 리포트</li>
+            <li>빠른 예시 라이브러리 (30종)</li>
+            <li>답변 즐겨찾기·다시 쓰기</li>
+          </ul>
+          <a class="btn btn-primary" href="#workspace">14일 무료로 써보기</a>
+        </div>
+
+        <div class="plan reveal">
+          <h3>프로</h3>
+          <p class="desc">리뷰로 상세페이지까지 고치는 셀러</p>
+          <div class="price">19,900<small>원 / 월</small></div>
+          <ul>
+            <li>베이직의 모든 기능</li>
+            <li><b>리뷰 키워드 리포트</b> (감정·불만 분석)</li>
+            <li><b>상세페이지 카피</b> 생성</li>
+            <li>위험 리뷰(별점 1~2) 알림</li>
+            <li>우선 지원 · 신규 기능 먼저</li>
+          </ul>
+          <a class="btn btn-ghost" href="#faq">프로 상담 신청</a>
+        </div>
+      </div>
+      <p class="plan-note">부가세 포함 금액이며, 언제든 해지할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>시작하기 전에 많이 묻는 것들</h2>
+      </div>
+
+      <div class="faq">
+        <details class="reveal">
+          <summary>스마트스토어·쿠팡과 자동으로 연동되나요?</summary>
+          <p>지금 버전은 <b>복사·붙여넣기 방식</b>이에요. 판매자센터에서 문의나 리뷰를 복사해 넣으면 답변이 나오고, 다시 붙여넣으면 끝입니다. API 자동 연동은 다음 단계로 준비하고 있어요.</p>
+        </details>
+        <details class="reveal">
+          <summary>고객 정보나 문의 내용이 저장되나요?</summary>
+          <p>이 프로토타입은 입력한 내용을 <b>브라우저 밖으로 보내지 않습니다.</b> 서버 전송도, 저장도 없어요. 스토어명·말투 같은 설정만 이 브라우저에 남겨 다음 방문 때 그대로 씁니다.</p>
+        </details>
+        <details class="reveal">
+          <summary>답변이 마음에 안 들면 어떻게 하나요?</summary>
+          <p>말투를 바꾸거나 규정 값을 고친 뒤 <b>다시 생성</b>을 누르면 문장이 조금씩 달라집니다. 생성된 답변은 복사한 뒤 자유롭게 고쳐 쓰셔도 됩니다.</p>
+        </details>
+        <details class="reveal">
+          <summary>리뷰 답글에도 쓸 수 있나요?</summary>
+          <p>네. 별점 1점 리뷰에는 <b>공감 + 해결형</b>, 만족 리뷰에는 <b>재구매 유도형</b>이 특히 잘 맞아요. 두 버전이 함께 나오니 상황에 맞는 쪽을 고르시면 됩니다.</p>
+        </details>
+        <details class="reveal">
+          <summary>결제 없이 얼마나 써볼 수 있나요?</summary>
+          <p>무료 플랜에서 <b>매월 15건</b>까지 카드 등록 없이 쓸 수 있습니다. 그 이상 필요해지면 베이직(월 9,900원)으로 올리시면 돼요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span> 답싹 <small>Dapssak</small></a>
+      <p>스마트스토어·쿠팡 셀러를 위한 CS·리뷰 매니저<br>프로토타입 v0.1 · © 2026 Dapssak</p>
+    </div>
+    <div class="links">
+      <a href="#workspace">체험하기</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">문의</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0. helpers
+     ========================================================= */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var els = {
+    store: $('#storeName'),
+    shipDays: $('#shipDays'),
+    returnDays: $('#returnDays'),
+    hours: $('#hours'),
+    ruleShip: $('#ruleShip'),
+    ruleReturn: $('#ruleReturn'),
+    ruleHours: $('#ruleHours'),
+    text: $('#inquiry'),
+    counter: $('#counter'),
+    gen: $('#genBtn'),
+    genLabel: $('#genLabel'),
+    empty: $('#emptyState'),
+    loading: $('#loadingState'),
+    result: $('#result'),
+    badge: $('#outBadge'),
+    toast: $('#toast')
+  };
+
+  var state = {
+    tone: 'friendly',
+    type: 'qna',
+    busy: false,
+    runs: 0
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2200);
+  }
+
+  function shake(el) {
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+    setTimeout(function () { el.classList.remove('shake'); }, 450);
+  }
+
+  /* =========================================================
+     1. copy strings  (말투 × 유형 × 주제)
+     ========================================================= */
+  var TONE = {
+    friendly: {
+      store: function (s) { return '안녕하세요, ' + s + '입니다 :)'; },
+      storePlain: '안녕하세요 :)',
+      ack: {
+        qna: '궁금한 점 남겨주셔서 감사해요!',
+        claim: '불편하셨던 부분 남겨주셔서 감사합니다.',
+        review: '소중한 리뷰 남겨주셔서 정말 감사해요!'
+      },
+      strong: '다시 한 번 진심으로 사과드려요.',
+      reassure: [
+        '진행 상황은 단계마다 채팅으로 알려드릴게요. 조금만 기다려 주시고, 또 궁금한 점 있으면 언제든 말씀해 주세요.',
+        '처리되는 대로 바로 알려드릴게요. 번거롭게 해드리지 않게 저희가 끝까지 챙길게요!'
+      ],
+      signoff: [
+        '항상 더 좋은 상품으로 보답할게요. 감사합니다!',
+        '오늘도 좋은 하루 보내세요. 감사합니다!',
+        '작은 부분까지 신경 쓰는 스토어가 될게요. 감사합니다 :)'
+      ],
+      extra: [
+        '주문 번호를 알려주시면 해당 건 바로 확인해서 처리해 드릴게요.',
+        '사진이나 영상이 있으면 더 정확하게 확인할 수 있어요.',
+        '급하신 경우 채팅에 "급함"이라고 남겨주시면 우선으로 확인해 드릴게요.'
+      ],
+      praiseClose: [
+        '이 마음 잊지 않고 더 꼼꼼하게 준비할게요. 다음에 또 뵈어요!',
+        '고객님 같은 분이 계셔서 저희가 계속 힘내요. 오늘도 좋은 하루 보내세요!'
+      ],
+      praiseSignoff: [
+        '또 들러주시면 정성껏 모실게요!',
+        '오늘 하루도 좋은 일만 가득하시길 바랄게요 :)'
+      ],
+      ruleTitle: '참고 안내'
+    },
+    formal: {
+      store: function (s) { return '안녕하세요. ' + s + ' 고객지원팀입니다.'; },
+      storePlain: '안녕하세요. 고객지원팀입니다.',
+      ack: {
+        qna: '문의 주신 내용 확인했습니다.',
+        claim: '불편을 드려 죄송합니다. 남겨주신 내용 확인했습니다.',
+        review: '소중한 리뷰 남겨주셔서 감사합니다.'
+      },
+      strong: '다시 한 번 고개 숙여 사과드립니다.',
+      reassure: [
+        '처리 진행 상황은 단계별로 안내드리겠습니다. 추가로 궁금한 점이 있으시면 언제든 문의해 주시기 바랍니다.',
+        '담당자가 확인 후 순차적으로 안내드리겠습니다. 조금만 기다려 주시기 바랍니다.'
+      ],
+      signoff: [
+        '항상 최선을 다하겠습니다. 감사합니다.',
+        '고객님의 만족을 위해 더 세심하게 살피겠습니다. 감사합니다.',
+        '추가 문의는 언제든 남겨 주시기 바랍니다. 감사합니다.'
+      ],
+      extra: [
+        '주문 번호를 알려주시면 해당 건을 즉시 확인하여 처리하겠습니다.',
+        '관련 사진을 첨부해 주시면 보다 정확히 확인할 수 있습니다.',
+        '동일한 문제가 반복되지 않도록 내부 절차를 점검하겠습니다.'
+      ],
+      praiseClose: [
+        '고객님의 소중한 의견을 오래 기억하겠습니다. 감사합니다.',
+        '보내주신 마음에 부응할 수 있도록 더 세심하게 준비하겠습니다.'
+      ],
+      praiseSignoff: [
+        '고객님의 하루에 작은 도움이 되었기를 바랍니다.',
+        '다시 방문해 주시면 정성으로 모시겠습니다.'
+      ],
+      ruleTitle: '안내 사항'
+    },
+    clean: {
+      store: function (s) { return '안녕하세요, ' + s + '입니다.'; },
+      storePlain: '안녕하세요.',
+      ack: {
+        qna: '문의 주신 내용 답변드립니다.',
+        claim: '남겨주신 내용 확인했습니다. 아래와 같이 안내드립니다.',
+        review: '리뷰 남겨주셔서 감사합니다.'
+      },
+      strong: '',
+      reassure: [
+        '처리 진행 상황은 단계별로 안내드립니다. 추가 문의는 채팅으로 접수해 주세요.',
+        '확인 후 순차적으로 처리하며, 결과는 채팅으로 안내드립니다.'
+      ],
+      signoff: [
+        '문의에 대한 답변이 되었기를 바랍니다. 감사합니다.',
+        '추가 문의는 채팅으로 접수해 주세요. 감사합니다.'
+      ],
+      extra: [
+        '주문 번호를 알려주시면 확인 후 처리합니다.',
+        '관련 사진을 보내주시면 확인에 도움이 됩니다.'
+      ],
+      praiseClose: [
+        '소중한 의견 감사히 받겠습니다.',
+        '기대에 부응하는 상품으로 보답하겠습니다.'
+      ],
+      praiseSignoff: [
+        '감사합니다.',
+        '다음 방문도 정성으로 모시겠습니다.'
+      ],
+      ruleTitle: '기본 안내'
+    }
+  };
+
+  var TOPIC_COPY = {
+    delay: {
+      label: '배송 지연',
+      empathy: {
+        friendly: '기다리시는 마음에 저희도 마음이 무거워요. 출고 일정이 밀려 답답하셨을 텐데, 늦어진 점 정말 죄송합니다.',
+        formal: '주문하신 상품을 기다리고 계신데 출고가 지연되어 불편을 드렸습니다. 진심으로 사과드립니다.',
+        clean: '출고가 지연되어 불편을 드렸습니다. 죄송합니다.'
+      },
+      solution: {
+        friendly: '주문 내역 확인해 보니 발송이 하루 늦어졌어요. 오늘 중으로 발송되면 보통 {{ship}} 안에 도착하고, 송장 번호는 출고되는 대로 알림으로 바로 보내드릴게요.',
+        formal: '확인 결과 해당 주문은 출고가 하루 지연되었으며, 금일 중 발송되어 통상 {{ship}} 이내에 도착합니다. 송장 번호는 발송 즉시 안내드리겠습니다.',
+        clean: '해당 주문은 금일 출고되며, 도착까지 통상 {{ship}}이 소요됩니다. 송장 번호는 발송 후 안내드립니다.'
+      },
+      bridge: {
+        friendly: '이번 일로 실망하셨을 텐데, 다음 주문에 바로 쓸 수 있는 3,000원 쿠폰을 함께 챙겨 드릴게요. 다음에는 하루도 늦지 않게 보내드릴게요!',
+        formal: '이번 지연에 대한 사과의 의미로 다음 구매 시 사용하실 수 있는 3,000원 쿠폰을 함께 안내드리겠습니다. 다음 주문은 일정에 여유를 두고 준비하겠습니다.',
+        clean: '사과의 의미로 다음 구매 시 사용 가능한 3,000원 쿠폰을 함께 안내드립니다.'
+      }
+    },
+    damage: {
+      label: '파손·불량',
+      empathy: {
+        friendly: '받아보신 상품에 문제가 있었다니 정말 속상하실 것 같아요. 저희가 꼼꼼히 확인하지 못한 점 죄송합니다.',
+        formal: '상품에 하자가 발생하였다니 안타깝습니다. 책임지고 처리해 드리겠습니다.',
+        clean: '상품 하자로 불편을 드려 죄송합니다.'
+      },
+      solution: {
+        friendly: '이런 경우에는 상품 사진 한두 장만 보내주시면 바로 교환 또는 환불로 처리해 드려요. 파손·불량은 수령 후 {{ret}} 이내라면 왕복 배송비 없이 도와드리고 있으니 편하게 말씀해 주세요.',
+        formal: '상품 사진을 1~2장 보내주시면 확인 후 교환 또는 환불로 처리해 드립니다. 파손 및 불량은 수령 후 {{ret}} 이내 접수 시 왕복 배송비 없이 진행됩니다.',
+        clean: '상품 사진 1~2장을 보내주시면 확인 후 교환 또는 환불로 처리합니다. 파손·불량은 수령 후 {{ret}} 이내 접수 시 왕복 배송비가 발생하지 않습니다.'
+      },
+      bridge: {
+        friendly: '이번 일이 다시 생기지 않게 포장을 한 단계 더 꼼꼼히 챙길게요. 교환받으신 상품이 마음에 드시면 다음 구매 때 쓸 수 있는 쿠폰도 함께 드릴게요!',
+        formal: '재발 방지를 위해 포장을 한 단계 보강하겠습니다. 교환 처리 후 다음 구매에 사용하실 수 있는 쿠폰을 함께 안내드리겠습니다.',
+        clean: '재발 방지를 위해 포장을 보강하겠습니다. 교환 완료 후 다음 구매용 쿠폰을 안내드립니다.'
+      }
+    },
+    exchange: {
+      label: '교환·반품',
+      empathy: {
+        friendly: '교환 생각에 마음 쓰이셨죠. 번거롭게 해드리지 않게 빠르게 도와드릴게요.',
+        formal: '교환 및 반품 문의 주셔서 감사합니다. 최대한 빠르게 처리해 드리겠습니다.',
+        clean: '교환·반품 문의 확인했습니다.'
+      },
+      solution: {
+        friendly: '단순 변심이시라도 수령 후 {{ret}} 이내에는 교환·반품이 가능해요. 상품과 포장에 사용감이 없다면 왕복 배송비만 부담하시면 되고, 신청 순서는 채팅으로 하나씩 알려드릴게요.',
+        formal: '단순 변심의 경우 수령 후 {{ret}} 이내 교환·반품이 가능하며, 상품과 포장 상태가 양호할 때 왕복 배송비 부담으로 진행됩니다. 접수 절차는 순차적으로 안내드리겠습니다.',
+        clean: '단순 변심은 수령 후 {{ret}} 이내 신청 가능하며, 상품과 포장이 훼손되지 않은 경우 왕복 배송비 부담으로 처리됩니다.'
+      },
+      bridge: {
+        friendly: '교환 처리가 끝나면 다음 구매에 쓸 수 있는 배송비 무료 쿠폰을 함께 챙겨 드릴게요. 다른 색상도 함께 비교해 보시고, 고민되시면 편하게 물어봐 주세요!',
+        formal: '교환 완료 후 다음 구매 시 사용하실 수 있는 배송비 무료 쿠폰을 함께 안내드리겠습니다.',
+        clean: '교환 완료 후 다음 구매용 배송비 무료 쿠폰을 안내드립니다.'
+      }
+    },
+    size: {
+      label: '사이즈·상품 문의',
+      empathy: {
+        friendly: '사이즈 고르실 때 늘 고민되시죠, 제가 정확하게 알려드릴게요.',
+        formal: '상품 상세 문의 주셔서 감사합니다. 정확하게 안내드리겠습니다.',
+        clean: '상품 상세 문의 확인했습니다.'
+      },
+      solution: {
+        friendly: '사이즈는 상세페이지 하단 실측표 기준으로 보시는 게 가장 정확해요. 키와 평소 입으시는 사이즈를 알려주시면 저희가 딱 맞는 옵션으로 추천해 드릴게요.',
+        formal: '정확한 안내를 위해 상세페이지 하단 실측표를 기준으로 안내드립니다. 키와 평소 착용 사이즈를 알려주시면 적합한 옵션을 추천해 드리겠습니다.',
+        clean: '사이즈는 상세페이지 하단 실측표 기준으로 안내합니다. 키와 평소 사이즈를 알려주시면 옵션을 추천합니다.'
+      },
+      bridge: {
+        friendly: '사이즈가 맞으시면 재구매하실 때 쓸 수 있는 2,000원 쿠폰도 준비해 둘게요. 다른 옵션도 궁금하시면 바로 알려드릴게요!',
+        formal: '추가 구매를 고려하실 때 사용하실 수 있는 2,000원 쿠폰을 준비해 두었습니다.',
+        clean: '재구매 시 사용 가능한 2,000원 쿠폰을 제공합니다.'
+      }
+    },
+    usage: {
+      label: '사용법 문의',
+      empathy: {
+        friendly: '사용하시면서 궁금한 점이 생기셨군요, 하나씩 알려드릴게요.',
+        formal: '사용 방법 문의 주셔서 감사합니다.',
+        clean: '사용 방법 문의 확인했습니다.'
+      },
+      solution: {
+        friendly: '사용 방법은 동봉된 설명서와 상세페이지 ‘사용 안내’에 순서대로 정리되어 있어요. 헷갈리시는 부분은 사진이나 영상으로 보내주시면 그 부분만 콕 집어 설명드릴게요.',
+        formal: '사용 방법은 동봉 설명서 및 상세페이지 ‘사용 안내’에서 확인하실 수 있습니다. 추가 문의는 사진과 함께 보내주시면 확인하여 안내드리겠습니다.',
+        clean: '사용 방법은 동봉 설명서와 상세페이지 ‘사용 안내’에 안내되어 있습니다.'
+      },
+      bridge: {
+        friendly: '잘 쓰시다가 소모품이 필요해지거나 추가로 챙기실 게 있으면, 단골 쿠폰 챙겨서 안내드릴게요!',
+        formal: '추가 구매가 필요하실 때 사용하실 수 있는 쿠폰을 안내드리겠습니다.',
+        clean: '추가 구매 시 사용 가능한 쿠폰을 안내드립니다.'
+      }
+    },
+    praise: {
+      label: '만족 리뷰',
+      empathy: {
+        friendly: '이런 말씀 남겨주시면 저희가 더 힘이 나요. 정말 감사합니다!',
+        formal: '좋은 평가 남겨주셔서 진심으로 감사드립니다.',
+        clean: '좋은 리뷰 남겨주셔서 감사합니다.'
+      },
+      solution: {
+        friendly: '앞으로도 같은 퀄리티로 보답할 수 있게 포장과 검수 한 번 더 신경 쓸게요.',
+        formal: '앞으로도 만족하실 수 있도록 품질 관리에 최선을 다하겠습니다.',
+        clean: '앞으로도 동일한 품질을 유지하겠습니다.'
+      },
+      bridge: {
+        friendly: '다음에 또 찾아주시면 단골 쿠폰 꼭 챙겨 드릴게요. 이번 리뷰가 저희한테 큰 힘이 됐어요, 감사합니다!',
+        formal: '재구매 시 사용하실 수 있는 단골 쿠폰을 안내드리겠습니다. 남겨주신 리뷰에 다시 한 번 감사드립니다.',
+        clean: '재구매 시 단골 쿠폰을 제공합니다. 리뷰 감사합니다.'
+      }
+    },
+    general: {
+      label: '기타 문의',
+      empathy: {
+        friendly: '',
+        formal: '',
+        clean: ''
+      },
+      solution: {
+        friendly: '어떤 상황인지 조금만 더 알려주시면 바로 처리 방법을 안내드릴게요. 주문 번호를 함께 보내주시면 더 빠르게 도와드릴 수 있어요.',
+        formal: '원활한 처리를 위해 주문 번호와 상황을 조금 더 알려주시면 정확하게 안내드리겠습니다.',
+        clean: '주문 번호와 상황을 알려주시면 확인 후 안내드립니다.'
+      },
+      bridge: {
+        friendly: '추가로 필요하신 게 있으면 다음 주문 때 쿠폰 챙겨서 안내드릴게요.',
+        formal: '추가 구매 시 사용하실 수 있는 쿠폰을 안내드리겠습니다.',
+        clean: '추가 구매 시 사용 가능한 쿠폰을 안내드립니다.'
+      }
+    }
+  };
+
+  /* =========================================================
+     2. analysis : topic / keywords / stars
+     ========================================================= */
+  var KEYWORDS = [
+    ['delay', ['배송', '택배', '도착', '출고', '송장', '지연', '늦', '언제']],
+    ['damage', ['파손', '깨', '불량', '하자', '찢', '오염', '고장', '작동', '흠집', '찍혀']],
+    ['exchange', ['교환', '반품', '환불', '단순변심', '단순 변심', '취소', '교체', '바꿔']],
+    ['size', ['사이즈', '크기', '색상', '컬러', '치수', '실측', '재질', '소재', '무게', '호환']],
+    ['usage', ['사용법', '어떻게', '방법', '설명서', '충전', '세척', '보관']],
+    ['praise', ['만족', '좋아요', '최고', '감사', '재구매', '또 살', '잘 쓰', '예뻐', '편해', '5점', '포토리뷰']]
+  ];
+
+  var NEG_RE = /(별로|실망|최악|불편|지연|파손|불량|환불|교환|반품|안\s*좋|늦|화나|짜증|환불해|사과)/;
+
+  function analyze(text) {
+    var flat = text.replace(/\s/g, '');
+    var scores = {};
+    var hits = [];
+
+    KEYWORDS.forEach(function (pair) {
+      var id = pair[0];
+      var score = 0;
+      pair[1].forEach(function (w) {
+        if (flat.indexOf(w.replace(/\s/g, '')) !== -1) {
+          score += w.length >= 2 ? 2 : 1;
+          if (hits.indexOf(w) === -1) hits.push(w);
+        }
+      });
+      if (id === 'praise' && score > 0 && NEG_RE.test(text)) score = score > 3 ? 3 : 1;
+      scores[id] = score;
+    });
+
+    var topic = 'general';
+    var best = 0;
+    Object.keys(scores).forEach(function (id) {
+      if (scores[id] > best) { best = scores[id]; topic = id; }
+    });
+
+    // 별점
+    var stars = null;
+    var m = text.match(/([1-5])\s*점/);
+    if (m) stars = parseInt(m[1], 10);
+    else {
+      var f = text.match(/★/g);
+      if (f && f.length && f.length <= 5) stars = f.length;
+    }
+
+    // 키워드 표시 (최대 4개, 주제 단어 우선)
+    var ordered = [];
+    (KEYWORDS.filter(function (p) { return p[0] === topic; })[0] || ['', []])[1].forEach(function (w) {
+      if (hits.indexOf(w) !== -1) ordered.push(w);
+    });
+    hits.forEach(function (w) { if (ordered.indexOf(w) === -1) ordered.push(w); });
+    ordered = ordered.slice(0, 4);
+
+    return {
+      topic: topic,
+      hits: ordered,
+      stars: stars,
+      strong: (stars !== null && stars <= 2) || /(최악|환불해|사과하|소비자원|신고)/.test(text),
+      review: stars !== null || /(리뷰|별점|★)/.test(text)
+    };
+  }
+
+  /* =========================================================
+     3. reply builder
+     ========================================================= */
+  function fill(str, vars) {
+    return str.replace(/\{\{ship\}\}/g, vars.ship).replace(/\{\{ret\}\}/g, vars.ret);
+  }
+
+  function rulesBlock(tone, rules) {
+    var lines = [];
+    if (rules.shipOn) {
+      lines.push('· 배송: 영업일 기준 ' + rules.ship + ' 이내 출고 / 도서산간은 추가 배송비가 발생할 수 있습니다.');
+    }
+    if (rules.retOn) {
+      lines.push('· 교환/반품: 수령 후 ' + rules.ret + ' 이내 신청 / 왕복 배송비 3,000원 (불량·오배송은 무료)');
+    }
+    if (rules.hoursOn) {
+      lines.push('· 고객센터: 평일 ' + rules.hours + ' 운영 (주말·공휴일은 답변이 늦어질 수 있습니다)');
+    }
+    if (!lines.length) return '';
+    return '[' + TONE[tone].ruleTitle + ']\n' + lines.join('\n');
+  }
+
+  function buildReply(o) {
+    var tone = o.tone;
+    var T = TONE[tone];
+    var C = TOPIC_COPY[o.topic];
+    var vars = { ship: o.rules.ship, ret: o.rules.ret };
+    var paras = [];
+
+    // 인사
+    paras.push(o.store ? T.store(o.store) : T.storePlain);
+
+    // ── 만족 리뷰는 정책 안내 없이 감사 인사로 깔끔하게
+    if (o.topic === 'praise') {
+      paras.push(C.empathy[tone]);
+      paras.push(C.solution[tone]);
+      if (o.variant === 'a') {
+        paras.push(T.praiseClose[o.idx % T.praiseClose.length]);
+      } else {
+        paras.push(C.bridge[tone]);
+      }
+      return paras.join('\n\n');
+    }
+
+    // 접수 인사
+    paras.push(T.ack[o.type] || T.ack.qna);
+
+    // 공감 / 사과
+    var empathy = C.empathy[tone];
+    if (empathy) {
+      var e = fill(empathy, vars);
+      if (o.strong && T.strong) e += ' ' + T.strong;
+      paras.push(e);
+    }
+
+    // 해결
+    paras.push(fill(C.solution[tone], vars));
+
+    // 버전별 마무리
+    if (o.variant === 'a') {
+      paras.push(T.reassure[o.idx % T.reassure.length]);
+    } else {
+      paras.push(fill(C.bridge[tone], vars));
+    }
+
+    // 재생성 시 추가 안내 한 줄
+    if (o.regen > 0) {
+      var extra = T.extra[(o.regen - 1) % T.extra.length];
+      paras.push(extra);
+    }
+
+    paras.push(T.signoff[o.idx % T.signoff.length]);
+
+    var body = paras.join('\n\n');
+    var block = rulesBlock(tone, o.rules);
+    if (block) body += '\n\n' + block;
+
+    return body;
+  }
+
+  /* =========================================================
+     4. render
+     ========================================================= */
+  var KW_DISPLAY = {
+    '깨': '파손', '찍혀': '파손 의심', '늦': '지연', '언제': '도착 시점',
+    '어떻게': '진행 방법', '바꿔': '교환', '또 살': '재구매', '잘 쓰': '사용 만족',
+    '안 됨': '작동 불량', '5점': '5점 리뷰', '감사': '감사 인사', '단순 변심': '단순변심'
+  };
+
+  var lastCopy = { a: '', b: '' };
+
+  function renderResult(info, elapsed) {
+    var tone = state.tone;
+    var rules = readRules();
+    var store = (els.store.value || '').trim();
+    var idx = Math.max(0, state.runs - 1);
+    var regen = Math.max(0, state.runs - 1);
+
+    var textA = buildReply({ tone: tone, topic: info.topic, type: state.type, variant: 'a', store: store, rules: rules, idx: idx, regen: regen, strong: info.strong });
+    var textB = buildReply({ tone: tone, topic: info.topic, type: state.type, variant: 'b', store: store, rules: rules, idx: idx, regen: regen, strong: info.strong });
+    lastCopy.a = textA;
+    lastCopy.b = textB;
+
+    var chips = info.hits.map(function (w) {
+      return '<span class="kw">#' + escapeHtml(KW_DISPLAY[w] || w) + '</span>';
+    });
+    if (info.stars !== null) {
+      chips.unshift('<span class="kw star">★' + info.stars + ' 리뷰</span>');
+    }
+    chips.unshift('<span class="kw" style="background:#f1f5f9;color:#475569">' + escapeHtml(TOPIC_COPY[info.topic].label) + '</span>');
+
+    els.result.innerHTML =
+      '<div class="meta-row">' + chips.join('') +
+        '<span class="elapsed">' + escapeHtml(String(elapsed)) + '초 만에 완성</span>' +
+      '</div>' +
+      '<article class="reply">' +
+        '<div class="reply-head"><span class="tag a">A · 공감 + 해결형</span><small>불만·클레임에 특히 잘 맞아요</small></div>' +
+        '<p class="reply-text" data-text="a"></p>' +
+        '<div class="reply-foot"><button class="copy" type="button" data-copy="a">📋 답변 복사</button></div>' +
+      '</article>' +
+      '<article class="reply b">' +
+        '<div class="reply-head"><span class="tag b">B · 재구매 유도형</span><small>만족 리뷰·문의 마무리에 강해요</small></div>' +
+        '<p class="reply-text" data-text="b"></p>' +
+        '<div class="reply-foot"><button class="copy" type="button" data-copy="b">📋 답변 복사</button></div>' +
+      '</article>' +
+      '<p class="out-note">말투·규정을 바꾸면 답변도 바로 달라져요. 버튼을 한 번 더 누르면 문장이 살짝 바뀝니다.</p>';
+
+    $('[data-text="a"]', els.result).textContent = textA;
+    $('[data-text="b"]', els.result).textContent = textB;
+
+    els.badge.textContent = TOPIC_COPY[info.topic].label;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* =========================================================
+     5. generate flow
+     ========================================================= */
+  function readRules() {
+    return {
+      ship: els.shipDays.value.trim() || '1~2일',
+      ret: els.returnDays.value.trim() || '7일',
+      hours: els.hours.value.trim() || '10~17시',
+      shipOn: els.ruleShip.checked,
+      retOn: els.ruleReturn.checked,
+      hoursOn: els.ruleHours.checked
+    };
+  }
+
+  function setLoadingStep(i) {
+    $$('.lstep', els.loading).forEach(function (el) {
+      var n = parseInt(el.getAttribute('data-step'), 10);
+      var dot = el.querySelector('.dot');
+      el.classList.toggle('on', n === i);
+      el.classList.toggle('done', n < i);
+      dot.textContent = n < i ? '✓' : '';
+    });
+  }
+
+  function generate() {
+    if (state.busy) return;
+    var text = els.text.value.trim();
+
+    if (!text) {
+      shake(els.text);
+      toast('고객 문의나 리뷰 내용을 먼저 입력해 주세요');
+      els.text.focus();
+      return;
+    }
+
+    state.busy = true;
+    state.runs = state.runs + 1;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+
+    els.gen.classList.add('loading');
+    els.gen.disabled = true;
+    els.genLabel.textContent = '답변 만드는 중…';
+
+    els.empty.hidden = true;
+    els.result.hidden = true;
+    els.result.innerHTML = '';
+    els.loading.hidden = false;
+    setLoadingStep(0);
+
+    var step = 0;
+    var iv = setInterval(function () {
+      step++;
+      if (step < 3) setLoadingStep(step);
+    }, 470);
+
+    var info = analyze(text);
+
+    setTimeout(function () {
+      clearInterval(iv);
+      setLoadingStep(3);
+      var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var elapsed = ((t1 - t0) / 1000).toFixed(1);
+
+      renderResult(info, elapsed);
+
+      els.loading.hidden = true;
+      els.result.hidden = false;
+      els.gen.classList.remove('loading');
+      els.gen.disabled = false;
+      els.genLabel.textContent = '다시 생성하기';
+      state.busy = false;
+
+      toast('답변 2가지가 나왔어요 · 복사해서 붙여넣으세요');
+
+      if (window.innerWidth < 980) {
+        els.result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 1620);
+  }
+
+  /* =========================================================
+     6. copy
+     ========================================================= */
+  function copyText(text, btn) {
+    function done() {
+      var original = btn.innerHTML;
+      btn.classList.add('done');
+      btn.innerHTML = '✓ 복사 완료';
+      toast('클립보드에 복사했어요 · 판매자센터에 붙여넣기');
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.innerHTML = original;
+      }, 1900);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+
+  function legacyCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) cb();
+    else toast('복사가 막혔어요. 답변을 길게 눌러 직접 복사해 주세요');
+  }
+
+  /* =========================================================
+     7. wiring
+     ========================================================= */
+  var EXAMPLES = [
+    {
+      type: 'claim',
+      text: '주문한 지 5일째인데 아직도 배송 준비 중이래요. 기다리다 지쳐서 별점 1점 드립니다.'
+    },
+    {
+      type: 'qna',
+      text: '사이즈가 커서 교환하고 싶은데 어떻게 신청하면 되나요? 포장은 뜯었어요.'
+    },
+    {
+      type: 'review',
+      text: '포장도 꼼꼼하고 색감이 사진이랑 똑같아요. 벌써 두 번째 구매인데 너무 만족합니다!'
+    }
+  ];
+
+  function setType(t, silent) {
+    state.type = t;
+    $$('.seg button').forEach(function (b) {
+      var on = b.getAttribute('data-type') === t;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (!silent) saveSettings();
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem('dapssak.v1', JSON.stringify({
+        store: els.store.value,
+        tone: state.tone,
+        type: state.type,
+        ship: els.shipDays.value,
+        ret: els.returnDays.value,
+        hours: els.hours.value,
+        shipOn: els.ruleShip.checked,
+        retOn: els.ruleReturn.checked,
+        hoursOn: els.ruleHours.checked
+      }));
+    } catch (e) { /* 사생활 보호 모드 등에서 실패해도 무시 */ }
+  }
+
+  function loadSettings() {
+    var raw = null;
+    try { raw = localStorage.getItem('dapssak.v1'); } catch (e) { return; }
+    if (!raw) return;
+    var s;
+    try { s = JSON.parse(raw); } catch (e) { return; }
+    if (!s) return;
+    if (typeof s.store === 'string') els.store.value = s.store;
+    if (s.tone && TONE[s.tone]) {
+      state.tone = s.tone;
+      $$('input[name="tone"]').forEach(function (r) { r.checked = (r.value === s.tone); });
+    }
+    if (s.type) setType(s.type, true);
+    if (typeof s.ship === 'string') els.shipDays.value = s.ship;
+    if (typeof s.ret === 'string') els.returnDays.value = s.ret;
+    if (typeof s.hours === 'string') els.hours.value = s.hours;
+    if (typeof s.shipOn === 'boolean') els.ruleShip.checked = s.shipOn;
+    if (typeof s.retOn === 'boolean') els.ruleReturn.checked = s.retOn;
+    if (typeof s.hoursOn === 'boolean') els.ruleHours.checked = s.hoursOn;
+  }
+
+  // 말투
+  $$('input[name="tone"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (r.checked) { state.tone = r.value; saveSettings(); }
+    });
+  });
+
+  // 유형
+  $$('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () { setType(b.getAttribute('data-type')); });
+  });
+
+  // 예시
+  $$('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var ex = EXAMPLES[parseInt(c.getAttribute('data-ex'), 10)];
+      if (!ex) return;
+      els.text.value = ex.text;
+      els.text.dispatchEvent(new Event('input'));
+      setType(ex.type);
+      els.text.focus();
+      els.text.setSelectionRange(ex.text.length, ex.text.length);
+      toast('예시를 넣었어요 · 생성 버튼을 눌러보세요');
+    });
+  });
+
+  // 글자 수
+  els.text.addEventListener('input', function () {
+    els.counter.textContent = els.text.value.length + ' / 600';
+  });
+
+  // 설정 변경 저장
+  [els.store, els.shipDays, els.returnDays, els.hours].forEach(function (el) {
+    el.addEventListener('change', saveSettings);
+  });
+  [els.ruleShip, els.ruleReturn, els.ruleHours].forEach(function (el) {
+    el.addEventListener('change', saveSettings);
+  });
+
+  // 생성
+  els.gen.addEventListener('click', generate);
+
+  // Ctrl/Cmd + Enter
+  els.text.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); generate(); }
+  });
+
+  // 복사 (이벤트 위임)
+  els.result.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy]') : null;
+    if (!btn) return;
+    var key = btn.getAttribute('data-copy');
+    copyText(key === 'a' ? lastCopy.a : lastCopy.b, btn);
+  });
+
+  // 날씨처럼 얕은 상호작용: 규정 토글 시 입력 비활성
+  function syncRuleInputs() {
+    els.shipDays.disabled = !els.ruleShip.checked;
+    els.returnDays.disabled = !els.ruleReturn.checked;
+    els.hours.disabled = !els.ruleHours.checked;
+  }
+  [els.ruleShip, els.ruleReturn, els.ruleHours].forEach(function (el) {
+    el.addEventListener('change', syncRuleInputs);
+  });
+
+  // reveal
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    $$('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    $$('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // init
+  loadSettings();
+  syncRuleInputs();
+  els.counter.textContent = '0 / 600';
+})();
+</script>
+</body>
+</html>
