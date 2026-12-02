@@ -2,13 +2,14 @@
 (function () {
   'use strict';
 
-  var DEFAULTS = { store: '우리 스토어', fee: 6000, mode: 'confirm', on: true };
+  var DEFAULTS = { store: '우리 스토어', fee: 6000, mode: 'confirm', on: true, tone: 'formal' };
   var PLATFORM_RE = [
     [/(sell\.)?smartstore\.naver\.com$/, '스마트스토어'],
     [/wing\.coupang\.com$/, '쿠팡 WING'],
     [/zigzag\.kr$/, '지그재그'],
     [/ably\.com$/, '에이블리'],
     [/ohou\.se$/, '오늘의집'],
+    [/soffice\.11st\.co\.kr$/, '11번가'],
     [/talktalk?\.naver\.com$/, '네이버 톡톡']
   ];
 
@@ -50,7 +51,7 @@
       el.textContent = '✅ ' + name + ' 판매자센터에서 사용 중입니다';
     } else {
       el.className = 'site warn';
-      el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·톡톡 판매자센터나 모의 테스트 화면(mock-seller.html)에서 열어 주세요';
+      el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·11번가·톡톡 판매자센터나 모의 테스트 화면(mock-seller.html)에서 열어 주세요';
     }
   }
 
@@ -71,6 +72,9 @@
     $('on').checked = !!settings.on;
     Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-mode') === settings.mode);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tone]'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tone') === (settings.tone || 'formal'));
     });
   }
 
@@ -103,6 +107,16 @@
       settings.mode = b.getAttribute('data-mode') === 'auto' ? 'auto' : 'confirm';
       chrome.storage.local.set({ dapssakSettings: settings });
       render();
+    });
+
+    $('tones').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tone]');
+      if (!b) return;
+      settings.tone = b.getAttribute('data-tone');
+      chrome.storage.local.set({ dapssakSettings: settings });
+      render();
+      $('ok').textContent = '말투를 저장했어요 · 화면 패널에도 바로 반영됩니다';
+      setTimeout(function () { $('ok').textContent = ''; }, 1800);
     });
 
     $('on').addEventListener('change', save);

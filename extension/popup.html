@@ -32,7 +32,7 @@
 </style>
 </head>
 <body>
-  <div class="head"><b>⚡ 답싹</b><span>베타 v0.1.2</span></div>
+  <div class="head"><b>⚡ 답싹</b><span>베타 v0.1.3</span></div>
   <div class="body">
     <div class="site" id="site">지원 사이트를 확인하는 중…</div>
 
@@ -46,8 +46,18 @@
       </div>
     </div>
 
+    <div class="row">
+      <label>답변 말투</label>
+      <div class="modes" id="tones">
+        <button type="button" data-tone="formal">정중<small>정석 안내</small></button>
+        <button type="button" data-tone="friendly">친근<small>부드러운 말투</small></button>
+        <button type="button" data-tone="plain">담백·간결<small>짧게 핵심만</small></button>
+        <button type="button" data-tone="firm">단호<small>규정 기준 명확히</small></button>
+      </div>
+    </div>
+
     <div class="f2">
-      <div class="row"><label for="store">스토어명</label><input type="text" id="store" maxlength="20" placeholder="예: 진표네 생활상회"></div>
+      <div class="row"><label for="store">스토어명</label><input type="text" id="store" maxlength="20" placeholder="예: 성수 생활상회"></div>
       <div class="row"><label for="fee">왕복 반품비(원)</label><input type="number" id="fee" min="0" max="50000" step="500" value="6000"></div>
     </div>
 
@@ -57,6 +67,7 @@
 
     <p class="note">
       <b>비밀번호·쿠키·API 키는 읽지도 저장하지도 않습니다.</b> 화면에 보이는 리뷰·문의 글과 답변 입력칸만 사용하고, 모든 설정은 이 브라우저(chrome.storage)에만 남습니다.<br>
+      <b>말투는 정중·친근·담백·간결·단호 4가지</b>이고, 판매자센터 화면의 패널에서 <b>🔄 다른 말투로 다시 쓰기</b>를 누르면 같은 문의로 다른 문장이 나옵니다.<br>
       위험 신호(별점 1~2점·반품·파손·판매자 귀책·욕설·협박)는 자동 모드에서도 바로 넣지 않고 확인을 먼저 요구합니다. 매크로·대량 발송 기능은 없습니다.<br>
       크롬 웹 스토어 심사 전 <b>시제품</b>이라 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있어요.
     </p>
