@@ -5,6 +5,7 @@
  *  - 화면에 보이는 글(리뷰·문의)과 답변 입력칸만 다룹니다.
  *  - 위험 신호(별점 1~2점·반품·파손·판매자 귀책·욕설/협박)는 자동 모드에서도
  *    바로 넣지 않고 '사장님 확인'을 먼저 요구합니다. 매크로·대량 발송 없음.
+ *  - 등록(전송) 버튼은 절대 누르지 않습니다. 초안만 입력칸에 넣습니다.
  */
 (function () {
   'use strict';
@@ -20,14 +21,20 @@
 
   var DEFAULTS = { store: '우리 스토어', fee: 6000, mode: 'confirm', on: true };
   var settings = Object.assign({}, DEFAULTS);
-  var state = { inquiry: '', kind: '', danger: false, draft: '', open: false };
+  var state = { box: null, inquiry: '', srcEl: null, kind: '', danger: false, draft: '', open: false };
 
-  var ABUSE_RE = /(씨발|시발|병신|지랄|개새|꺼져|닥쳐|죽여|가만두지|소비자원|고소|고발|소송|언론사|기자에게|방송에|공정위|테러|폭로|박제|깨뭉|커뮤니티(에|에서)|카페에\s*올|올릴\s*(거|게)|위자료|합의금|배로\s*(물|갚)|몇\s*배|정신적\s*피해|사과문\s*공개)/;
+  var ABUSE_RE = /(씨발|시발|병신|지랄|개새|꺼져|닥쳐|죽여|가만두지|소비자원|고소|고발|소송|언론사|기자에게|제보|방송에|공정위|테러|폭로|박제|깨뭉|커뮤니티(에|에서)|카페에\s*올|올릴\s*(거|게)|위자료|합의금|배로\s*(물|갚)|몇\s*배|정신적\s*피해|사과문\s*공개)/;
   var RETURN_RE = /(반품|환불|교환|청약철회)/;
-  var DAMAGE_RE = /(파손|깨져|깨졌|불량|하자|고장|찢어|구멍|오배송|누락|빠져|변질|이물)/;
+  var DAMAGE_RE = /(파손|깨져|깨졌|불량|하자|고장|찢어|구멍|오배송|누락|빠져|변질|이물|찌그러)/;
   var ASK_RE = /(언제|얼마|재고|가능한가요|궁금|배송|출고|송장)/;
   var PRAISE_RE = /(좋아요|좋네요|만족|감사|최고|예뻐|예쁘|편해|친절|재구매|추천|잘\s*(쓰|입|받))/;
   var HARD_STARS = /(별점\s*[1-2]\s*점|★\s*[1-2]|1점|2점)/;
+
+  /* 문의 글 후보에서 걸러낼 잡음 — 날짜·주문번호·버튼 글자·상품명 등 */
+  var NOISE_RE = /^(상품평|리뷰|문의|답변|등록|수정|삭제|더보기|전체보기|구매확정|배송완료|주문취소|교환|반품|환불|고객센터|스토어|판매자|사장님|알림|메뉴|로그아웃|검색|전체|오늘|어제)$/;
+  var DATETIME_RE = /^\d{4}[.\-\/]\d{1,2}[.\-\/]\d{1,2}(\s+\d{1,2}:\d{2})?$|^\d{1,2}:\d{2}$|^\d{8,}$/;
+  var HINT_GOOD = /(content|review|inquiry|question|qna|message|body|cont|txt|comment|문의|내용)/;
+  var HINT_BAD = /(title|tit|subject|head|summary|summ|prod|goods|item|option|thumb|price|brand|name|count|cnt|date|time)/;
 
   function platformName() {
     var h = location.hostname;
@@ -51,12 +58,47 @@
     return r.bottom > 0 && r.top < (window.innerHeight + 400);
   }
 
+  function norm(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* 요소의 글자만 모은다 — 우리가 넣은 버튼·패널 글자는 빼고 */
+  function textOf(el) {
+    var parts = [];
+    (function walk(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { parts.push(c.nodeValue); continue; }
+        if (c.nodeType !== 1) continue;
+        if (c.id === 'dapssakHost' || c.id === 'dapssakFab' || c.id === 'dapssakPanel') continue;
+        if (c.classList && c.classList.contains('dapssak-chip')) continue;
+        walk(c);
+      }
+    })(el);
+    return norm(parts.join(' '));
+  }
+
+  function ours(el) {
+    /* 우리가 넣은 UI(플로팅 버튼·확인 패널·인라인 버튼)는 절대 문의 글로 읽지 않는다 */
+    return !!(el && el.closest && el.closest('#dapssakHost, #dapssakFab, .dapssak-chip'));
+  }
+
   /* 답변 입력칸 찾기 — textarea 우선, 없으면 contenteditable */
+  function replyBoxes() {
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('textarea'), function (t) {
+      if (ours(t) || t.disabled || t.readOnly || looksHidden(t)) return;
+      var hint = ((t.getAttribute('placeholder') || '') + ' ' + (t.getAttribute('name') || '') + ' ' + (t.id || '')).toLowerCase();
+      var isReply = /답|reply|comment|answer|cs|문의|리뷰|review/.test(hint);
+      if (!isReply && findInquiry(t).text.length < 12) return;
+      out.push(t);
+    });
+    return out;
+  }
+
   function findReplyBox() {
-    var areas = Array.prototype.slice.call(document.querySelectorAll('textarea'));
+    var areas = replyBoxes();
     var best = null, bestScore = -1;
     areas.forEach(function (t) {
-      if (looksHidden(t) || t.disabled || t.readOnly) return;
       var hint = ((t.getAttribute('placeholder') || '') + ' ' + (t.getAttribute('name') || '') + ' ' + (t.id || '')).toLowerCase();
       var score = 0;
       if (/답|reply|comment|answer|cs|문의/.test(hint)) score += 5;
@@ -68,34 +110,82 @@
     if (best) return best;
     var edits = Array.prototype.slice.call(document.querySelectorAll('[contenteditable="true"]'));
     for (var i = 0; i < edits.length; i++) {
-      if (visible(edits[i]) && !edits[i].closest('.dapssak-panel, .dapssak-fab')) return edits[i];
+      if (visible(edits[i]) && !ours(edits[i])) return edits[i];
     }
     return null;
   }
 
-  /* 문의·리뷰 글 찾기 — 선택 영역 → 입력칸 근처 텍스트 → 페이지 상단 리뷰 블록 */
+  /* 문의 글 후보 점수 — '내용'에 가까운 글자를 고르고 상품명·날짜·버튼 글자는 뺀다 */
+  function scoreCandidate(el, t) {
+    var cls = typeof el.className === 'string' ? el.className : '';
+    var hint = (cls + ' ' + (el.id || '') + ' ' + (el.getAttribute('data-testid') || '') + ' ' + (el.getAttribute('name') || '')).toLowerCase();
+    var s = Math.min(t.length, 140) / 7;
+    if (/[가-힣]/.test(t)) s += 4;
+    if (HINT_GOOD.test(hint)) s += 8;
+    if (HINT_BAD.test(hint)) s -= 6;
+    if (NOISE_RE.test(t) || DATETIME_RE.test(t)) s -= 14;
+    if (/^[\d,\s]+원$/.test(t)) s -= 14;
+    if (/[.!?)]$/.test(t)) s += 2;
+    if (ABUSE_RE.test(t) || DAMAGE_RE.test(t) || RETURN_RE.test(t)) s += 4;
+    else if (PRAISE_RE.test(t)) s += 3;
+    var tag = (el.tagName || '').toLowerCase();
+    if (/^(button|a|label|h1|h2|h3|h4|th|strong|b|small|time|em|option)$/.test(tag)) s -= 8;
+    return s;
+  }
+
+  /* 한 영역 안의 문의 글 후보를 모은다 */
+  function collectCandidates(scope, boxRect) {
+    var out = [];
+    var els = scope.querySelectorAll('p, div, span, td, li, dd, pre, blockquote');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (ours(el)) continue;
+      if (el.querySelector('p, div, span, li, td, dd, pre, textarea, blockquote')) continue;
+      var t = textOf(el);
+      if (t.length < 12 || t.length > 700) continue;
+      var cls = typeof el.className === 'string' ? el.className : '';
+      var hint = (cls + ' ' + (el.id || '')).toLowerCase();
+      var strong = HINT_GOOD.test(hint) || ABUSE_RE.test(t) || DAMAGE_RE.test(t) || RETURN_RE.test(t);
+      var dist = 0;
+      if (boxRect && el.getBoundingClientRect) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < boxRect.top - 900 || r.top > boxRect.bottom + 320) continue;
+        dist = Math.min(12, Math.abs(boxRect.top - r.bottom) / 90);
+      }
+      out.push({ el: el, text: t, score: scoreCandidate(el, t) - dist, strong: strong });
+    }
+    return out;
+  }
+
+  /* 문의·리뷰 글 찾기 — 선택 영역 → 입력칸과 같은 카드 안의 글 → 페이지 상단 리뷰 블록 */
   function findInquiry(box) {
     var sel = '';
-    try { sel = String(window.getSelection ? window.getSelection().toString() : '').trim(); } catch (e) {}
-    if (sel.length >= 10 && sel.length <= 700) return sel.slice(0, 700);
+    try { sel = norm(window.getSelection ? window.getSelection().toString() : ''); } catch (e) {}
+    if (sel.length >= 10 && sel.length <= 700) return { text: sel.slice(0, 700), el: null };
 
-    var node = box;
-    for (var depth = 0; node && depth < 7; depth++) {
-      var texts = Array.prototype.slice.call(node.querySelectorAll('p, div, span, td'))
-        .filter(function (el) {
-          if (el.closest('.dapssak-panel, .dapssak-fab')) return false;
-          if (el.querySelector('p, div, span')) return false;
-          var t = (el.textContent || '').trim();
-          return t.length >= 15 && t.length <= 400;
-        })
-        .map(function (el) { return (el.textContent || '').trim(); });
-      if (texts.length) {
-        texts.sort(function (a, b) { return b.length - a.length; });
-        return texts[0].slice(0, 700);
-      }
+    var boxRect = box && box.getBoundingClientRect ? box.getBoundingClientRect() : null;
+    var node = box ? box.parentElement : null;
+    var scope = null, fallbackScope = null;
+
+    /* 답변칸에서 위로 올라가며 '이 문의 카드'를 찾는다 — 카드 밖 글(다른 리뷰)은 읽지 않는다 */
+    for (var depth = 0; node && depth < 9 && node !== document.body; depth++) {
+      var cands = collectCandidates(node, boxRect);
+      if (cands.length && !fallbackScope) fallbackScope = node;
+      var solid = cands.filter(function (c) { return c.strong && c.score >= 9; });
+      if (solid.length) { scope = node; break; }
+      if (cands.length && cands.some(function (c) { return c.score >= 16; })) { scope = node; break; }
       node = node.parentElement;
     }
-    return '';
+
+    var pool = scope ? collectCandidates(scope, boxRect)
+      : fallbackScope ? collectCandidates(fallbackScope, boxRect)
+        : collectCandidates(document.body, boxRect);
+    var best = null;
+    for (var i = 0; i < pool.length; i++) {
+      if (!best || pool[i].score > best.score) best = pool[i];
+    }
+    if (!best || best.score < 3) return { text: '', el: null };
+    return { text: best.text.slice(0, 700), el: best.el };
   }
 
   function detect(text) {
@@ -109,6 +199,8 @@
     if (ASK_RE.test(t)) return { kind: 'ask', danger: false };
     return { kind: 'ask', danger: true };
   }
+
+  var KIND_LABEL = { praise: '긍정 리뷰', ask: '단순 문의', return: '반품·환불', damage: '파손·하자', review1: '낮은 별점', abuse: '막무가내·악성' };
 
   function won(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
@@ -137,7 +229,7 @@
 
   function insertDraft(box, text) {
     if (!box) return false;
-    box.focus();
+    try { box.focus(); } catch (e) {}
     if (box.tagName === 'TEXTAREA' || box.tagName === 'INPUT') {
       var proto = box.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
       var setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
@@ -151,8 +243,81 @@
     return true;
   }
 
-  /* ---------- UI ---------- */
-  var fab, panel, draftEl, inquiryEl, statusEl, previewEl;
+  /* ---------- 문의 옆 인라인 버튼 ---------- */
+  var chipStyleAdded = false;
+
+  function ensureChipStyle() {
+    if (chipStyleAdded || document.getElementById('dapssakChipStyle')) { chipStyleAdded = true; return; }
+    var st = document.createElement('style');
+    st.id = 'dapssakChipStyle';
+    st.textContent = [
+      '.dapssak-chip{display:inline-flex;align-items:center;gap:4px;margin:6px 0 6px 0;padding:4px 10px;',
+      'border:1px solid #0f3d2e;border-radius:999px;background:#eaf4ef;color:#0f3d2e;',
+      'font:800 11px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;',
+      'cursor:pointer;vertical-align:middle;box-shadow:none;text-transform:none;letter-spacing:0;min-height:0;min-width:0}',
+      '.dapssak-chip:hover{background:#dceee4}',
+      '.dapssak-chip.done{background:#0f3d2e;color:#fff;border-color:#0f3d2e}',
+      '.dapssak-chip.warn{border-color:#e4b567;background:#fff8ec;color:#a15c07}',
+      'td > .dapssak-chip, li > .dapssak-chip, dd > .dapssak-chip{margin:0 0 0 8px;vertical-align:middle}'
+    ].join('');
+    document.documentElement.appendChild(st);
+    chipStyleAdded = true;
+  }
+
+  function restoreChip(chip) {
+    chip.textContent = '⚡ 답싹';
+    chip.classList.remove('done', 'warn');
+  }
+
+  function flashChip(chip, text, cls) {
+    if (!chip) return;
+    chip.textContent = text;
+    chip.classList.remove('done', 'warn');
+    chip.classList.add(cls || 'done');
+    clearTimeout(chip.__dsTimer);
+    chip.__dsTimer = setTimeout(function () { restoreChip(chip); }, 2600);
+  }
+
+  function placeChip(box) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'dapssak-chip';
+    chip.textContent = '⚡ 답싹';
+    chip.title = '답싹 — 이 문의의 답변 초안을 만들어 답변칸에 넣습니다';
+    chip.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      onChip(chip, box);
+    });
+    var info = findInquiry(box);
+    var tag = info.el ? info.el.tagName : '';
+    if (info.el && info.el.isConnected && info.el.parentElement && /^(TD|TH|LI|DD|BLOCKQUOTE|P)$/.test(tag)) {
+      /* 표 셀·목록·문단이면 글 바로 뒤에 붙여 '문의 옆'에 놓는다 */
+      info.el.appendChild(chip);
+    } else if (info.el && info.el.isConnected && info.el.parentElement) {
+      info.el.insertAdjacentElement('afterend', chip);
+    } else if (box.parentElement) {
+      box.parentElement.insertBefore(chip, box);
+    } else {
+      box.before(chip);
+    }
+    box.__dapssakChip = chip;
+  }
+
+  function removeChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.dapssak-chip'), function (c) { c.remove(); });
+  }
+
+  function scan() {
+    if (!settings.on) { removeChips(); return; }
+    ensureChipStyle();
+    replyBoxes().forEach(function (box) {
+      if (!box.__dapssakChip || !box.__dapssakChip.isConnected) placeChip(box);
+    });
+  }
+
+  /* ---------- 패널 UI ---------- */
+  var fab, panel, inquiryEl, draftEl, statusEl;
 
   function buildUi() {
     if (document.getElementById('dapssakFab')) { fab = document.getElementById('dapssakFab'); return; }
@@ -210,13 +375,15 @@
     inquiryEl = document.getElementById('dapssakInquiry');
     draftEl = document.getElementById('dapssakPreview');
     statusEl = document.getElementById('dapssakStatus');
-    previewEl = document.getElementById('dapssakPreview');
     document.getElementById('dapssakPlat').textContent = platformName() || '지원 사이트';
 
     fab.addEventListener('click', function () {
       state.open = !state.open;
       panel.hidden = !state.open;
-      if (state.open) refreshFromPage();
+      if (state.open) {
+        if (!state.box || !state.box.isConnected) state.box = findReplyBox();
+        refreshFromPage();
+      }
     });
     document.getElementById('dapssakClose').addEventListener('click', function () {
       state.open = false;
@@ -229,7 +396,7 @@
       if (e.target.id === 'dapssakFill') { doFill(); return; }
     });
     inquiryEl.addEventListener('input', function () {
-      state.inquiry = inquiryEl.value;
+      state.inquiry = inquiryEl.value.trim();
       state.draft = '';
       draftEl.hidden = true;
       var f = document.getElementById('dapssakFill');
@@ -238,6 +405,13 @@
     });
     renderMode();
     renderStatus();
+  }
+
+  function openPanel() {
+    if (!panel) buildUi();
+    ensureChipStyle();
+    state.open = true;
+    panel.hidden = false;
   }
 
   function renderMode() {
@@ -258,31 +432,35 @@
     var M = settings.mode === 'auto' ? '자동 모드' : '안전 도우미 모드';
     statusEl.className = 'ds-status' + (det.danger ? ' warn' : '');
     if (!state.inquiry) {
-      statusEl.textContent = M + ' · 문의 글을 선택하면 자동으로 읽습니다.';
+      statusEl.textContent = M + ' · 문의 옆 ⚡ 답싹 버튼을 누르거나, 문의 글을 선택하면 자동으로 읽습니다.';
       return;
     }
-    var label = { praise: '긍정 리뷰', ask: '단순 문의', return: '반품·환불', damage: '파손·하자', review1: '낮은 별점', abuse: '막무가내·악성' }[det.kind] || '문의';
+    var label = KIND_LABEL[det.kind] || '문의';
     if (det.danger) {
-      statusEl.textContent = M + ' · ' + label + ' 감지 → 위험 건이라 자동으로 넣지 않습니다. 초안을 보고 직접 [답글칸에 넣기]를 눌러주세요.';
+      statusEl.textContent = M + ' · ' + label + ' 감지 → 위험 건이라 자동으로 넣지 않았습니다. 초안을 확인하고 [' +
+        (settings.mode === 'auto' ? '확인했어요 · 넣기' : '답글칸에 넣기') + ']를 직접 눌러주세요.';
     } else {
       statusEl.textContent = M + ' · ' + label + ' 감지 → 초안을 만들어 바로 넣을 수 있어요.';
     }
   }
 
   function refreshFromPage() {
-    var box = findReplyBox();
-    var text = findInquiry(box);
-    if (text) {
-      state.inquiry = text;
-      inquiryEl.value = text;
+    var box = state.box && state.box.isConnected ? state.box : findReplyBox();
+    state.box = box || null;
+    var info = findInquiry(box);
+    if (info.text) {
+      state.inquiry = info.text;
+      state.srcEl = info.el;
+      inquiryEl.value = info.text;
     }
     renderStatus();
   }
 
   function setMode(m) {
     settings.mode = m === 'auto' ? 'auto' : 'confirm';
-    chrome.storage.local.set({ dapssakSettings: settings });
+    try { chrome.storage.local.set({ dapssakSettings: settings }); } catch (e) {}
     renderMode();
+    if (state.inquiry && state.kind) { /* 상태 문구만 갱신 */ }
     renderStatus();
   }
 
@@ -306,7 +484,7 @@
   }
 
   function doFill() {
-    var box = findReplyBox();
+    var box = state.box && state.box.isConnected ? state.box : findReplyBox();
     if (!box) {
       statusEl.className = 'ds-status warn';
       statusEl.textContent = '답변 입력칸을 찾지 못했습니다. 답글 쓰기 화면을 연 뒤 다시 시도해 주세요.';
@@ -317,27 +495,112 @@
     if (insertDraft(box, state.draft)) {
       statusEl.className = 'ds-status';
       statusEl.textContent = '✅ 초안을 답변칸에 넣었습니다. 등록 버튼은 사장님이 직접 눌러주세요.';
+      var chip = box.__dapssakChip;
+      if (chip) flashChip(chip, '✅ 넣었어요');
       state.draft = '';
+      var f = document.getElementById('dapssakFill');
+      if (f) f.hidden = true;
     }
   }
 
-  chrome.storage.local.get({ dapssakSettings: DEFAULTS }, function (res) {
-    settings = Object.assign({}, DEFAULTS, res.dapssakSettings || {});
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', buildUi);
-    } else {
-      buildUi();
-    }
-  });
+  /* 문의 옆 버튼 클릭 — 안전 모드: 초안 미리보기 / 자동 모드: 안전한 건 바로 입력, 위험 건 확인 대기 */
+  function onChip(chip, box) {
+    state.box = box;
+    var info = findInquiry(box);
+    state.inquiry = info.text || '';
+    state.srcEl = info.el || null;
+    var det = detect(state.inquiry);
+    state.kind = det.kind;
+    state.danger = det.danger;
 
-  chrome.runtime.onMessage.addListener(function (msg, sender, reply) {
-    if (!msg || msg.type !== 'dapssak:fill') return;
-    if (!panel) buildUi();
-    state.open = true;
-    panel.hidden = false;
-    refreshFromPage();
-    prepare();
-    doFill();
-    reply({ ok: true });
-  });
+    if (!settings.on) {
+      flashChip(chip, '가동 꺼짐', 'warn');
+      return;
+    }
+
+    if (settings.mode === 'auto' && !det.danger) {
+      var auto = makeDraft(det.kind, settings.store, settings.fee);
+      if (insertDraft(box, auto)) {
+        flashChip(chip, '✅ 넣었어요');
+        state.draft = '';
+        if (panel && !panel.hidden) {
+          inquiryEl.value = state.inquiry;
+          draftEl.textContent = auto;
+          draftEl.hidden = false;
+          renderStatus();
+        }
+      } else {
+        flashChip(chip, '입력칸 오류', 'warn');
+      }
+      return;
+    }
+
+    state.draft = makeDraft(det.kind, settings.store, settings.fee);
+    openPanel();
+    inquiryEl.value = state.inquiry;
+    draftEl.textContent = state.draft;
+    draftEl.hidden = false;
+    var f = document.getElementById('dapssakFill');
+    f.hidden = false;
+    f.textContent = det.danger ? '확인했어요 · 넣기' : '답글칸에 넣기';
+    renderStatus();
+  }
+
+  /* ---------- 시작 ---------- */
+  function start() {
+    buildUi();
+    scan();
+    renderStatus();
+    try {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].addedNodes.length || muts[i].removedNodes.length) { scheduleScan(); return; }
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+    setInterval(scan, 2500); /* SPA 전환 대비 저빈도 재검사 */
+  }
+
+  var scanTimer = null;
+  function scheduleScan() {
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(scan, 350);
+  }
+
+  try {
+    chrome.storage.local.get({ dapssakSettings: DEFAULTS }, function (res) {
+      settings = Object.assign({}, DEFAULTS, res.dapssakSettings || {});
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+      } else {
+        start();
+      }
+    });
+  } catch (e) {
+    /* 확장 컨텍스트가 아니면(일반 페이지 삽입) 아무것도 하지 않는다 */
+  }
+
+  try {
+    chrome.storage.onChanged.addListener(function (ch, area) {
+      if (area !== 'local' || !ch.dapssakSettings) return;
+      settings = Object.assign({}, DEFAULTS, ch.dapssakSettings.newValue || {});
+      renderMode();
+      renderStatus();
+      scan();
+    });
+  } catch (e) {}
+
+  try {
+    chrome.runtime.onMessage.addListener(function (msg, sender, reply) {
+      if (!msg) return;
+      if (msg.type === 'dapssak:ping') { reply({ ok: true, platform: platformName() }); return; }
+      if (msg.type !== 'dapssak:fill') return;
+      openPanel();
+      if (!state.box || !state.box.isConnected) state.box = findReplyBox();
+      refreshFromPage();
+      prepare();
+      doFill();
+      reply({ ok: true });
+    });
+  } catch (e) {}
 })();

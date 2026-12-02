@@ -24,6 +24,27 @@
     return '';
   }
 
+  function setSite(name) {
+    var el = $('site');
+    if (name) {
+      el.className = 'site';
+      el.textContent = '✅ ' + name + ' 판매자센터에서 사용 중입니다';
+    } else {
+      el.className = 'site warn';
+      el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·톡톡에서 열어 주세요';
+    }
+  }
+
+  /* 탭 주소를 읽을 수 없을 때(권한 제한)는 화면에 주입된 답싹에 직접 물어본다 */
+  function detectSite(tab) {
+    var name = platformOf(tab.url || '');
+    if (name || tabId == null) { setSite(name); return; }
+    chrome.tabs.sendMessage(tabId, { type: 'dapssak:ping' }, function (res) {
+      if (chrome.runtime.lastError || !res || !res.platform) setSite('');
+      else setSite(res.platform);
+    });
+  }
+
   function render() {
     $('store').value = settings.store || '';
     $('fee').value = settings.fee;
@@ -53,15 +74,7 @@
       var tab = tabs && tabs[0];
       if (!tab) return;
       tabId = tab.id;
-      var name = platformOf(tab.url || '');
-      var el = $('site');
-      if (name) {
-        el.className = 'site';
-        el.textContent = '✅ ' + name + ' 판매자센터에서 사용 중입니다';
-      } else {
-        el.className = 'site warn';
-        el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·톡톡에서 열어 주세요';
-      }
+      detectSite(tab);
     });
 
     $('modes').addEventListener('click', function (e) {
