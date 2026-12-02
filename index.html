@@ -259,6 +259,33 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;charset=ut
 .rec-head{display:flex;align-items:flex-end;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .rec-head h2{font-size:clamp(20px,2.6vw,26px);font-weight:800}
 .rec-head .rh-sub{font-size:13px;color:var(--muted);margin-left:auto}
+/* 날짜별 케어 기록 */
+.rec-today{display:block;font-size:11.5px;font-weight:700;color:var(--green-3);background:var(--mint);border:1px solid var(--mint-line);border-radius:14px;padding:7px 12px;margin-bottom:10px;line-height:1.55;max-width:100%}
+.rec-today b{font-weight:800}
+.rec-dates{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:12px}
+.rd-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.rd-head b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.rd-head span{font-size:11px;color:var(--muted);font-weight:600}
+.date-tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.date-tabs::-webkit-scrollbar{display:none}
+.date-tab{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:800;color:var(--body);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:inherit}
+.date-tab small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.date-tab:hover{border-color:var(--mint-line);background:var(--mint)}
+.date-tab.on{background:var(--green);border-color:var(--green);color:#fff}
+.date-tab.on small{color:rgba(255,255,255,.82)}
+.rec-day{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 -2px;font-size:11px;font-weight:800;color:var(--green-3)}
+.rec-day b{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.rec-day:not(:first-child){margin-top:8px}
+/* 로그아웃 선택 창 */
+.lo-lead{font-size:12.5px;line-height:1.65;color:var(--body);margin:0}
+.lo-opt{display:grid;grid-template-columns:26px 1fr;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 14px;cursor:pointer;align-items:start;font-family:inherit}
+.lo-opt:hover{border-color:var(--mint-line);background:var(--mint)}
+.lo-opt .num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--green);font-size:11px;font-weight:800}
+.lo-opt b{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:3px}
+.lo-opt small{display:block;font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600}
+.lo-opt.danger:hover{border-color:#fecaca;background:#fef2f2}
+.lo-opt.danger .num{background:#fee2e2;color:#b91c1c}
+.lo-opt.danger b{color:#b91c1c}
 .fold{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .fold > summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:13px;font-weight:800;color:var(--body);display:flex;align-items:center;gap:8px}
 .fold > summary::-webkit-details-marker{display:none}
@@ -1195,18 +1222,25 @@ body.call-lock{overflow:hidden}
       <div class="rec-head">
         <h2>고객 케어 기록</h2>
         <button class="mini-btn danger" type="button" id="clearAll">전체 삭제</button>
-        <span class="rh-sub">이 브라우저에만 저장됩니다</span>
+        <span class="rh-sub">계정별로 이 기기에만 저장됩니다</span>
       </div>
 
+      <div class="rec-today" id="recToday">📅 <b>오늘</b> 기준으로 집계합니다 · 자정(00:00)이 지나면 오늘 수치는 0건·0원에서 새로 시작</div>
+
       <div class="stats" id="stats">
-        <div class="stat"><small>누적 대응</small><b id="stTotal">0<span>건</span></b><span class="diff" id="stTotalSub">기록 없음</span></div>
-        <div class="stat"><small>케어 완료</small><b id="stWin">0<span>건</span></b><span class="diff ok" id="stWinSub">케어 완료를 눌러 확정</span></div>
-        <div class="stat"><small>지킨 정산 금액</small><b id="stAmount">0<span>원</span></b><span class="diff">부당 반품비·보상 지킨 금액</span></div>
+        <div class="stat"><small>오늘 대응</small><b id="stTotal">0<span>건</span></b><span class="diff" id="stTotalSub">누적 0건</span></div>
+        <div class="stat"><small>오늘 케어 완료</small><b id="stWin">0<span>건</span></b><span class="diff ok" id="stWinSub">케어 완료를 눌러 확정</span></div>
+        <div class="stat"><small>오늘 지킨 금액</small><b id="stAmount">0<span>원</span></b><span class="diff" id="stAmountSub">부당 반품비·보상 지킨 금액</span></div>
         <div class="stat"><small>이번 달</small><b id="stMonth">0<span>원</span></b><span class="diff" id="stMonthSub">—</span></div>
       </div>
 
-      <details class="fold">
-        <summary>최근 대응 내역 · 최근 7일 지킨 금액 펼쳐보기</summary>
+      <div class="rec-dates">
+        <div class="rd-head"><b>📅 날짜별로 보기</b><span>그날 얼마를 케어했고 어떤 건을 처리했는지 날짜를 눌러 확인</span></div>
+        <div class="date-tabs" id="dateTabs" role="tablist" aria-label="날짜별 케어 기록"></div>
+      </div>
+
+      <details class="fold" id="recFold">
+        <summary id="recFoldSummary">최근 대응 내역 · 최근 7일 지킨 금액 펼쳐보기</summary>
         <div class="fold-body">
           <div class="dash">
             <div class="panel">
@@ -1216,8 +1250,8 @@ body.call-lock{overflow:hidden}
               <div class="dash-note" id="weekNote">아직 고객 케어 기록이 없어요. 데모에서 대응을 만들고 <b>케어 완료로 기록</b>을 눌러보세요.</div>
             </div>
             <div class="panel">
-              <h4>최근 대응 내역</h4>
-              <p class="sub">다시 열어 복사하거나, 같은 건으로 재생성할 수 있습니다</p>
+              <h4 id="recTitle">최근 대응 내역</h4>
+              <p class="sub" id="recSub">다시 열어 복사하거나, 같은 건으로 재생성할 수 있습니다</p>
               <div id="recBody"></div>
             </div>
           </div>
@@ -1534,7 +1568,7 @@ body.call-lock{overflow:hidden}
     <div class="onb-body">
       <div>
         <label class="label" for="onbStore">업체명(스토어명) <span class="req">필수</span></label>
-        <input class="input" id="onbStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 진표네 생활상회">
+        <input class="input" id="onbStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 성수 생활상회">
       </div>
 
       <div>
@@ -1626,7 +1660,7 @@ body.call-lock{overflow:hidden}
       </div>
       <div>
         <label class="label" for="authJoinStore">가게명(스토어명) <span class="req">필수</span></label>
-        <input class="input" id="authJoinStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 진표네 생활상회">
+        <input class="input" id="authJoinStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 성수 생활상회">
       </div>
       <div>
         <span class="label" id="authPlatLabel">주력 플랫폼 <span class="opt">(여러 개 선택 가능)</span></span>
@@ -1658,7 +1692,7 @@ body.call-lock{overflow:hidden}
       <div class="auth-row"><span class="k">내 매장</span><span class="v" id="authAccStore">-</span></div>
       <div class="auth-row"><span class="k">설정</span><span class="v" id="authAccMeta">-</span></div>
       <p class="auth-sync" id="authAccSync">☁️ 서버 저장 준비됨</p>
-      <p class="auth-hint">가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드가 서버에 저장됩니다. 이 기기의 체험 데이터는 그대로 남고, 다른 기기에서 로그인하면 서버 설정을 불러옵니다.</p>
+      <p class="auth-hint">가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드가 서버에 저장됩니다. 케어 기록은 계정별로 이 기기에만 저장되고 서버로 보내지 않습니다. 다른 기기에서 로그인하면 서버 설정을 불러옵니다.</p>
       <button class="btn btn-ghost" type="button" id="authAccPull" style="padding:10px 14px;font-size:12.5px;border-radius:10px">서버 설정 다시 불러오기</button>
     </div>
 
@@ -1677,6 +1711,35 @@ body.call-lock{overflow:hidden}
     <div class="onb-foot" id="authFootAccount" hidden>
       <button class="btn btn-primary" type="button" id="authAccClose">닫기</button>
       <button class="btn btn-ghost" type="button" id="authAccOut">로그아웃</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 로그아웃 선택 (기록 유지 / 비우기) ================= -->
+<div class="onb-scrim" id="loScrim" hidden>
+  <div class="onb-modal" role="dialog" aria-modal="true" aria-labelledby="loTitle" id="loModal" style="max-width:520px">
+    <div class="onb-head">
+      <span class="oh-ico" aria-hidden="true">👋</span>
+      <div class="onb-htxt">
+        <strong id="loTitle">로그아웃 전에 기록을 정해 주세요</strong>
+        <span>이 기기에 저장된 내 케어 기록을 어떻게 할지 고르면 됩니다</span>
+      </div>
+      <button class="cs-close" id="loClose" type="button" aria-label="로그아웃 창 닫기">✕</button>
+    </div>
+    <div class="onb-body" style="gap:9px">
+      <p class="lo-lead" id="loLead">오늘 기록은 그대로 두고 다음에 이어서 볼 수 있어요. 하루에 몇 번이든 로그아웃해도 같은 날 기록은 유지됩니다.</p>
+      <button class="lo-opt" type="button" id="loKeep">
+        <span class="num" aria-hidden="true">1</span>
+        <span><b>이 기기에 내 기록 남기고 로그아웃</b><small>다시 로그인하면 이 기기의 기록을 그대로 이어서 봅니다. 내 폰·내 PC면 이쪽을 고르세요.</small></span>
+      </button>
+      <button class="lo-opt danger" type="button" id="loWipe">
+        <span class="num" aria-hidden="true">2</span>
+        <span><b>이 기기 기록 비우고(초기화) 로그아웃</b><small>이 기기에 저장된 케어 기록·매장 설정을 지웁니다. 공용 PC·남의 폰이면 이쪽을 고르세요. (서버 계정은 그대로 남고, 다시 로그인하면 매장 설정을 불러옵니다)</small></span>
+      </button>
+      <p class="onb-note">어느 쪽을 골라도 서버에 저장된 계정과 매장 설정은 지워지지 않습니다. <b>같은 날 다시 로그인하면 오늘 기록도 그대로</b>이고, 자정이 지나 날짜가 바뀌면 오늘 수치는 0건·0원에서 새로 시작합니다.</p>
+    </div>
+    <div class="onb-foot">
+      <button class="btn btn-ghost" type="button" id="loCancel">취소 · 계속 쓰기</button>
     </div>
   </div>
 </div>
@@ -1756,7 +1819,10 @@ body.call-lock{overflow:hidden}
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var KEY_SET = 'dapssak.v2.settings';
-  var KEY_REC = 'dapssak.v2.records';
+  /* 케어 기록은 회원 아이디별로 완전히 다른 칸에 쌓는다 (다른 계정과 절대 섞이지 않음)
+     dapssak.v2.records:<user_id> / 비로그인 체험은 dapssak.v2.records:guest */
+  var KEY_REC_PREFIX = 'dapssak.v2.records:';
+  var KEY_REC_LEGACY = 'dapssak.v2.records';   // 예전 단일 키 — 처음 한 번만 칸을 나누며 옮긴다
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -2703,6 +2769,8 @@ body.call-lock{overflow:hidden}
     busy: false,
     current: null,      // current record id
     openDetail: null,
+    recDate: 'all',     // 날짜별 보기: 'all' 또는 'YYYY-MM-DD'
+    dayStamp: '',
     clearArmed: false,
     orderAuto: false,
     order: { name: '', item: '', opt: '', date: '' }
@@ -2870,16 +2938,44 @@ body.call-lock{overflow:hidden}
     };
   }
 
-  function readRecords() {
+  function recOwner() {
+    if (typeof auth !== 'undefined' && auth && auth.user && auth.user.id) return String(auth.user.id);
+    /* 아직 로그인 복원 전이어도 저장된 세션의 회원 아이디로 칸을 고른다 */
     try {
-      var raw = localStorage.getItem(KEY_REC);
+      var raw = localStorage.getItem('dapssak.v6.session');
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.user && o.user.id) return String(o.user.id);
+      }
+    } catch (e) {}
+    return 'guest';
+  }
+  function recKey(owner) { return KEY_REC_PREFIX + (owner || recOwner()); }
+
+  function recMigrateLegacy() {
+    try {
+      var raw = localStorage.getItem(KEY_REC_LEGACY);
+      if (raw == null) return;
+      var k = recKey();
+      if (localStorage.getItem(k) == null) localStorage.setItem(k, raw);
+      localStorage.removeItem(KEY_REC_LEGACY);
+    } catch (e) {}
+  }
+
+  function readRecords() {
+    recMigrateLegacy();
+    try {
+      var raw = localStorage.getItem(recKey());
       if (!raw) return [];
       var arr = JSON.parse(raw);
       return Array.isArray(arr) ? arr : [];
     } catch (e) { return []; }
   }
   function writeRecords(arr) {
-    try { localStorage.setItem(KEY_REC, JSON.stringify(arr.slice(0, 60))); } catch (e) {}
+    try { localStorage.setItem(recKey(), JSON.stringify(arr.slice(0, 60))); } catch (e) {}
+  }
+  function clearRecordsFor(owner) {
+    try { localStorage.removeItem(recKey(owner)); } catch (e) {}
   }
 
   /* =========================================================
@@ -4300,25 +4396,87 @@ body.call-lock{overflow:hidden}
     toast('💚 케어 완료 기록 · ' + (rec.amount > 0 ? won(rec.amount) + '원 지킴' : '건수로 집계'));
   }
 
+  /* 날짜(YYYY-MM-DD, 기기 로컬/KST)별 묶음 — 오늘·과거를 나누고 그날 건수·지킨 금액을 계산 */
+  function dayGroups(recs) {
+    var map = {}, order = [];
+    recs.forEach(function (r) {
+      var k = dayKey(new Date(r.ts));
+      if (!map[k]) { map[k] = { key: k, n: 0, d: 0, amt: 0, recs: [] }; order.push(k); }
+      map[k].n++;
+      map[k].recs.push(r);
+      if (r.defended) { map[k].d++; map[k].amt += Number(r.amount) || 0; }
+    });
+    order.sort().reverse();
+    return order.map(function (k) { return map[k]; });
+  }
+
+  function dayNice(key) {
+    var p = String(key).split('-');
+    var m = Number(p[1]), dd = Number(p[2]);
+    var d = new Date(Number(p[0]), m - 1, dd);
+    var w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    var today = dayKey(new Date());
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var tag = key === today ? '오늘' : key === dayKey(y) ? '어제' : '';
+    return m + '월 ' + dd + '일 (' + (tag ? tag : w) + ')';
+  }
+
+  function recCard(r) {
+    var P = PLATFORMS[r.platform] || { short: r.platform };
+    var S = SITUATIONS[r.situation] || { name: r.situation, emoji: '•' };
+    var C = CATS[r.cat] || null;
+    var open = state.openDetail === r.id;
+    return '<div class="rec" data-id="' + esc(r.id) + '">' +
+      '<div class="rec-top"><span class="rplat">' + esc(P.short) + '</span>' + (C ? '<span class="rcat">' + C.emoji + ' ' + esc(C.name) + '</span>' : '') + '<span class="rsit">' + esc(S.emoji + ' ' + S.name) + '</span><span class="rdate">' + fmtTime(r.ts) + '</span></div>' +
+      '<div class="rec-snip">' + esc(r.snippet || '입력 내용 없음') + '</div>' +
+      '<div class="rec-bot">' +
+        '<span class="rec-amt' + (r.amount ? '' : ' zero') + '">' + (r.amount ? (r.defended ? '지킴 ' : '예상 ') + won(r.amount) + '원' : (r.defended ? '케어 건수 +1' : '금액 0원 · 건수 집계')) + '</span>' +
+        (r.defended ? '<span class="mini-btn solid" style="cursor:default">✓ 케어 완료</span>' : '<button class="mini-btn solid" type="button" data-act="win">케어 완료</button>') +
+        '<button class="mini-btn" type="button" data-act="toggle">' + (open ? '접기' : '열어보기') + '</button>' +
+        '<button class="mini-btn" type="button" data-act="reuse">다시 쓰기</button>' +
+        '<button class="mini-btn danger" type="button" data-act="del">삭제</button>' +
+      '</div>' +
+      (open ? '<div class="rec-detail">' +
+        '<div class="who">A · 고객 달래기 &amp; 전환형</div><div class="ans-text">' + esc(r.a || '') + '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini-btn" type="button" data-act="copy" data-which="a">A 복사</button>' +
+        '<button class="mini-btn" type="button" data-act="copy" data-which="b">B 복사</button></div>' +
+        '<div class="who">B · 규정 근거 &amp; 규정 안내형</div><div class="ans-text">' + esc(r.b || '') + '</div>' +
+      '</div>' : '') +
+    '</div>';
+  }
+
   function renderRecords() {
     var recs = readRecords();
+    var now = new Date();
+    var today = dayKey(now);
+    state.dayStamp = today;
     var defended = recs.filter(function (r) { return r.defended; });
     var totalAmt = defended.reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
-    var now = new Date();
+    var groups = dayGroups(recs);
+    var todayG = null;
+    groups.forEach(function (g) { if (g.key === today) todayG = g; });
+    var todayN = todayG ? todayG.n : 0;
+    var todayD = todayG ? todayG.d : 0;
+    var todayAmt = todayG ? todayG.amt : 0;
     var monthAmt = defended.filter(function (r) {
       var d = new Date(r.ts);
       return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
     }).reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
 
-    $('#stTotal').innerHTML = recs.length + '<span>건</span>';
-    $('#stWin').innerHTML = defended.length + '<span>건</span>';
-    $('#stAmount').innerHTML = won(totalAmt) + '<span>원</span>';
+    /* 상단 카드는 오늘 날짜 분만 — 자정이 지나면 자동으로 0건·0원에서 새로 시작 */
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+    var rt = $('#recToday');
+    if (rt) rt.innerHTML = '📅 <b>' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + wd + ') 오늘</b> 기준 · 자정(00:00)이 지나면 오늘 수치는 0건·0원에서 새로 시작';
+
+    $('#stTotal').innerHTML = todayN + '<span>건</span>';
+    $('#stWin').innerHTML = todayD + '<span>건</span>';
+    $('#stAmount').innerHTML = won(todayAmt) + '<span>원</span>';
     $('#stMonth').innerHTML = won(monthAmt) + '<span>원</span>';
-    $('#stTotalSub').textContent = recs.length ? '최근 ' + fmtTime(recs[0].ts) : '기록 없음';
-    $('#stWinSub').textContent = defended.length ? '케어 완료율 ' + Math.round(defended.length / recs.length * 100) + '%' : '케어 완료를 눌러 확정';
+    $('#stTotalSub').textContent = recs.length ? '누적 ' + recs.length + '건' : '기록 없음';
+    $('#stWinSub').textContent = todayN ? '오늘 케어 완료율 ' + Math.round(todayD / todayN * 100) + '%' : (defended.length ? '누적 ' + defended.length + '건' : '케어 완료를 눌러 확정');
     $('#stMonthSub').textContent = (now.getMonth() + 1) + '월 누적';
-    $('#stAmount').parentNode.querySelector('.diff').textContent = (totalAmt === 0 && defended.length > 0)
-      ? '리뷰·톡톡 건은 금액 대신 건수로 집계' : '부당 반품비·보상 지킨 금액';
+    var asub = $('#stAmountSub');
+    if (asub) asub.textContent = totalAmt > 0 ? '누적 ' + won(totalAmt) + '원 지킴' : '부당 반품비·보상 지킨 금액';
 
     // week chart (last 7 days)
     var days = [], i, d;
@@ -4339,34 +4497,71 @@ body.call-lock{overflow:hidden}
       ? '이번 주 지킨 금액 합계 <b>' + won(days.reduce(function (s, x) { return s + x.v; }, 0)) + '원</b> · 케어 완료 ' + defended.length + '건 기준'
       : '아직 고객 케어 기록이 없어요. 데모에서 대응을 만들고 <b>케어 완료로 기록</b>을 눌러보세요.';
 
+    /* ---- 날짜별 탭 (전체 + 날짜별 건수·금액) ---- */
+    if (!state.recDate) state.recDate = 'all';
+    if (state.recDate !== 'all' && !groups.some(function (g) { return g.key === state.recDate; })) state.recDate = 'all';
+    var tabs = [{ key: 'all', label: '📅 전체', n: recs.length, amt: totalAmt }].concat(groups.map(function (g) {
+      return { key: g.key, label: dayNice(g.key), n: g.n, amt: g.amt };
+    }));
+    var tabsEl = $('#dateTabs');
+    if (tabsEl) tabsEl.innerHTML = tabs.map(function (t) {
+      var on = state.recDate === t.key;
+      return '<button type="button" class="date-tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-day="' + esc(t.key) + '">' +
+        esc(t.label) + ' <small>' + t.n + '건 · ' + won(t.amt) + '원</small></button>';
+    }).join('');
+
+    var sel = state.recDate;
+    var selG = null;
+    groups.forEach(function (g) { if (g.key === sel) selG = g; });
+    var titleEl = $('#recTitle'), subEl = $('#recSub'), foldEl = $('#recFoldSummary');
+    if (titleEl) titleEl.textContent = sel === 'all' ? '최근 대응 내역' : dayNice(sel) + ' 대응 내역';
+    if (subEl) subEl.textContent = sel === 'all'
+      ? '날짜별로 묶어서 보여줍니다 · 다시 열어 복사하거나 같은 건으로 재생성할 수 있습니다'
+      : (selG ? selG.n + '건 중 케어 완료 ' + selG.d + '건 · ' + won(selG.amt) + '원 지킴' : '그날 기록이 없습니다');
+    if (foldEl) foldEl.textContent = sel === 'all'
+      ? '최근 대응 내역 · 최근 7일 지킨 금액 펼쳐보기'
+      : dayNice(sel) + ' 기록 펼쳐보기 · ' + (selG ? selG.n + '건 · ' + won(selG.amt) + '원' : '0건');
+
     var body = $('#recBody');
     if (!recs.length) {
-      body.innerHTML = '<div class="rec-empty"><div class="big" aria-hidden="true">🗂️</div><strong>아직 기록이 없습니다</strong><p>위 데모에서 대응을 생성하면 여기에 쌓입니다. ‘케어 완료로 기록’을 누르면 금액이 누적됩니다.</p></div>';
+      body.innerHTML = '<div class="rec-empty"><div class="big" aria-hidden="true">🗂️</div><strong>아직 기록이 없습니다</strong><p>위 데모에서 대응을 생성하면 여기에 쌓입니다. ‘케어 완료로 기록’을 누르면 금액이 누적됩니다. 상단 수치는 오늘 날짜 분만 세고, 자정에 새로 시작합니다.</p></div>';
       return;
     }
-    body.innerHTML = '<div class="rec-list">' + recs.map(function (r) {
-      var P = PLATFORMS[r.platform] || { short: r.platform };
-      var S = SITUATIONS[r.situation] || { name: r.situation, emoji: '•' };
-      var C = CATS[r.cat] || null;
-      var open = state.openDetail === r.id;
-      return '<div class="rec" data-id="' + esc(r.id) + '">' +
-        '<div class="rec-top"><span class="rplat">' + esc(P.short) + '</span>' + (C ? '<span class="rcat">' + C.emoji + ' ' + esc(C.name) + '</span>' : '') + '<span class="rsit">' + esc(S.emoji + ' ' + S.name) + '</span><span class="rdate">' + fmtTime(r.ts) + '</span></div>' +
-        '<div class="rec-snip">' + esc(r.snippet || '입력 내용 없음') + '</div>' +
-        '<div class="rec-bot">' +
-          '<span class="rec-amt' + (r.amount ? '' : ' zero') + '">' + (r.amount ? (r.defended ? '지킴 ' : '예상 ') + won(r.amount) + '원' : (r.defended ? '케어 건수 +1' : '금액 0원 · 건수 집계')) + '</span>' +
-          (r.defended ? '<span class="mini-btn solid" style="cursor:default">✓ 케어 완료</span>' : '<button class="mini-btn solid" type="button" data-act="win">케어 완료</button>') +
-          '<button class="mini-btn" type="button" data-act="toggle">' + (open ? '접기' : '열어보기') + '</button>' +
-          '<button class="mini-btn" type="button" data-act="reuse">다시 쓰기</button>' +
-          '<button class="mini-btn danger" type="button" data-act="del">삭제</button>' +
-        '</div>' +
-        (open ? '<div class="rec-detail">' +
-          '<div class="who">A · 고객 달래기 &amp; 전환형</div><div class="ans-text">' + esc(r.a || '') + '</div>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="mini-btn" type="button" data-act="copy" data-which="a">A 복사</button>' +
-          '<button class="mini-btn" type="button" data-act="copy" data-which="b">B 복사</button></div>' +
-          '<div class="who">B · 규정 근거 &amp; 규정 안내형</div><div class="ans-text">' + esc(r.b || '') + '</div>' +
-        '</div>' : '') +
-      '</div>';
-    }).join('') + '</div>';
+
+    var visible = sel === 'all' ? recs : (selG ? selG.recs : []);
+    if (!visible.length) {
+      body.innerHTML = '<div class="rec-empty"><div class="big" aria-hidden="true">📅</div><strong>' + esc(dayNice(sel)) + '에는 기록이 없습니다</strong><p>다른 날짜를 누르거나 <b>전체</b>로 보면 지난 기록을 모두 볼 수 있습니다.</p></div>';
+      return;
+    }
+
+    /* 전체 보기에서는 날짜 구분선을 넣어 그날 처리한 건을 한 묶음으로 보여줌 */
+    var html = '', lastDay = '';
+    visible.forEach(function (r) {
+      var k = dayKey(new Date(r.ts));
+      if (sel === 'all' && k !== lastDay) {
+        lastDay = k;
+        var g = null;
+        groups.forEach(function (x) { if (x.key === k) g = x; });
+        html += '<div class="rec-day"><span>📅 ' + esc(dayNice(k)) + '</span><b>' + (g ? g.n + '건 · ' + won(g.amt) + '원' : '') + '</b></div>';
+      }
+      html += recCard(r);
+    });
+    body.innerHTML = '<div class="rec-list">' + html + '</div>';
+  }
+
+  /* 자정(00:00)이 지나면 오늘 수치가 자동으로 0건·0원에서 새로 시작 */
+  var dayRollT = null;
+  function scheduleDayRoll() {
+    clearTimeout(dayRollT);
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+    dayRollT = setTimeout(function () {
+      renderRecords();
+      scheduleDayRoll();
+    }, Math.max(1500, next.getTime() - now.getTime()));
+  }
+  function checkDayRoll() {
+    if (state.dayStamp && state.dayStamp !== dayKey(new Date())) renderRecords();
   }
 
   /* =========================================================
@@ -4428,6 +4623,7 @@ body.call-lock{overflow:hidden}
         '<span class="go">이 플랫폼으로 테스트 →</span>' +
       '</button>';
     }).join('');
+    syncPlatCards();
   }
 
   function renderCats() {
@@ -4627,7 +4823,7 @@ body.call-lock{overflow:hidden}
     steps: [
       '문의 유형을 고르면 결제·품질·오류·전화 CS는 바로 해결 안내를 받을 수 있습니다.',
       '접수하면 접수번호가 발급되고 이 브라우저에 이력이 남습니다.',
-      '운영자(진표님) CS가 1영업일 안에 회신합니다.'
+      '답싹 운영팀 CS가 1영업일 안에 회신합니다.'
     ],
     tip: '정적 데모라 실제 메일은 아직 발송되지 않습니다. 백엔드 연동 후 접수 내용이 운영자 메일로 전달됩니다.'
   };
@@ -4684,7 +4880,7 @@ body.call-lock{overflow:hidden}
       '<div class="cs-ask"><label class="sr" for="csInput">문의 내용</label>' +
         '<textarea class="textarea short" id="csInput" maxlength="400" placeholder="예) 프로 결제했는데 오늘 안 써봤어요. 환불되나요?"></textarea>' +
         '<button class="btn btn-primary btn-sm" type="button" id="csSend">바로 답변 받기</button></div>' +
-      '<div class="cs-note">AI가 1차 답변을 드리고, 해결되지 않으면 <b>접수번호</b>를 발급해 운영자(진표님) CS로 넘깁니다.</div>' +
+      '<div class="cs-note">AI가 1차 답변을 드리고, 해결되지 않으면 <b>접수번호</b>를 발급해 답싹 운영팀 CS로 넘깁니다.</div>' +
       csHistoryHtml();
     $('#csHistCount').textContent = readTickets().length;
   }
@@ -4745,7 +4941,7 @@ body.call-lock{overflow:hidden}
     $('#csBody').innerHTML =
       '<div class="cs-ticket"><small>접수 완료 · 클레임 해결함</small><b>' + esc(t.no) + '</b>' +
         '<p>' + esc(topic.name) + ' · ' + fmtTime(t.ts) + '<br>회신 예정: 1영업일 이내 · ' + esc(t.email) + '</p></div>' +
-      '<div class="cs-note">접수 내용은 <b>운영자(진표님) CS 큐</b>로 넘어가는 구조입니다. 지금은 정적 데모라 실제 메일 대신 이 브라우저에만 저장되며, 백엔드 연동 후 자동 전달됩니다.</div>' +
+      '<div class="cs-note">접수 내용은 <b>답싹 운영팀 CS 큐</b>로 넘어가는 구조입니다. 지금은 정적 데모라 실제 메일 대신 이 브라우저에만 저장되며, 백엔드 연동 후 자동 전달됩니다.</div>' +
       '<div class="cs-actions"><button class="btn btn-ghost" type="button" data-cs="copy" data-no="' + esc(t.no) + '">접수번호 복사</button>' +
         '<button class="btn btn-primary" type="button" data-cs="home">해결함으로 돌아가기</button></div>' +
       csHistoryHtml();
@@ -5835,6 +6031,12 @@ body.call-lock{overflow:hidden}
   function authAfterLogin(pullQuiet) {
     renderAuth();
     renderAuthForm();
+    /* 계정이 바뀌었으니 이 계정 전용 기록 칸으로 갈아탄다 (체험 기록과 섞이지 않음) */
+    state.current = null;
+    state.openDetail = null;
+    state.recDate = 'all';
+    renderRecords();
+    updateDefendBtn();
     return cloudPull(pullQuiet === true);
   }
 
@@ -5950,14 +6152,54 @@ body.call-lock{overflow:hidden}
     }).catch(function () { done('서버에 연결하지 못했습니다'); });
   }
 
-  function authLogout() {
-    var s = auth.session;
-    authSessionClear();
-    renderAuth();
+  /* 로그아웃은 바로 끝내지 않고, 기기 기록을 어떻게 할지 먼저 고르게 한다 */
+  function askLogout() {
+    var sc = $('#loScrim');
+    if (!sc) { doLogout(false); return; }
     closeAuth();
+    sc.hidden = false;
+    document.body.classList.add('onb-lock');
+    setTimeout(function () { var b = $('#loKeep'); if (b) b.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeLogout() {
+    var sc = $('#loScrim');
+    if (sc) sc.hidden = true;
+    document.body.classList.remove('onb-lock');
+  }
+
+  /* 이 기기에 저장된 내 데이터만 지운다 — 다른 계정 칸과 서버 계정은 건드리지 않음 */
+  function wipeThisDevice(owner) {
+    clearRecordsFor(owner);
+    clearRecordsFor('guest');
+    try {
+      localStorage.removeItem(KEY_PROFILE);
+      localStorage.removeItem(KEY_SET);
+      localStorage.removeItem(KEY_CS);
+    } catch (e) {}
+    boss = { on: false, mode: boss.mode, queue: [], log: [], seq: 0 };
+    writeBoss(boss);
+    state.current = null;
+    state.openDetail = null;
+    state.recDate = 'all';
+    applySettings(readSettings());
+  }
+
+  function doLogout(wipe) {
+    var s = auth.session;
+    var owner = recOwner();      // 세션을 지우기 전에 이 계정 칸을 기억
+    authSessionClear();          // 먼저 세션을 지워, 비우기 선택이 서버로 나가지 않게
     if (bossTimer) { clearInterval(bossTimer); bossTimer = null; }
+    if (wipe) wipeThisDevice(owner);
+    closeAuth();
+    closeLogout();
+    renderAuth();
     renderStore();
-    toast('로그아웃했습니다 · 체험 데이터는 이 기기에 남아 있습니다');
+    renderInbox();
+    renderRecords();
+    updateDefendBtn();
+    if (wipe) toast('이 기기의 기록을 비우고 로그아웃했습니다');
+    else toast('로그아웃 · ' + (owner === 'guest' ? '체험 기록은 이 기기에 남아 있습니다' : '내 기록은 이 기기에 남아 있고, 다시 로그인하면 이어집니다'));
     if (s && s.access_token) {
       authReq('/auth/v1/logout', { method: 'POST', token: s.access_token, bare: false }).catch(function () {});
     }
@@ -5988,8 +6230,12 @@ body.call-lock{overflow:hidden}
     var bind = function (id, fn) { var el = $('#' + id); if (el) el.addEventListener('click', fn); };
     bind('authOpen', function () { openAuth(auth.user ? 'account' : 'login'); });
     bind('authWho', function () { openAuth('account'); });
-    bind('authOut', authLogout);
-    bind('authAccOut', authLogout);
+    bind('authOut', askLogout);
+    bind('authAccOut', askLogout);
+    bind('loKeep', function () { doLogout(false); });
+    bind('loWipe', function () { doLogout(true); });
+    bind('loCancel', closeLogout);
+    bind('loClose', closeLogout);
     bind('authClose', closeAuth);
     bind('authSignInLater', closeAuth);
     bind('authJoinLater', closeAuth);
@@ -6002,6 +6248,7 @@ body.call-lock{overflow:hidden}
     bind('authResetSave', authResetSave);
     bind('authAccPull', function () { cloudPull(false); });
     $('#authScrim').addEventListener('click', function (e) { if (e.target === this) closeAuth(); });
+    $('#loScrim').addEventListener('click', function (e) { if (e.target === this) closeLogout(); });
     $('#authTabs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-atab]');
       if (!b) return;
@@ -6029,6 +6276,7 @@ body.call-lock{overflow:hidden}
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && $('#authScrim') && !$('#authScrim').hidden) closeAuth();
+      if (e.key === 'Escape' && $('#loScrim') && !$('#loScrim').hidden) closeLogout();
     });
     $('#authPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); authSignIn(); } });
     $('#authJoinPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); authSignUp(); } });
@@ -6038,12 +6286,13 @@ body.call-lock{overflow:hidden}
     if (authRecoveryHash()) return;
 
     var s = authSessionRead();
-    if (!s) return;
+    if (!s) { renderRecords(); return; }
     auth.session = s;
     auth.user = s.user && s.user.id ? s.user : null;
     renderAuth();
+    renderRecords();
     authEnsure().then(function (ok) {
-      if (!ok) { authSessionClear(); renderAuth(); return; }
+      if (!ok) { authSessionClear(); renderAuth(); renderRecords(); return; }
       return authReq('/auth/v1/user').then(function (r) {
         if (r.ok && r.data && r.data.id) {
           auth.user = { id: r.data.id, email: r.data.email || '' };
@@ -6051,6 +6300,7 @@ body.call-lock{overflow:hidden}
           try { localStorage.setItem(KEY_SESSION, JSON.stringify(auth.session)); } catch (e) {}
         }
         renderAuth();
+        renderRecords();
         return cloudPull(true);
       });
     }).catch(function () { /* 오프라인·차단 시 조용히 로컬 모드 */ });
@@ -6494,6 +6744,19 @@ body.call-lock{overflow:hidden}
   /* =========================================================
      11. wiring
      ========================================================= */
+  /* 플랫폼 카드 상태 — 누른 자리에서 바로 피드백을 준다 (스크롤 이동 없음) */
+  function syncPlatCards() {
+    $$('#platGrid .pcard').forEach(function (c) {
+      var on = c.getAttribute('data-p') === state.platform;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var go = c.querySelector('.go');
+      if (go) go.textContent = on ? '✓ 선택됨 · 위 체험 화면에 적용' : '이 플랫폼으로 테스트 →';
+      var tick = c.querySelector('.tick');
+      if (tick) tick.textContent = on ? '선택됨' : '규정 반영';
+    });
+  }
+
   function selectPlatform(id, scroll) {
     if (!PLATFORMS[id]) return;
     var changed = state.platform !== id;
@@ -6513,10 +6776,10 @@ body.call-lock{overflow:hidden}
     if (state.orderAuto) setOrder(orderSample(($('#inquiry').value || ''), state.cat), { noRefresh: true });
     renderExamples();
     refreshLive();
-    if (scroll) {
-      document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { $('#inquiry').focus(); }, 420);
-    }
+    syncPlatCards();
+    /* 예전에는 여기서 위 '체험' 화면으로 스크롤(＋입력창 포커스)을 해서 화면이 위아래로 튀었다.
+       지금은 클릭한 자리에서 카드만 '선택됨'으로 바뀌고, 데모 값만 조용히 바뀐다. */
+    if (scroll) toast(PLATFORMS[id].short + ' 규정으로 바뀌었어요 · 위 체험 화면에 적용됨');
   }
 
   function init() {
@@ -6572,7 +6835,13 @@ body.call-lock{overflow:hidden}
     });
     $('#platGrid').addEventListener('click', function (e) {
       var b = e.target.closest('[data-p]');
-      if (b) selectPlatform(b.getAttribute('data-p'), true);
+      if (!b) return;
+      /* 위쪽 내용(예시·칩) 높이가 바뀌어도 누른 카드는 그 자리에 있도록 스크롤을 보정한다 */
+      var before = b.getBoundingClientRect().top;
+      var y = window.scrollY;
+      selectPlatform(b.getAttribute('data-p'), true);
+      var after = b.getBoundingClientRect().top;
+      if (Math.abs(after - before) > 0.5) window.scrollTo(0, Math.max(0, y + (after - before)));
     });
 
     // 상품 성향
@@ -6666,6 +6935,16 @@ body.call-lock{overflow:hidden}
     });
 
     // records
+    $('#dateTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-day]');
+      if (!b) return;
+      state.recDate = b.getAttribute('data-day');
+      state.openDetail = null;
+      var fold = $('#recFold');
+      if (fold) fold.open = true;
+      renderRecords();
+    });
+
     $('#recBody').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]');
       var card = e.target.closest('.rec');
@@ -6730,6 +7009,7 @@ body.call-lock{overflow:hidden}
       writeRecords([]);
       state.current = null;
       state.openDetail = null;
+      state.recDate = 'all';
       state.clearArmed = false;
       btn.textContent = '전체 삭제';
       renderRecords();
@@ -6783,6 +7063,11 @@ body.call-lock{overflow:hidden}
     }, { passive: true });
     window.addEventListener('resize', fabAvoid);
     fabAvoid();
+
+    /* 자정(00:00) 날짜 변경 감지 — 오늘 수치 자동 리셋 */
+    scheduleDayRoll();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) checkDayRoll(); });
+    window.addEventListener('focus', checkDayRoll);
 
     // AI 전화 시범 통화
     try { call.muted = localStorage.getItem(KEY_CALL_SOUND) === '0'; } catch (e) {}
