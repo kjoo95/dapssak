@@ -1184,6 +1184,17 @@ body.rv-on .tabbar{display:none}
 .hero2 .hero-sub b{color:var(--green);font-weight:800}
 .hero2 .hero-badge{margin-bottom:13px}
 
+/* v14 — 첫 화면 브랜드 카피: 로컬 보안 헤드라인 + 4대 강점 */
+.hero2 .hero-sub .hs-lead{display:block;margin:0 0 7px;font-size:15.5px;line-height:1.5;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.hero2 .hero-sub .hs-lead b{color:var(--green);font-weight:900}
+.hero2 .hero-sub .hs-rest{display:block;font-size:13.6px;line-height:1.66;color:var(--muted);letter-spacing:-.015em}
+.hero2 .hero-sub .hs-rest b{color:var(--green);font-weight:800}
+.hp4{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:680px;margin:16px auto 0;padding:0;list-style:none}
+.hp4 li{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border:1px solid var(--mint-line);border-radius:999px;background:linear-gradient(180deg,#f6fbf8,#fff);font-size:11.6px;font-weight:700;color:var(--body);letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
+.hp4 li b{font-weight:900;color:var(--green)}
+.hp4 .hp-short{display:none}
+.hero-badge .hb-short{display:none}
+
 .lab-section{padding:6px 0 40px}
 .lab-head.slim{margin-bottom:16px}
 .lab-head.slim h2{font-size:clamp(19px,2.4vw,24px)}
@@ -1277,6 +1288,14 @@ body.rv-on .tabbar{display:none}
   .hero2{padding:16px 0 10px}
   .hero2 h1{font-size:24px}
   .hero2 .hero-sub{font-size:13.6px;margin-top:11px}
+  .hero2 .hero-sub .hs-lead{font-size:13.6px;line-height:1.55;margin-bottom:6px}
+  .hero2 .hero-sub .hs-rest{font-size:12.5px;line-height:1.6}
+  .hp4{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-width:340px;margin:11px auto 0}
+  .hp4 li{padding:5px 7px;font-size:10.8px;gap:4px;justify-content:center;white-space:nowrap}
+  .hp4 .hp-long{display:none}
+  .hp4 .hp-short{display:inline}
+  .hero-badge .hb-short{display:inline}
+  .howto i{display:none}
   .lab-section{padding:2px 0 32px}
   .trial-card{padding:15px;border-radius:20px}
   .trial-head b{font-size:13.5px}
@@ -1358,9 +1377,15 @@ body.rv-on .tabbar{display:none}
   <!-- ================= HERO (압축: 핵심 카피 3줄 + 체험 칸 하나) ================= -->
   <section class="hero hero2">
     <div class="wrap">
-      <p class="hero-badge nokey-badge">🟢 <b>현재 무료 베타</b> · 회원가입·로그인 없이 바로 체험 · API 키·카드 등록 없이 <b>1초</b></p>
-      <h1>까다로운 클레임,<br><b>규정 근거로 당당하게</b> 답하세요.</h1>
-      <p class="hero-sub">붙여넣기 → <b>2026 최신 법령·마켓 규정 근거</b> 확인 → 복사해서 바로 전송. 고객 문의는 <b>외부 AI 서버로 보내지 않고</b>, 내 기기 브라우저 안의 <b>2026 법령·플랫폼 규정 엔진</b>이 1초 만에 답변 2안과 근거를 조합합니다. 일반 AI와 다른 점은 <b>법령 원문 링크</b>와 <b>금칙어 자동 차단</b>입니다.</p>
+      <p class="hero-badge nokey-badge">🟢 <b>현재 무료 베타</b><span class="hb-long"> · 회원가입·로그인 없이 바로 체험 · API 키·카드 등록 없이 <b>1초</b></span><span class="hb-short"> · 로그인·카드 등록 없이 <b>1초</b></span></p>
+      <h1>고객 문의는<br><b>밖으로 나가지 않습니다.</b></h1>
+      <p class="hero-sub"><span class="hs-lead">🔒 내 고객 정보는 <b>내 브라우저 안에서만</b> · 외부 AI API·서버&nbsp;모델 미사용</span><span class="hs-rest">붙여넣으면 <b>2026 법령·마켓 규정 근거</b>로 답변 2안이 1초 만에 나옵니다. 일반 챗GPT는 범용 AI, 답싹은 쇼핑몰 셀러 CS 전문 도구 — <b>법령 원문 링크</b> + <b>금칙어 자동 차단</b>.</span></p>
+      <ul class="hp4" aria-label="답싹 4대 강점">
+        <li>🔒 보안 <b>외부 전송 0%</b></li>
+        <li>💸 경제성 <b>API 비용 0원</b></li>
+        <li>⚡ 속도 <b>1초 처리</b></li>
+        <li>📚 전문성 <b><span class="hp-long">쇼핑몰 2026 법령·규정 엔진</span><span class="hp-short">2026 규정 엔진</span></b></li>
+      </ul>
       <p class="howto"><span>① 문의 붙여넣기</span><i aria-hidden="true">→</i><span>② 2026 법령·규정 근거</span><i aria-hidden="true">→</i><span>③ 복사해 전송</span></p>
     </div>
   </section>
