@@ -1056,6 +1056,92 @@ body.call-lock{overflow:hidden}
 .cite-foot b{color:var(--green)}
 .cite-foot a{color:var(--green-3);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 
+/* ---------- v0.6 첫 화면 압축 · 무료 베타 ---------- */
+.howto{display:none;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px auto 0;font-size:12px;font-weight:700;color:var(--green);letter-spacing:-.015em}
+.howto span{background:var(--mint);border:1px solid var(--mint-line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.howto i{font-style:normal;color:var(--muted);font-size:11px}
+.utilrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0}
+.uchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:11.6px;font-weight:700;color:var(--body);cursor:pointer;line-height:1.2}
+.uchip:hover{border-color:var(--mint-line);background:var(--mint);color:var(--green)}
+.fbbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding:11px 12px;border:1px dashed var(--mint-line);border-radius:13px;background:linear-gradient(180deg,#f8fcfa,#fff)}
+.fbbox>div{flex:1 1 220px;min-width:0}
+.fbbox b{display:block;font-size:12.2px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.fbbox span{display:block;font-size:10.9px;color:var(--muted);line-height:1.5;margin-top:1px}
+.fbbox .btn{flex:none;padding:9px 13px;font-size:11.8px;border-radius:10px}
+.beta-bar{margin:0;padding:11px 24px;text-align:center;font-size:12.2px;font-weight:700;color:var(--green);background:linear-gradient(180deg,#eef8f2,#e6f4ec);border-bottom:1px solid var(--mint-line);letter-spacing:-.015em}
+.beta-bar b{font-weight:900}
+.soon{display:inline-block;vertical-align:middle;margin-left:6px;font-size:9.6px;font-weight:900;letter-spacing:-.02em;color:#8a6a12;background:#fff7e3;border:1px solid #f2e3b8;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.soon.demo{color:var(--green-3);background:var(--mint);border-color:var(--mint-line)}
+@media (max-width:640px){
+  .howto{display:flex;font-size:11px;gap:5px}
+  .howto span{padding:4px 9px}
+  .beta-bar{font-size:11px;padding:9px 14px}
+}
+
+/* ---------- 규정 카드 · 원문/기준일 ---------- */
+div.pcard{display:flex;text-align:left;width:100%;font-family:inherit;color:var(--ink)}
+.pcard .pkey{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.pcard .pkey li{position:relative;padding-left:9px;font-size:11px;line-height:1.5;color:var(--body)}
+.pcard .pkey li:before{content:"·";position:absolute;left:0;color:var(--green-3)}
+.pcard .pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pcard .go{background:none;border:0;padding:0;font:inherit;font-size:11.5px;font-weight:800;color:var(--green-3);cursor:pointer;text-align:left}
+.pcard .reglink{font-size:10.8px;font-weight:800;color:var(--green-3);white-space:nowrap;border-bottom:1px solid var(--mint-line);padding-bottom:1px}
+.pcard .reglink:hover{color:var(--green)}
+.pcard .srcdate{display:block;font-size:10.2px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:2px}
+
+.regs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.regsrc{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.regsrc[open]{border-color:var(--mint-line);box-shadow:var(--shadow)}
+.regsrc>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.regsrc>summary::-webkit-details-marker{display:none}
+.regsrc>summary .rc{margin-left:auto;font-size:10.6px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.regsrc>summary .rchev{color:var(--muted);font-size:11px;transition:transform .16s}
+.regsrc[open]>summary .rchev{transform:rotate(90deg)}
+.regsrc>summary:after{content:"";display:none}
+.regsrc .rnote{padding:0 14px 10px;font-size:11px;color:var(--muted);line-height:1.6;margin:-4px 0 0}
+.regitem{padding:10px 14px;border-top:1px solid var(--line)}
+.regitem .rt{display:block;font-size:12.3px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.regitem .rd{display:block;font-size:11.5px;line-height:1.62;color:var(--body);margin:4px 0 6px}
+.regitem .rmeta{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);line-height:1.5}
+.regitem .rmeta b{color:var(--green);font-weight:800}
+.regitem .rmeta a{color:var(--green-3);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- 답변 안 규정 근거 카드 ---------- */
+.regref{margin:12px 0 0;border:1px solid var(--mint-line);border-radius:13px;background:linear-gradient(180deg,#f8fcfa,#fff);padding:11px 12px}
+.regref>.rh{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:8px}
+.regref>.rh small{margin-left:auto;font-size:10.2px;font-weight:700;color:var(--muted)}
+.regref .ri{padding-top:8px;margin-top:8px;border-top:1px dashed var(--line)}
+.regref .ri:first-of-type{padding-top:0;margin-top:0;border-top:0}
+.regref .rit{display:block;font-size:11.8px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.regref .rid{display:block;font-size:11.2px;line-height:1.6;color:var(--body);margin:2px 0 3px}
+.regref .rim{display:block;font-size:10.3px;color:var(--muted);line-height:1.5}
+.regref .rim a{color:var(--green-3);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- 진상 3단계 ---------- */
+.esc3{display:grid;gap:8px;margin-top:12px}
+.escstep{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff}
+.escstep.now{border-color:var(--mint-line);background:linear-gradient(180deg,#f8fcfa,#fff)}
+.escstep .eh{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:-.015em;margin-bottom:4px}
+.escstep .en{flex:none;width:19px;height:19px;border-radius:7px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:10.5px;font-weight:900}
+.escstep.now .en{background:var(--green);color:#fff}
+.escstep .eb{font-size:11.4px;line-height:1.62;color:var(--body)}
+.escstep .ex{margin:7px 0 0;padding:8px 10px;border-radius:9px;background:var(--soft);font-size:11px;line-height:1.6;color:var(--body);border-left:2px solid var(--mint-line)}
+.escstep .ex b{color:var(--green);font-weight:800}
+.escstep .ep{display:block;margin-top:6px;font-size:10.6px;color:var(--muted);line-height:1.55}
+.escstep .ep b{color:var(--green-3)}
+
+/* ---------- AI 전화 역할 분담 ---------- */
+.rolesplit{margin-top:10px;border:1px solid var(--mint-line);border-radius:12px;background:linear-gradient(180deg,#f8fcfa,#fff);padding:10px 11px}
+.rolesplit>b{display:block;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:6px}
+.rolesplit dl{margin:0;display:grid;gap:5px}
+.rolesplit dl>div{display:grid;grid-template-columns:64px 1fr;gap:7px;align-items:start}
+.rolesplit dt{font-size:10.3px;font-weight:900;border-radius:6px;padding:2px 0;text-align:center;letter-spacing:-.02em}
+.rolesplit dd{margin:0;font-size:10.9px;line-height:1.5;color:var(--body)}
+.rolesplit .r1 dt{background:var(--mint);color:var(--green)}
+.rolesplit .r2 dt{background:#fff3e2;color:var(--amber)}
+.rolesplit .r3 dt{background:#fdeceb;color:var(--red)}
+.guardline{margin:8px 0 0;font-size:10.5px;color:var(--green-3);font-weight:700;line-height:1.5}
+
 /* ---------- 고객센터 1:1 문의 모달 ---------- */
 .mail-lead{font-size:12.6px;line-height:1.68;color:var(--body);margin:2px 0 12px}
 .mail-addr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
@@ -1165,6 +1251,9 @@ body.rv-on .tabbar{display:none}
 @media (max-width:960px){
   .tabbar{top:56px}
 }
+@media (max-width:560px){
+  .plat-grid{grid-template-columns:1fr}
+}
 @media (max-width:640px){
   #flow{display:none}
   /* 첫 화면: 문의 입력 → 버튼이 먼저, 플랫폼·고급 설정은 그 아래 */
@@ -1265,9 +1354,10 @@ body.rv-on .tabbar{display:none}
   <!-- ================= HERO (압축: 핵심 카피 3줄 + 체험 칸 하나) ================= -->
   <section class="hero hero2">
     <div class="wrap">
-      <p class="hero-badge nokey-badge">🔌 API 키·계정 연결 없이 <b>1초 만에 시작</b> · 카드 등록 없음</p>
+      <p class="hero-badge nokey-badge">🟢 <b>현재 무료 베타</b> · 회원가입·로그인 없이 바로 체험 · API 키·카드 등록 없이 <b>1초</b></p>
       <h1>까다로운 클레임,<br><b>규정 근거로 당당하게</b> 답하세요.</h1>
-      <p class="hero-sub">전화 대신 복사해서 보내는 답변 — 고객 문의를 붙여넣으면 <b>답변 2안</b>과 <b>규정·법령 근거</b>가 바로 나옵니다.</p>
+      <p class="hero-sub">붙여넣기 → <b>2026 최신 법령·마켓 규정 근거</b> 확인 → 복사해서 바로 전송. 일반 AI와 다른 점은 <b>법령 원문 링크</b>와 <b>금칙어 자동 차단</b>입니다.</p>
+      <p class="howto"><span>① 문의 붙여넣기</span><i aria-hidden="true">→</i><span>② 2026 법령·규정 근거</span><i aria-hidden="true">→</i><span>③ 복사해 전송</span></p>
     </div>
   </section>
 
@@ -1282,11 +1372,11 @@ body.rv-on .tabbar{display:none}
         </li>
         <li class="fstep" data-fs="2">
           <span class="fn" aria-hidden="true">2</span>
-          <span class="ft"><b>답변 2안·근거 확인</b><small>안 A·안 B·규정 근거</small></span>
+          <span class="ft"><b>답변 2안·근거 확인</b><small>2026 법령·마켓 규정 근거</small></span>
         </li>
         <li class="fstep" data-fs="3">
           <span class="fn" aria-hidden="true">3</span>
-          <span class="ft"><b>복사해서 전송</b><small>케어 완료로 기록까지</small></span>
+          <span class="ft"><b>복사해 바로 전송</b><small>케어 완료로 기록까지</small></span>
         </li>
       </ol>
 
@@ -1296,49 +1386,6 @@ body.rv-on .tabbar{display:none}
         <p class="oc-txt">내 스토어 정보로 써보시겠어요?</p>
         <button class="btn btn-sm btn-primary" type="button" id="onbStart">업체 등록</button>
       </div>
-
-      <!-- 업체 등록 후 : 사장님 모드 (가동 스위치 · 모드 · 실시간 수신함) -->
-      <div class="boss" id="bossPanel" hidden>
-        <div class="boss-head">
-          <span class="boss-ico" aria-hidden="true">🏪</span>
-          <div class="boss-t">
-            <b id="bossName">내 업체</b>
-            <span id="bossMeta"></span>
-          </div>
-          <label class="switch" for="bossOn">
-            <input type="checkbox" id="bossOn" role="switch" aria-label="답싹 가동">
-            <span class="tr" aria-hidden="true"></span>
-            <span class="sw-l" id="bossOnL">OFF</span>
-          </label>
-        </div>
-        <p class="boss-state" id="bossState">🔴 꺼짐 · 켜두면 새로고침해도 유지됩니다</p>
-        <div class="boss-modes" role="radiogroup" aria-label="응답 모드">
-          <button class="bm" type="button" data-mode="confirm" role="radio" aria-checked="false">
-            🛡 안전 도우미 모드
-            <small>초안 보고 1클릭 전송</small>
-          </button>
-          <button class="bm" type="button" data-mode="auto" role="radio" aria-checked="false">
-            ⚡ 자동 모드
-            <small>일반 칭찬만 자동 · 위험 건은 확인 대기</small>
-          </button>
-        </div>
-        <div class="boss-act">
-          <button class="btn btn-primary" type="button" id="bossFetch">📩 새 문의 즉시 받기</button>
-          <button class="mini" type="button" id="bossEdit">설정 수정</button>
-          <button class="mini" type="button" id="bossReset">체험 종료</button>
-        </div>
-      </div>
-
-      <!-- 실시간 수신함 : 자동 처리 / 사장님 확인 대기 -->
-      <section class="inbox card pad" id="inboxPanel" aria-labelledby="inboxTitle" hidden>
-        <div class="inbox-head">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="inboxTitle">실시간 수신함</span>
-          <b class="ib-count zero" id="inboxCount">확인 대기 0건</b>
-        </div>
-        <div id="inboxList"></div>
-        <div class="ilog" id="inboxLog" hidden></div>
-      </section>
 
       <div class="lab">
         <!-- left : 입력 -->
@@ -1461,7 +1508,7 @@ body.rv-on .tabbar{display:none}
                       <div class="presets" id="policyPresets">
                         <button class="mini" type="button" data-policy="불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불">불량 무료교환 + 30% 부분환불</button>
                         <button class="mini" type="button" data-policy="단순변심은 왕복 배송비 구매자 부담, 교환 1회 무료, 부분환불 없음">교환 1회 무료</button>
-                        <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 반품 불가">엄격 기준(반품 제한)</button>
+                        <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 청약철회 제한 사유에 해당할 수 있음">엄격 기준(반품 제한)</button>
                       </div>
                     </div>
                   </div>
@@ -1493,57 +1540,66 @@ body.rv-on .tabbar{display:none}
           </div>
 
           <div class="result" id="outResult" hidden></div>
+          <div class="fbbox">
+            <div><b>써보신 소감·개선점 알려주세요</b><span>지금은 무료 베타입니다. 실제 셀러 의견을 그대로 반영합니다.</span></div>
+            <a class="btn btn-sm btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">피드백 남기기 →</a>
+            <a class="btn btn-sm btn-ghost" href="mailto:thswlsvy1021@naver.com" data-cs-mail="1">메일로 보내기</a>
+          </div>
         </section>
       </div>
-    </div>
-  </section>
 
-<!-- ================= 3초 비교 / 안전 약속 ================= -->
-  <section class="section" id="compare" style="padding:40px 0 26px">
-    <div class="wrap">
-      <div class="sec-head slim" style="margin-bottom:18px">
-        <span class="eyebrow">WHY 답싹</span>
-        <h2>타사와 3초 비교</h2>
-      </div>
-      <div class="cmp3">
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
-          <div class="c3-row">
-            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
-            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
+      <!-- 체험 칸 아래 : 사장님 모드 · 실시간 수신함 (첫 화면 시선은 체험 도구로) -->
+      <!-- 업체 등록 후 : 사장님 모드 (가동 스위치 · 모드 · 실시간 수신함) -->
+      <div class="boss" id="bossPanel" hidden>
+        <div class="boss-head">
+          <span class="boss-ico" aria-hidden="true">🏪</span>
+          <div class="boss-t">
+            <b id="bossName">내 업체</b>
+            <span id="bossMeta"></span>
           </div>
-          <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
-        </article>
-
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
-          <div class="c3-row">
-            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
-            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
-          </div>
-          <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
-        </article>
-
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
-          <ul class="c3-safe">
-            <li><i aria-hidden="true">1</i><span><b>판매자센터 로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함(답싹 계정은 이메일만)</span></li>
-            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
-            <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- 홈 화면 앱 설치 -->
-      <p class="store-note">🔐 <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다.</p>
-      <div class="pwa-card" id="pwaCard">
-        <span class="pwa-ico" aria-hidden="true">📱</span>
-        <div class="pwa-t">
-          <b>홈 화면에 앱으로 설치</b>
-          <span>아이폰 Safari·안드로이드 Chrome에서 앱처럼 전체화면으로 열립니다 · 한 손 2터치</span>
+          <label class="switch" for="bossOn">
+            <input type="checkbox" id="bossOn" role="switch" aria-label="답싹 가동">
+            <span class="tr" aria-hidden="true"></span>
+            <span class="sw-l" id="bossOnL">OFF</span>
+          </label>
         </div>
-        <button class="btn" type="button" id="pwaBtn">홈 화면에 추가</button>
+        <p class="boss-state" id="bossState">🔴 꺼짐 · 켜두면 새로고침해도 유지됩니다</p>
+        <div class="boss-modes" role="radiogroup" aria-label="응답 모드">
+          <button class="bm" type="button" data-mode="confirm" role="radio" aria-checked="false">
+            🛡 안전 도우미 모드
+            <small>초안 보고 1클릭 전송</small>
+          </button>
+          <button class="bm" type="button" data-mode="auto" role="radio" aria-checked="false">
+            ⚡ 자동 모드
+            <small>일반 칭찬만 자동 · 위험 건은 확인 대기</small>
+          </button>
+        </div>
+        <div class="boss-act">
+          <button class="btn btn-primary" type="button" id="bossFetch">📩 새 문의 즉시 받기</button>
+          <button class="mini" type="button" id="bossEdit">설정 수정</button>
+          <button class="mini" type="button" id="bossReset">체험 종료</button>
+        </div>
       </div>
+
+      <!-- 실시간 수신함 : 자동 처리 / 사장님 확인 대기 -->
+      <section class="inbox card pad" id="inboxPanel" aria-labelledby="inboxTitle" hidden>
+        <div class="inbox-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="inboxTitle">실시간 수신함</span>
+          <b class="ib-count zero" id="inboxCount">확인 대기 0건</b>
+        </div>
+        <div id="inboxList"></div>
+        <div class="ilog" id="inboxLog" hidden></div>
+      </section>
+
+
+      <div class="utilrow">
+        <button class="uchip" type="button" id="pwaBtn">📱 홈 화면에 추가</button>
+        <a class="uchip" href="#records">📅 케어 기록</a>
+        <a class="uchip" href="mailto:thswlsvy1021@naver.com" data-cs-mail="1">✉ 고객센터</a>
+        <a class="uchip" href="#pricing">💎 요금제</a>
+      </div>
+      <p class="store-note">🔐 <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다.</p>
     </div>
   </section>
 
@@ -1566,14 +1622,14 @@ body.rv-on .tabbar{display:none}
         <div class="stat"><small>이번 달</small><b id="stMonth">0<span>원</span></b><span class="diff" id="stMonthSub">—</span></div>
       </div>
 
+      <details class="fold" id="recFold">
+        <summary id="recFoldSummary">최근 대응 내역 · 최근 7일 지킨 금액 펼쳐보기</summary>
+        <div class="fold-body">
       <div class="rec-dates">
         <div class="rd-head"><b>📅 날짜별로 보기</b><span>그날 얼마를 케어했고 어떤 건을 처리했는지 날짜를 눌러 확인</span></div>
         <div class="date-tabs" id="dateTabs" role="tablist" aria-label="날짜별 케어 기록"></div>
       </div>
 
-      <details class="fold" id="recFold">
-        <summary id="recFoldSummary">최근 대응 내역 · 최근 7일 지킨 금액 펼쳐보기</summary>
-        <div class="fold-body">
           <div class="dash">
             <div class="panel">
               <h4>최근 7일 지킨 금액</h4>
@@ -1604,6 +1660,37 @@ body.rv-on .tabbar{display:none}
         <p>같은 “무료 반품” 요구도 처리 기준이 다릅니다. 카드를 누르면 그 플랫폼 규정으로 바로 테스트됩니다.</p>
       </div>
       <div class="plat-grid" id="platGrid"></div>
+      <p class="cite-foot">📎 카드의 <b>원문 보기</b>를 누르면 항목·규정 요약·기준일·공식 원문 링크가 그대로 나옵니다. 쿠팡 <b>2016-12-08 PDF</b>는 2016년 기준으로 표기하고, 최신 판매자 관리 정책을 함께 걸어 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 규정 원문 · 기준일 ================= -->
+  <section class="section section-soft" id="regs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">SOURCES · 기준일</span>
+        <h2>규정 원문과 기준일까지 붙였습니다</h2>
+        <p>전자상거래법·소비자분쟁해결기준·6개 플랫폼·ECMC까지 <b>30건</b>을 항목·요약·기준일·공식 원문 링크로 정리했습니다.</p>
+      </div>
+      <div class="regs" id="regList"></div>
+      <div class="cite-foot">
+        📎 전자상거래법은 <b>법률 제21312호(2026-01-20 일부개정, 시행 2026-07-21)</b>, 소비자분쟁해결기준은 <b>공정위 고시 제2025-14호(2025-12-18 개정)</b> 기준입니다.
+        쿠팡 <b>2016-12-08 PDF</b>는 2016년 문서라 2시간·1영업일 같은 숫자를 현행처럼 단정하지 않고, <a href="https://marketplace.coupang.com/information-center/blog-news8" target="_blank" rel="noopener">최신 판매자 관리 정책</a>을 함께 보도록 했습니다.
+        본문이 공개되지 않은 항목(톡톡 도움말 일부, 스마트스토어 사은품 FAQ)은 <b>제목만</b> 적고 내용은 단정하지 않았습니다. 답싹은 법률 자문 서비스가 아닙니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 진상 3단계 ================= -->
+  <section class="section" id="abuse3">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">ESCALATION 3 STEPS</span>
+        <h2>막무가내 고객, 3단계로 선을 긋습니다</h2>
+        <p>안 A는 갈등 완화, 안 B는 단호한 규정 + 공식 분쟁조정 경로입니다. 단계가 올라갈수록 ‘더 주는 답’이 아니라 <b>기록을 남기는 답</b>이 됩니다.</p>
+      </div>
+      <div class="esc3" id="escList"></div>
+      <p class="cite-foot">📎 3차 종료 멘트의 근거는 <b>산업안전보건법 시행규칙 제41조</b>(고객 응대 근로자의 폭언 등으로 인한 건강장해 예방)입니다. 1인 사업장에는 직접 적용되지 않을 수 있어, 폭언 중단 기준으로 인용합니다. 개인 연락처로 리뷰 삭제를 요구하는 방식은 쓰지 않습니다.</p>
     </div>
   </section>
 
@@ -1643,13 +1730,52 @@ body.rv-on .tabbar{display:none}
   </div>
 
 <div class="vpanel" id="panel-pricing" role="tabpanel" aria-label="요금제">
+  <div class="beta-bar">🟢 <b>현재 베타 기간</b>에는 무료로 체험하실 수 있습니다 · 유료 플랜·AI 전화·자동 등록은 <b>정식 출시 예정</b>입니다.</div>
+<!-- ================= 3초 비교 / 안전 약속 ================= -->
+  <section class="section" id="compare" style="padding:34px 0 10px">
+    <div class="wrap">
+      <div class="sec-head slim" style="margin-bottom:18px">
+        <span class="eyebrow">WHY 답싹</span>
+        <h2>타사와 3초 비교</h2>
+      </div>
+      <div class="cmp3">
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
+            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
+          </div>
+          <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
+            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
+          </div>
+          <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
+          <ul class="c3-safe">
+            <li><i aria-hidden="true">1</i><span><b>판매자센터 로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함(답싹 계정은 이메일만)</span></li>
+            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
+            <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PRICING (무료 / 3,900 / 7,900 / 19,900 차이를 한눈에) ================= -->
   <section class="section" id="pricing">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">PRICING</span>
         <h2>무료로 시작하고, 필요할 때만 올리세요</h2>
-        <p>같은 문의를 붙여넣어도 요금제에 따라 <b>처리량 · 자동화 · 전화 응대</b>가 달라집니다. 카드 등록 없이 무료 10건부터.</p>
+        <p>같은 문의를 붙여넣어도 요금제에 따라 <b>처리량 · 자동화 · 전화 응대</b>가 달라집니다. <b>베타 기간에는 무료로 체험</b>하고, 유료 플랜·AI 전화·자동 등록은 정식 출시 때 열립니다.</p>
       </div>
 
       <div class="px-keys">
@@ -1673,7 +1799,7 @@ body.rv-on .tabbar{display:none}
         </div>
 
         <div class="plan">
-          <h3>스타터 <small class="pn">1인 셀러</small></h3>
+          <h3>스타터 <small class="pn">1인 셀러</small><span class="soon">출시 예정</span></h3>
           <p class="desc">매일 클레임을 혼자 막는 셀러</p>
           <div class="price">3,900<small>원 / 월</small></div>
           <ul>
@@ -1686,7 +1812,7 @@ body.rv-on .tabbar{display:none}
         </div>
 
         <div class="plan pop">
-          <h3>프로 <small class="pn">자동화</small></h3>
+          <h3>프로 <small class="pn">자동화</small><span class="soon">출시 예정</span></h3>
           <p class="desc">반복 클레임·여러 마켓을 자동으로</p>
           <div class="price">7,900<small>원 / 월</small></div>
           <ul>
@@ -1700,15 +1826,23 @@ body.rv-on .tabbar{display:none}
         </div>
 
         <div class="plan call">
-          <h3>AI 전화 CS <small class="pn">전화까지</small></h3>
+          <h3>AI 전화 CS <small class="pn">전화까지</small><span class="soon demo">시범 체험</span></h3>
           <p class="desc">감정 싸움은 전화로 끝내기</p>
           <div class="price">19,900<small>원 / 월</small></div>
           <ul>
             <li>프로의 모든 기능 <b>+</b></li>
-            <li><b>AI 전화 응대 15콜</b> 포함 (초과 1콜 1,500원)</li>
+            <li><b>AI 전화 응대 15콜</b> 포함 (초과 1콜 1,500원 · 1통화 2~3분)</li>
             <li><b>통화 녹취 요약 리포트</b> 자동 전달</li>
             <li>악성 클레임 <b>전담 방어</b> 스크립트</li>
           </ul>
+          <div class="rolesplit">
+            <b>AI 전화 역할 분담 기준</b>
+            <dl>
+              <div class="r1"><dt>AI 처리</dt><dd>배송 조회·출고 전 취소 절차·재입고 안내 같은 쉬운 반복 문의</dd></div>
+              <div class="r2"><dt>사장님 이관</dt><dd>화난 고객·분쟁 소지 — 공감 + 핵심 요약 후 즉시 전달</dd></div>
+              <div class="r3"><dt>정중 종료</dt><dd>욕설·협박 — 종료 안내 후 시각·녹취 기록 보관</dd></div>
+            </dl>
+          </div>
           <button class="btn btn-primary" type="button" data-call="1">📞 시범 통화 해보기</button>
         </div>
       </div>
@@ -1735,6 +1869,7 @@ body.rv-on .tabbar{display:none}
             <tr><th scope="row">완전 자동 등록 ON/OFF</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">동시 관리 마켓</th><td>1개</td><td>2개</td><td class="hl"><b>6개 전체</b></td><td><b>6개 전체</b></td></tr>
             <tr><th scope="row">악성 클레임 방어</th><td>기본 문구</td><td>방어 템플릿</td><td class="hl">템플릿 + 이의제기</td><td><b>전담 방어</b></td></tr>
+            <tr><th scope="row">AI 전화 역할 분담</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>AI 쉬운 문의 · 화난 고객 이관 · 욕설 정중 종료</b></td></tr>
             <tr><th scope="row">AI 전화 응대</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>15콜 포함</b></td></tr>
             <tr><th scope="row">통화 요약 리포트</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td class="yes">✓</td></tr>
             <tr><th scope="row">팀 공유</th><td class="no">–</td><td class="no">–</td><td class="hl">3명</td><td>3명</td></tr>
@@ -1750,7 +1885,7 @@ body.rv-on .tabbar{display:none}
         <div class="px-row ours"><span>답싹</span><em>월 3,900원부터 · API 연결 없이 1초 · 규정·법령 근거 포함</em></div>
       </div>
 
-      <p class="plan-note">부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
+      <p class="plan-note"><b>[출시 예정]</b> 표시된 유료 플랜·자동 등록과 <b>[시범 체험]</b> AI 전화는 개발 중입니다. 베타 기간에는 무료로 지금 기능을 모두 써보실 수 있습니다. 부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
     </div>
   </section>
 
@@ -1897,6 +2032,14 @@ body.rv-on .tabbar{display:none}
                 <div class="call-step"><b>3. 리포트</b><span>요약과 다음 할 일 전달</span></div>
               </div>
               <div class="call-note">실제 전화 발신은 통화 API 연동 예정입니다. 지금은 브라우저 안에서 재생되는 <b>시범 통화 + 요약 리포트</b>로 흐름을 확인할 수 있습니다.</div>
+              <div class="rolesplit">
+                <b>역할 분담 기준 — AI가 전부 처리하지 않습니다</b>
+                <dl>
+                  <div class="r1"><dt>AI 처리</dt><dd>배송 조회·출고 전 취소 절차·재입고 안내 같은 쉬운 반복 문의</dd></div>
+                  <div class="r2"><dt>사장님 이관</dt><dd>화난 고객·분쟁 소지 — 공감 + 핵심 요약 후 즉시 전달</dd></div>
+                  <div class="r3"><dt>정중 종료</dt><dd>욕설·협박 — 종료 안내 후 시각·녹취 기록 보관</dd></div>
+                </dl>
+              </div>
             </div>
             <div class="report">
               <div class="report-head">
@@ -1930,7 +2073,7 @@ body.rv-on .tabbar{display:none}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span> 답싹</a>
-      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.5 (탭 첫 화면 · 요금제 비교) · © 2026 Dapssak<br>
+      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.6 (규정 원문·기준일 · 금칙어 안전장치 · 진상 3단계) · © 2026 Dapssak<br>
       본 서비스는 법률 자문이 아닙니다. 인용한 플랫폼 정책은 2026년 12월 공개 자료 기준이며, 실제 처리 전 각 판매자센터 공지를 확인하세요.</p>
     </div>
     <div class="links">
@@ -2113,21 +2256,21 @@ body.rv-on .tabbar{display:none}
       <span class="oh-ico" aria-hidden="true">👋</span>
       <div class="onb-htxt">
         <strong id="loTitle">로그아웃 전에 기록을 정해 주세요</strong>
-        <span>이 기기에 저장된 내 케어 기록을 어떻게 할지 고르면 됩니다</span>
+        <span><b>오늘 케어 기록은 이 기기에만 보관</b>됩니다 · 로그아웃 전에 어떻게 할지 골라 주세요</span>
       </div>
       <button class="cs-close" id="loClose" type="button" aria-label="로그아웃 창 닫기">✕</button>
     </div>
     <div class="onb-body" style="gap:9px">
-      <p class="lo-lead" id="loLead">오늘 기록은 그대로 두고 다음에 이어서 볼 수 있어요. 하루에 몇 번이든 로그아웃해도 같은 날 기록은 유지됩니다.</p>
+      <p class="lo-lead" id="loLead"><b>오늘 케어 기록은 이 기기에만 보관</b>됩니다. 그대로 두고 로그아웃해도 같은 날 기록은 이 기기에 남아 있고, 다시 로그인하면 이어서 볼 수 있습니다.</p>
       <button class="lo-opt" type="button" id="loKeep">
         <span class="num" aria-hidden="true">1</span>
-        <span><b>이 기기에 내 기록 남기고 로그아웃</b><small>다시 로그인하면 이 기기의 기록을 그대로 이어서 봅니다. 내 폰·내 PC면 이쪽을 고르세요.</small></span>
+        <span><b>이 기기 케어 기록 유지하고 로그아웃</b><small>다시 로그인하면 이 기기의 기록을 그대로 이어서 봅니다. 내 폰·내 PC면 이쪽을 고르세요.</small></span>
       </button>
       <button class="lo-opt danger" type="button" id="loWipe">
         <span class="num" aria-hidden="true">2</span>
-        <span><b>이 기기 기록 비우고(초기화) 로그아웃</b><small>이 기기에 저장된 케어 기록·매장 설정을 지웁니다. 공용 PC·남의 폰이면 이쪽을 고르세요. (서버 계정은 그대로 남고, 다시 로그인하면 매장 설정을 불러옵니다)</small></span>
+        <span><b>이 기기 케어 기록 비우고 로그아웃</b><small>이 기기에 저장된 케어 기록·매장 설정을 지웁니다. 공용 PC·남의 폰이면 이쪽을 고르세요. (서버 계정은 그대로 남고, 다시 로그인하면 매장 설정을 불러옵니다)</small></span>
       </button>
-      <p class="onb-note">어느 쪽을 골라도 서버에 저장된 계정과 매장 설정은 지워지지 않습니다. <b>같은 날 다시 로그인하면 오늘 기록도 그대로</b>이고, 자정이 지나 날짜가 바뀌면 오늘 수치는 0건·0원에서 새로 시작합니다.</p>
+      <p class="onb-note">어느 쪽을 골라도 서버에 저장된 계정과 매장 설정은 지워지지 않습니다. <b>오늘 케어 기록은 이 기기에만 보관</b>되므로, 다시 로그인하면 이 기기의 기록을 그대로 이어서 봅니다. 자정이 지나 날짜가 바뀌면 오늘 수치는 0건·0원에서 새로 시작합니다.</p>
     </div>
     <div class="onb-foot">
       <button class="btn btn-ghost" type="button" id="loCancel">취소 · 계속 쓰기</button>
@@ -2378,7 +2521,7 @@ body.rv-on .tabbar{display:none}
       rows: [
         '직진배송 반품비 5,000원 · 스토어배송은 판매자 설정값, 불량·오배송은 판매자 전액 부담',
         '수거 후 검수 2~3영업일, 착용 흔적·라벨 제거·구성품 누락 시 반품 거절/회송',
-        '배송완료 7일 후 자동 구매확정, 그 뒤 단순변심 반품 불가'
+        '배송완료 7일 후 자동 구매확정, 그 뒤에는 단순변심 반품이 제한됩니다'
       ],
       citeReturn: '지그재그는 수거 후 검수(2~3영업일)에서 착용 흔적, 라벨·씰 제거, 구성품 누락이 확인되면 반품을 거절하거나 회송할 수 있고, 이 경우 회송 배송비가 발생할 수 있습니다.',
       citeReview: '지그재그 운영정책상 허위·비방 후기는 신고 대상이며, 착용 흔적이 있는 상품의 반복 반품 요구는 구매 제한 사유가 될 수 있습니다.',
@@ -2500,6 +2643,242 @@ body.rv-on .tabbar{display:none}
       risk: '24시간 내 첫 답장이 응답률로 고객에게 보이고, 10일 이상 미관리면 계정 사용이 중단됩니다.'
     }
   };
+  var REGDATA = {"sources": [{"id": "law", "name": "전자상거래법", "note": "청약철회·환급의 기본 법. 시행 2026-07-21 기준 조문입니다.", "items": [{"t": "청약철회 기간 7일, 초일 불산입", "d": "통신판매로 공급받은 재화는 공급받은 날부터 7일 이내에 청약철회를 할 수 있다. 기간 계산은 민법을 준용하므로 공급받은 당일은 빼고 다음 날부터 세며, 말일이 토요일이나 공휴일이면 그다음 날까지다. 철회는 의사 표시로 충분하고, 7일 안에 반품이 도착해야 하는 것은 아니다.", "date": "법률 제21312호, 2026-01-20 일부개정, 시행 2026-07-21. 소비자24 안내 확인일 2026-12-02", "url": "https://www.consumer.go.kr/user/bbs/consumer/380/940/bbsDataView/3588.do"}, {"t": "표시·광고 또는 계약 내용과 다른 경우(3개월/30일)", "d": "재화의 내용이 표시·광고와 다르거나 계약 내용과 다르게 이행된 경우에는 공급받은 날부터 3개월 이내, 그 사실을 안 날 또는 알 수 있었던 날부터 30일 이내에 청약철회를 할 수 있다.", "date": "시행 2026-07-21, 제17조제3항. 확인일 2026-12-02", "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsId=009318&lsJoLnkSeq=1000527255"}, {"t": "청약철회 제한 사유와 내용 확인을 위한 개봉", "d": "소비자 책임으로 재화가 멸실·훼손된 경우 등 제17조제2항의 제한 사유가 있다. 다만 재화의 내용을 확인하려고 포장 등을 훼손한 경우는 제한 사유에서 제외된다. 사용·일부 소비로 가치가 현저히 감소한 경우, 시간이 지나 재판매가 곤란할 정도로 가치가 감소한 경우 등 제2호부터 제5호는 사업자가 쉽게 알 수 있게 표시하는 등 제17조제6항 조치를 하지 않으면 제한을 주장할 수 없다.", "date": "시행 2026-07-21, 제17조제2항·제6항. 소비자24 3589 확인일 2026-12-02", "url": "https://www.consumer.go.kr/user/bbs/consumer/380/940/bbsDataView/3589.do"}, {"t": "입증책임", "d": "재화 훼손의 책임, 계약 체결 시기나 재화 공급 시기 등에 다툼이 있으면 통신판매업자가 이를 증명해야 한다.", "date": "시행 2026-07-21, 제17조제5항", "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsId=009318&lsJoLnkSeq=1000527255"}, {"t": "환급 기한 3영업일, 변심 반환비용, 위약금 금지", "d": "통신판매업자는 재화를 반환받은 날부터 3영업일 이내에 지급받은 대금을 환급해야 한다. 단순변심 철회의 반환 비용은 소비자가 부담하고, 사업자는 위약금이나 손해배상을 청구할 수 없다.", "date": "시행 2026-07-21, 제18조. 소비자24 3588 확인일 2026-12-02", "url": "https://www.consumer.go.kr/user/bbs/consumer/380/940/bbsDataView/3588.do"}, {"t": "소비자에게 불리한 약정 무효", "d": "청약철회와 관련하여 소비자에게 불리한 약정은 효력이 없다. '반품 절대 불가', '적립금으로만 환불' 같은 상세페이지 고지만으로는 적법한 철회를 막을 수 없다. 색상·디자인·사이즈 불만으로 철회하면 왕복 반품비는 구매자 부담이라는 안내가 피해구제 사례에 있다.", "date": "제35조. 소비자24 사례 4054 확인일 2026-12-02", "url": "https://www.consumer.go.kr/user/ftc/consumer/dmgerlifcase/115/selectDmgeRlifCaseView.do?dmgeRlifCaseSn=4054"}, {"t": "해외구매대행에의 국내법 적용과 실소요 비용", "d": "국내 사업자가 대행·중개하는 거래에는 국내 전자상거래법이 적용되는 경우가 많다. 실소요 반품비 외에 위약금·대행수수료·관세를 따로 청구하는 관행은 피해주의보가 지적한 유형이다. 주의보에 실린 통계는 2009–2010으로 오래되었으므로 현재 비율처럼 인용하지 말고, 현행 제17조·제18조 원칙만 따른다.", "date": "법 조문은 시행 2026-07-21. 주의보 통계 구간 2009–2010. 확인일 2026-12-02", "url": "https://www.consumer.go.kr/user/ftc/consumer/coninfo/87/selectConInfo.do?infoId=00840051"}]}, {"id": "std", "name": "소비자분쟁해결기준", "note": "공정거래위원회 고시 제2025-14호(2025-12-18 개정). 조정·합의의 기준입니다.", "items": [{"t": "고시 개정·시행", "d": "품목별 해결 기준을 정한 공정거래위원회 고시다. 제2025-14호로 2025년 12월 18일 개정되었고, 발령한 날부터 시행한다. 강제 판결은 아니지만 조정·합의의 기준으로 널리 쓰인다.", "date": "공정위 고시 제2025-14호, 2025-12-18 개정, 발령일부터 시행", "url": "https://www.law.go.kr/flDownload.do?flSeq=159469919"}, {"t": "의류 치수·색상·디자인 불만", "d": "의복류 분쟁 유형 6번: 치수(사이즈)가 맞지 않거나 디자인·색상 불만인 경우, 제품 구입 후 7일 이내로서 제품에 손상이 없으면 교환 또는 환급이 해결 기준이다. 같은 표 4번 치수(사이즈)의 부정확은 무상수리→교환→환급 순이다. 교환은 동일가격·동일제품이 원칙이며, 고시는 조정·합의의 기준으로 쓰인다.", "date": "고시 제2025-14호(2025-12-18) 기준, 표 확인일 2026-12-02", "url": "https://www.ccn.go.kr/board2/board.ccn?boardCode=372&boardSeq=512&gMenuCode=5&gSiteCode=2&mode=view&nMenuCode=63&page=1"}]}, {"id": "ecmc", "name": "분쟁조정", "note": "합의가 안 될 때 마지막 공식 경로입니다.", "items": [{"t": "전자문서·전자거래분쟁조정위원회(ECMC)", "d": "전자거래 분쟁은 ECMC에 조정을 신청할 수 있다. 본인인증이 필요하고 수수료는 없다. 문의 118, 이메일 ecmc@kisa.or.kr, 팩스 061-820-2613, 나주 KISA 5층. 흐름은 신청→사실조사→합의권고→조정. 신청 사이트 usr.ecmc.or.kr, 118 ARS 5번.", "date": "정부24 서비스 수정일 2025-04-25. 확인일 2026-12-02", "url": "https://www.gov.kr/portal/service/serviceInfo/172100000001"}]}, {"id": "smartstore", "name": "스마트스토어", "note": "네이버 스마트스토어 공식 판매자 도움말 기준입니다.", "items": [{"t": "고객 문의 1영업일 응답", "d": "고객 문의는 1영업일 이내 응답이 기준으로 안내된다. 진상 민원이라도 무응답으로 두면 판매자에게 불리할 수 있다.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=16219"}, {"t": "리뷰 임의 삭제 불가, 리뷰 신고", "d": "판매자는 구매 리뷰를 임의로 삭제할 수 없다. 욕설·비방·도배는 리뷰 신고 후 검수를 거쳐 비노출될 수 있고, 이미지만 문제면 이미지만 조치될 수 있다. 신고 철회는 톡톡으로 안내된다.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=3419"}, {"t": "상품품절 직접취소", "d": "발송관리에서 판매자가 직접 취소할 수 있고, 사유로 상품품절을 선택할 수 있다. 이 취소는 철회할 수 없고 페널티가 부여될 수 있다.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=3812"}, {"t": "페널티 기준(품절·발송지연·허위송장·반품처리 지연)", "d": "상품품절 직접취소는 다음 영업일 기준 일반배송 2점으로 안내된다. 같은 표에 발송지연, 허위송장, 반품/교환 처리 지연(수거완료+3영업일 등)이 있다. 해외 출고지 허위송장 기한은 표에서 15영업일로 구분되므로 국내 기준과 섞어 쓰지 않는다.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=4216"}, {"t": "본상품과 추가구성상품 반품·취소", "d": "본상품과 추가구성상품은 함께 반품하거나 취소하는 것이 기본이다. 본상품만 처리하려면 협의가 필요하다.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=3880"}, {"t": "반품 자동완료·환불", "d": "수거가 완료되고 판매자가 보류하지 않으면 반품 완료·환불이 자동으로 이뤄질 수 있다는 안내가 있다. 도움말 문장이 시점에 따라 혼재할 수 있으므로 원문과 센터 상태값을 재확인한다. 고객에게 '환불 완료'를 단정하지 않는 편이 안전하다.", "date": "공식 FAQ 확인일 2026-12-02(문구 혼재 가능, 원문 재확인)", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=4516"}, {"t": "사은품 클레임 FAQ 제목(본문 미확보)", "d": "N배송 도움말 목록에 '본품 주문을 구매자가 취소할 경우, 사은품 증정은 어떻게 되나요?', '본품을 교환/반품할 경우, 사은품도 수거할 수 있나요?' 제목이 있다. 이 조사에서 해당 항목 본문이 열리지 않아 제목 이상으로 내용을 단정하지 않는다. 추가구성 동반 반환은 FAQ 3880을 우선 따른다.", "date": "목록 확인일 2026-12-02, 본문 미확보", "url": "https://help.sell.smartstore.naver.com/faq/content.help?faqId=16020"}, {"t": "네이버페이 분쟁조정센터", "d": "합의가 안 되면 네이버페이 분쟁조정센터에 신청할 수 있다. 3영업일 경과 시 진행 안내, 10영업일 이내 조정안. 욕설이 있는 글은 접수가 안 될 수 있다. 전화 1588-3819. 이의 시 금융분쟁조정위원회 또는 소비자분쟁조정위원회.", "date": "공식 FAQ 확인일 2026-12-02", "url": "https://help.pay.naver.com/faq/content.help?faqId=10720"}]}, {"id": "coupang", "name": "쿠팡", "note": "쿠팡 마켓플레이스 정책. 2016년 문서는 날짜를 밝혀 함께 표기합니다.", "items": [{"t": "고객센터 이관·문의·분쟁 소명·반품 확인요청(2016년 문서)", "d": "2016년 파트너 문서는 고객센터 이관 2시간, 상품문의 1영업일, 분쟁 즉시 통지와 1영업일 소명, 반품 입고 후 3영업일 내 승인 또는 쿠팡확인요청, 욕설·비방·개인정보 문의 삭제 요청을 적고 있다. 문서 날짜가 오래되어 현재 윙 정책과 다를 수 있으므로 숫자를 현행처럼 단정하지 말고 윙에서 재확인한다.", "date": "문서 날짜 2016-12-08. 현행 정책과 다를 수 있음. 확인일 2026-12-02", "url": "https://imgs.coupangcdn.com/image/partner/documents/2016/12/08/14/9/3d3636be-b9b5-4fb9-b118-82d3fe86e288.pdf"}, {"t": "판매자 관리 정책(고객센터 24시간, 단답·욕설 제재)", "d": "마켓플레이스 판매자 관리 정책은 고객센터 문의를 24시간 기준으로 안내하고, 의미 없는 단답과 판매자의 욕설·협박·성희롱에 제재가 있음을 밝힌다. 공식 셀러 헬프 일부 URL은 302가 확인되어, 상세 신고 절차는 확인된 정책 페이지만 인용한다.", "date": "정책 페이지 확인일 2026-12-02", "url": "https://marketplace.coupang.com/information-center/blog-news8"}]}, {"id": "zigzag", "name": "지그재그", "note": "지그재그 이용약관·판매자 약관·운영기준 기준입니다.", "items": [{"t": "분쟁조정 기한과 분쟁조정센터", "d": "이용약관은 분쟁조정 신청 후 3영업일 경과 시 진행 안내, 10영업일 이내 결과 안내(제17조 취지)와 분쟁조정센터(제32조)를 둔다.", "date": "약관 확인일 2026-12-02", "url": "https://zigzag.kr/terms/user/service.html"}, {"t": "배송 증빙 7일, 교환·환불 14일 미처리 시 회사 환불, 반복 분쟁", "d": "판매자 약관에 따르면 배송 증빙은 요청일부터 7일 안에 제출하는 취지이고, 교환·환불 요청 후 14일 미처리 시 회사가 30일 전까지 통지한 뒤 환불할 수 있다. 분쟁이 반복되면 이용이 중단될 수 있다.", "date": "판매자 약관 확인일 2026-12-02", "url": "https://cf.res.s.zigzag.kr/zigzag/terms/seller/ko/service.html"}, {"t": "리뷰 운영기준", "d": "욕설, 악의적 비방, 상품과 무관한 내용 등은 제재 대상이고 이의는 고객센터로 안내된다. 판매자 전용 리뷰 신고 버튼의 단계별 공식 FAQ는 이 조사에서 확인하지 못했으므로 약관·운영기준·고객센터 범위만 인용한다.", "date": "운영기준 확인일 2026-12-02", "url": "https://zigzag.zendesk.com/hc/ko/articles/5379362986255"}]}, {"id": "ably", "name": "에이블리", "note": "에이블리 이용약관·권리침해센터 기준입니다.", "items": [{"t": "권리침해·법령위반 리뷰 삭제·게시중단", "d": "이용약관 제29조는 권리 침해나 법령 위반 리뷰를 삭제하거나 게시 중단할 수 있다고 본다. 블로그 등에 떠도는 비공식 '신고 8단계'는 인용하지 않는다.", "date": "약관 확인일 2026-12-02", "url": "https://m.a-bly.com/agreement/terms-of-use"}, {"t": "권리침해센터·판매자 문의 창구", "d": "권리침해센터는 지식재산·초상권 중심으로 안내된다. 일반 판매자 문의는 셀러스퀘어·챗봇(my.a-bly.com)으로 안내하는 수준으로만 적는다. 권리침해센터를 일반 별점 불만 창구처럼 단정하지 않는다.", "date": "페이지 확인일 2026-12-02", "url": "https://square.a-bly.com/right_1_1"}]}, {"id": "ohou", "name": "오늘의집", "note": "오늘의집 이용약관·파트너센터 도움말 기준입니다.", "items": [{"t": "금지 리뷰의 삭제·블라인드", "d": "약관은 욕설·폭언·비방, 허위, 개인정보 등 금지 리뷰를 통보 없이 삭제하거나 블라인드할 수 있다고 본다(제31조 취지). 상품 분쟁·문의는 고객센터로 안내한다.", "date": "약관·고객센터 확인일 2026-12-02", "url": "https://ohou.se/contact_us"}, {"t": "파트너센터 문의 시간과 권리보호센터 범위", "d": "파트너 문의는 파트너센터에 등록할 수 있고, 운영 시간 안내가 09:30–18:30이다. 권리보호센터는 위조·지식재산·콘텐츠 이슈 중심으로 보이므로, 일반 상품 악성리뷰 전용 메뉴로 단정하지 않는다.", "date": "파트너센터 도움말 확인일 2026-12-02", "url": "https://www.partnerbucketplace.com/hc/ko/articles/20536345084185"}]}, {"id": "talktalk", "name": "톡톡", "note": "네이버 톡톡 파트너 운영정책·이용약관 기준입니다.", "items": [{"t": "장기간 미응대·불성실 응대 시 계정 제재", "d": "톡톡 파트너 운영정책은 장기간 미응대나 불성실한 응대에 계정 제재가 있을 수 있다고 본다. 진상 고객이라도 대화를 방치하면 판매자 계정이 위험할 수 있다.", "date": "운영정책 확인일 2026-12-02", "url": "https://partner.talk.naver.com/pstatic/html/terms/policy.html"}, {"t": "이용약관상 음란·폭력 메시지 금지", "d": "톡톡 이용약관은 음란·폭력 메시지 등을 금지한다. 고객의 폭언·협박성 메시지에 판매자가 같은 톤으로 응수하지 않도록 하는 전제가 된다.", "date": "약관 확인일 2026-12-02", "url": "https://partner.talk.naver.com/pstatic/html/terms/terms.html"}, {"t": "영업 방해 고객·대화 신고 도움말(제목만 확인, 본문 미확보)", "d": "공식 도움말에 '영업에 방해가 되는 고객이 있는 경우'(contents/7655), '톡톡 대화 신고'(contents/20353) 항목이 있다. 이 조사에서 본문이 열리지 않아 차단·신고의 구체 절차와 종료 멘트를 단정하지 않는다. 제목과 URL만 제시한다.", "date": "도움말 제목 확인일 2026-12-02, 본문 미확보", "url": "https://help.naver.com/service/11830/contents/7655?lang=ko"}]}]};
+
+  /* =========================================================
+     규정 데이터 조회 · 카드 렌더 (리서치 '플랫폼 규정' 시트 30건)
+     ========================================================= */
+  var REG_BY_ID = {};
+  REGDATA.sources.forEach(function (s) { REG_BY_ID[s.id] = s; });
+  var REG_PLATFORM = { smartstore: 'smartstore', coupang: 'coupang', zigzag: 'zigzag', ably: 'ably', ohou: 'ohou', talktalk: 'talktalk' };
+
+  function regCountFor(id) { var s = REG_BY_ID[id]; return s ? s.items.length : 0; }
+
+  /* 결과 카드용 짧은 요약 — 첫 문장까지만 */
+  function regBrief(d) {
+    var s = String(d || '');
+    var i = s.indexOf('. ');
+    if (i > 30 && i < 150) return s.slice(0, i + 1);
+    if (s.length > 132) return s.slice(0, 132).replace(/\s+\S*$/, '') + '…';
+    return s;
+  }
+
+  var REG_HINT = {
+    return: /철회|환급|반품|교환|환불|개봉|배송비/,
+    damage: /파손|불량|하자|교환|환불|반품|귀책/,
+    review1: /리뷰|후기|상품평|신고|삭제|블라인드|제재/,
+    review5: /리뷰|후기|상품평/,
+    ask: /문의|응답|반품|교환/,
+    hold: /정산|보류|소명|분쟁|가품/,
+    talk: /톡톡|응답|상담|제재|분쟁/,
+    abuse: /분쟁|신고|제재|욕설|삭제|블라인드|조정|권리/
+  };
+  var PLAT_HINT = {
+    return: /반복|반품|교환|환불|철회|배송비|자동완료/,
+    damage: /반품|교환|환불|파손|귀책|자동완료/,
+    review1: /리뷰|후기|상품평|신고|삭제|블라인드/,
+    review5: /리뷰|후기|상품평/,
+    ask: /문의|응답|고객센터/,
+    hold: /정산|보류|분쟁|소명|상품평/,
+    talk: /톡톡|응답|상담|제재|신고/,
+    abuse: /분쟁|신고|제재|삭제|블라인드|권리|조정/
+  };
+
+  /* 상황별로 답변에 붙일 규정 묶음 — 법 2~3건 + 분쟁해결기준 + 플랫폼 2건 이내 + (분쟁) ECMC */
+  function regsFor(c) {
+    var res = [], seen = {};
+    function add(sid, idx) {
+      var s = REG_BY_ID[sid]; if (!s) return;
+      var it = s.items[idx]; if (!it) return;
+      var k = sid + '-' + idx; if (seen[k]) return; seen[k] = 1;
+      res.push({ sid: sid, src: s.name, t: it.t, d: it.d, date: it.date, url: it.url });
+    }
+    var LAW = {
+      return: [0, 2, 4], damage: [1, 2, 4], review1: [1], review5: [],
+      ask: [], hold: [], talk: [], abuse: [4, 0]
+    };
+    (LAW[c.situation] || []).slice(0, 3).forEach(function (i) { add('law', i); });
+    if (c.situation === 'return' || c.situation === 'damage' || c.situation === 'review1') {
+      add('std', 1); /* 의류 치수·색상·디자인 불만 (고시 제2025-14호) */
+    }
+    var pid = REG_PLATFORM[c.platform], ps = REG_BY_ID[pid];
+    if (ps) {
+      var hint = PLAT_HINT[c.situation] || /반품|교환|환불/;
+      var n = 0;
+      for (var i = 0; i < ps.items.length && n < 2; i++) {
+        if (!hint.test(ps.items[i].t + ' ' + ps.items[i].d)) continue;
+        add(pid, i); n++;
+      }
+      if (!n) add(pid, 0);
+    }
+    if (c.situation === 'abuse' || c.situation === 'hold') add('ecmc', 0);
+    return res.slice(0, 6);
+  }
+
+  function regCardHtml(c) {
+    var list = regsFor(c);
+    if (!list.length) return '';
+    var rows = list.map(function (r) {
+      return '<div class="ri"><span class="rit">' + esc(safeTxt(r.t)) + '</span>' +
+        '<span class="rid">' + esc(safeTxt(regBrief(r.d))) + '</span>' +
+        '<span class="rim">기준일 ' + esc(r.date) + ' · <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.src) + ' 원문 보기 ↗</a></span></div>';
+    }).join('');
+    return '<div class="regref"><div class="rh">📎 규정 근거 · 기준일 · 원문<small>확인 2026-12-02</small></div>' + rows +
+      '<div class="rim" style="margin-top:8px">규정 전체 <a href="#regs" data-goto-reg="1">원문 목록에서 보기 →</a></div></div>';
+  }
+
+  /* 규정 카드(체험 탭 설정 영역)에 붙는 대표 항목 2건 */
+  function regTopFor(pid) {
+    var s = REG_BY_ID[pid]; if (!s) return [];
+    var out = [];
+    for (var i = 0; i < s.items.length && out.length < 2; i++) {
+      if (/반품|교환|환불|리뷰|분쟁|신고|응답|정책|약관/.test(s.items[i].t)) out.push(s.items[i].t);
+    }
+    for (var j = 0; j < s.items.length && out.length < 2; j++) {
+      if (out.indexOf(s.items[j].t) < 0) out.push(s.items[j].t);
+    }
+    return out.slice(0, 2);
+  }
+
+  function regDateFor(pid) {
+    if (pid === 'coupang') return '문서 2016-12-08 · 현행 윙 재확인 필요';
+    return '공식 안내 확인일 2026-12-02';
+  }
+
+  /* 📋 규정 탭 — 9개 출처 아코디언 */
+  function renderRegs() {
+    var box = $('#regList');
+    if (!box) return;
+    box.innerHTML = REGDATA.sources.map(function (s) {
+      var open = s.id === 'law' ? ' open' : '';
+      return '<details class="regsrc" id="reg-' + s.id + '"' + open + '>' +
+        '<summary><span>' + esc(s.name) + '</span><span class="rc">' + s.items.length + '건</span><span class="rchev" aria-hidden="true">▸</span></summary>' +
+        '<p class="rnote">' + esc(s.note) + '</p>' +
+        s.items.map(function (it) {
+          return '<div class="regitem"><b class="rt">' + esc(it.t) + '</b>' +
+            '<span class="rd">' + esc(it.d) + '</span>' +
+            '<span class="rmeta"><span>기준일 <b>' + esc(it.date) + '</b></span>' +
+            '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">공식 원문 보기 ↗</a></span></div>';
+        }).join('') +
+        '</details>';
+    }).join('');
+  }
+
+  /* =========================================================
+     진상·악성 클레임 3단계 + 플랫폼별 에스컬레이션 경로
+     ========================================================= */
+  var ESC_PATH = {
+    smartstore: '네이버페이 분쟁조정센터(1588-3819) — 3영업일 경과 시 진행 안내, 10영업일 이내 조정안 · 이의는 소비자분쟁조정위원회',
+    coupang: 'WING 온라인 문의 → 쿠팡 확인요청·소명 (고객센터 문의 24시간 기준)',
+    zigzag: '지그재그 분쟁조정센터 — 3영업일 경과 시 진행 안내, 10영업일 이내 결과 안내',
+    ably: '셀러스퀘어·챗봇(my.a-bly.com) 1:1 문의 (권리침해센터는 지식재산·초상권 중심)',
+    ohou: '파트너센터 1:1 문의(09:30–18:30) · 상품 분쟁은 고객센터',
+    talktalk: '톡톡 대화 신고 도움말 + 연결된 스토어 고객센터 분쟁 조정'
+  };
+  var ESC_COMMON = '공통 · 1372 소비자상담센터, ECMC 전자거래분쟁조정(수수료 무료 · 118 · usr.ecmc.or.kr)';
+
+  function escStages(c) {
+    var pid = REG_PLATFORM[c.platform] || 'smartstore';
+    return [
+      {
+        n: 1, t: '1차 · 기준 세우기', who: '안 A · 갈등 완화',
+        d: '공감 + 확인된 사실 + 규정(조문·기준일·원문) + 지금 해줄 수 있는 해결만 제시합니다. 감정적 사과와 금액 약속은 넣지 않습니다.',
+        ex: '"확인한 내용과 기준을 정리했습니다. 규정 범위 안의 교환·반품은 바로 접수해 드리겠습니다."',
+        p: '답장은 한 번만 · 같은 문장 반복 발송 금지'
+      },
+      {
+        n: 2, t: '2차 · 한도 밖 요구 거절 + 분쟁조정 경로', who: '안 B · 단호',
+        d: '같은 기준을 다시 안내하고, 판매자가 정한 한도(왕복 배송비·부분환불 비율) 밖의 위자료·합의금은 수용하지 않는다고 밝힙니다. 새 약속은 만들지 않습니다.',
+        ex: '"규정에 없는 위자료·합의금은 안내드릴 수 없습니다. 이견이 있으시면 플랫폼 분쟁 조정을 신청해 주세요."',
+        p: ESC_PATH[pid] + ' · ' + ESC_COMMON
+      },
+      {
+        n: 3, t: '3차 · 폭언·협박이면 정중 종료', who: '종료 + 기록',
+        d: '욕설·협박이 반복되면 산업안전보건법 시행규칙 제41조(고객 응대 근로자의 폭언 등으로 인한 건강장해 예방) 취지에 따라 상담을 중단하고, 시각·사실을 기록해 둡니다.',
+        ex: '"고객님, 폭언과 협박성 발언이 계속되면 상담을 이어가기 어렵습니다. 지금까지의 대화는 시각과 함께 기록해 두었고, 규정 범위 안의 요청은 언제든 접수해 드리겠습니다."',
+        p: '1인 사업장에는 직접 적용되지 않을 수 있지만, 폭언 중단 기준으로 널리 인용되는 근거입니다 · 개인 연락처로 리뷰 삭제를 요구하는 방식은 쓰지 않습니다'
+      }
+    ];
+  }
+
+  function escStagesHtml(c, compact) {
+    var st = escStages(c);
+    var pid = REG_PLATFORM[c.platform] || 'smartstore';
+    var path = ESC_PATH[pid] || ESC_PATH.smartstore;
+    return '<div class="esc3">' + st.map(function (s) {
+      return '<div class="escstep' + (s.n === 1 ? ' now' : '') + '">' +
+        '<div class="eh"><span class="en">' + s.n + '</span>' + esc(s.t) + '</div>' +
+        '<div class="eb">' + esc(s.d) + '</div>' +
+        (compact ? '' : '<p class="ex">' + esc(s.ex) + '</p>') +
+        '<span class="ep">' + esc(s.who) + ' · ' + esc(s.p) + '</span></div>';
+    }).join('') + '</div>' +
+      '<p class="guardline">🧷 이 건의 분쟁조정 경로: ' + esc(path) + '</p>';
+  }
+
+  function renderEsc() {
+    var box = $('#escList');
+    if (!box) return;
+    box.innerHTML = escStages({ platform: state.platform }).map(function (s) {
+      return '<div class="escstep' + (s.n === 1 ? ' now' : '') + '">' +
+        '<div class="eh"><span class="en">' + s.n + '</span>' + esc(s.t) + '<span style="margin-left:auto;font-size:10.3px;font-weight:800;color:var(--muted)">' + esc(s.who) + '</span></div>' +
+        '<div class="eb">' + esc(s.d) + '</div>' +
+        '<p class="ex">' + esc(s.ex) + '</p>' +
+        '<span class="ep">' + esc(s.p) + '</span></div>';
+    }).join('') + '<p class="guardline">🧷 플랫폼별 경로는 아래 표를 보고 고르세요.</p>' + escPathTable();
+  }
+
+  function escPathTable() {
+    var rows = PLATFORM_ORDER.map(function (id) {
+      return '<div class="ri" style="padding-top:7px;margin-top:7px;border-top:1px dashed var(--line)">' +
+        '<span class="rit">' + esc(PLATFORMS[id].short) + '</span>' +
+        '<span class="rid">' + esc(ESC_PATH[id] || '') + '</span></div>';
+    }).join('');
+    return '<div class="regref"><div class="rh">🧭 플랫폼별 분쟁조정·이의 경로</div>' + rows +
+      '<div class="rim" style="margin-top:8px">' + esc(ESC_COMMON) + '</div></div>';
+  }
+
+  /* ---------- 금칙 표현 안전장치 ---------- */
+  var GUARD_RULES = [
+    { re: /개봉\s*(?:시|을|하면|후)?\s*반품\s*(?:이\s*)?불가/g, to: '내용 확인을 위한 개봉은 청약철회 제한 사유가 아닙니다' },
+    { re: /반품\s*(?:이\s*)?불가/g, to: '청약철회 제한 사유에 해당할 때만 반품이 제한됩니다' },
+    { re: /교환\s*(?:이\s*)?불가/g, to: '교환 여부는 검수 결과로 안내합니다' },
+    { re: /위약금/g, to: '추가 비용' },
+    { re: /리뷰\s*(?:삭제|내려|내리|지워)[^\n.。]{0,20}(?:환불|보상|쿠폰)/g, to: '리뷰 운영은 플랫폼 정책에 따르며 환불과 연계하지 않습니다' },
+    { re: /(?:내일|모레|오늘)\s*(?:꼭|반드시)?\s*(?:도착|배송\s*완료)\s*(?:합니다|됩니다|드립니다|예정|확정)/g, to: '도착 시점은 확인되는 대로 다시 안내드리겠습니다' },
+    { re: /도착\s*(?:일|시점)?\s*(?:을\s*)?(?:보장|확정|약속)/g, to: '도착 시점은 확인 후 안내' },
+    { re: /환불\s*(?:이\s*)?(?:완료|처리\s*완료)\s*(?:되었|됐|됩니다|했습니다|예정)/g, to: '환불은 순서에 따라 처리되며 완료 시점을 다시 안내드립니다' },
+    { re: /(?:주민등록번호|카드\s*번호|계좌\s*번호)[^\n.]{0,14}(?:다시|재)?\s*(?:입력|기재|보내|알려)/g, to: '개인정보는 다시 받지 않습니다' },
+    { re: /쿠폰\s*(?:을\s*)?(?:지급|증정|드립니다)(?!\s*[^\n]{0,6}원)/g, to: '쿠폰은 판매자 정책 범위 안에서 안내합니다' }
+  ];
+  var guardHit = 0;
+  function guardText(s) {
+    if (!s) return '';
+    var out = String(s);
+    GUARD_RULES.forEach(function (r) {
+      out = out.replace(r.re, function () { guardHit++; return r.to; });
+    });
+    return out;
+  }
+  /* 규정 원문 카드처럼 참고문에 쓰는 조용한 같은 필터 (카운트 안 함) */
+  function safeTxt(s) {
+    if (!s) return '';
+    var out = String(s);
+    GUARD_RULES.forEach(function (r) { out = out.replace(r.re, r.to); });
+    return out;
+  }
+
+  /* 만들어진 답변이 뼈대(공감→사실→규정→선택지→다음 단계)를 갖췄는지 스스로 확인 */
+  function skeletonScore(t) {
+    var s = String(t || '');
+    return [
+      /죄송|아쉬우|불편|감사|이해/.test(s),
+      /주문:|수령|확인/.test(s),
+      /전자상거래법|제\d+조|고시|정책|규정/.test(s),
+      /교환|환불|재발송|취소|대안|선택/.test(s),
+      /3영업일|24시간|안내드리겠|접수/.test(s)
+    ].filter(Boolean).length;
+  }
+
   var PLATFORM_ORDER = ['smartstore', 'coupang', 'zigzag', 'ably', 'ohou', 'talktalk'];
 
   /* =========================================================
@@ -2549,7 +2928,7 @@ body.rv-on .tabbar{display:none}
       proof: '제품 전체·유통기한 표기·변색이나 곰팡이 부위를 같은 조명에서 촬영하고, 냉장·냉동 상품은 수령 직후 포장 상태도 함께 남기세요.',
       A: '신선식품은 개봉·보관으로 가치가 빠르게 떨어져 단순변심 반품이 제한됩니다. 다만 변질이나 이물이 확인되면 사진(제품 전체·유통기한·변색 부위)을 보내주시는 대로 교환·환불로 바로 처리하겠습니다.',
       A2: '신선식품은 개봉·보관 후 가치가 금방 떨어져 단순변심 반품은 어렵습니다. 변질·이물이 보이면 사진(전체·유통기한·변색 부위)을 보내주시는 대로 교환·환불로 처리하겠습니다.',
-      B: '개봉으로 단기간에 가치가 현저히 감소한 식품은 청약철회 제한(전자상거래법 제17조 제2항 제3호). 변질·이물은 판매자 귀책으로 교환·환불하며, 건기식은 섭취 시 반품 불가',
+      B: '개봉으로 단기간에 가치가 현저히 감소한 식품은 청약철회 제한(전자상거래법 제17조 제2항 제3호). 변질·이물은 판매자 귀책으로 교환·환불하며, 건기식은 섭취하면 청약철회가 제한됩니다',
       guide: '변질 주장은 유통기한·변색·포장 상태 사진으로 확인하고, 냉장·냉동 상품은 아이스박스 보관과 회수 시각을 문자로 남기세요.',
       risk: '회수가 늦으면 폐기 손실이 판매자 몫이 됩니다. 냉장은 1~2일, 냉동은 2~3일 안에 회수 일정을 잡으세요.'
     },
@@ -2737,7 +3116,7 @@ body.rv-on .tabbar{display:none}
       id: 'warm', name: '정중·공감형', emoji: '🤝', desc: '사과와 해결책 중심',
       greet: [function (s) { return '안녕하세요, ' + s + '입니다 :)\n보내주신 내용 천천히 읽어보았습니다.'; }, function (s) { return '안녕하세요, ' + s + '입니다 :)\n남겨주신 말씀 하나씩 읽어보았습니다.'; }, function (s) { return s + '입니다.\n먼저 불편하셨던 부분 말씀 주셔서 감사합니다.'; }, function (s) { return '안녕하세요, ' + s + '입니다.\n써주신 내용 보면서 저희가 놓친 부분이 없는지 다시 봤습니다.'; }, function (s) { return s + '입니다 :)\n남겨주신 내용 잘 읽었습니다. 하나씩 확인해 볼게요.'; }],
       sign: ['다시 한 번 불편 드려 죄송합니다. 편하게 말씀 주세요.', '부족한 부분은 바로 고치겠습니다. 언제든 편하게 연락 주세요.', '확인하시고 궁금한 점 있으면 이 대화로 바로 말씀 주세요.', '조금이라도 불편하셨다면 더 살펴보겠습니다. 감사합니다.'],
-      bridge: [function (c) { return '번거로우시겠지만 주문번호만 남겨주시면 제가 끝까지 확인하겠습니다.'; }, function (c) { return '주문번호와 함께 상태를 알려주시면 제가 직접 챙겨서 처리하겠습니다.'; }, function (c) { return '주문번호를 알려주시면 처리 결과까지 제가 책임지고 안내드리겠습니다.'; }]
+      bridge: [function (c) { return '번거로우시겠지만 주문번호만 남겨주시면 제가 끝까지 확인하겠습니다.'; }, function (c) { return '주문번호와 함께 상태를 알려주시면 제가 직접 챙겨서 처리하겠습니다.'; }, function (c) { return '주문번호를 알려주시면 처리 결과까지 확인해서 안내드리겠습니다.'; }]
     },
     firm: {
       id: 'firm', name: '규정·단호형', emoji: '⚖️', desc: '근거를 세우고 선을 긋기',
@@ -2882,6 +3261,7 @@ body.rv-on .tabbar{display:none}
   var CUES = [
     { id: 'size', re: /(사이즈|치수|크기|실측|커서|커요|작아서|작아요|안\s*맞|맞지\s*않|오버핏|핏)/ },
     { id: 'worn', re: /(입어|착용|한\s*번\s*입|세탁|빨았|워시|향수|화장|얼룩|오염|늘어|보풀|올\s*뜯|구김|냄새)/ },
+    { id: 'open', re: /(개봉|포장[^.!?]{0,6}(뜯|열|훼손)|비닐[^.!?]{0,6}(뜯|열)|박스[^.!?]{0,6}열)/ },
     { id: 'tag', re: /((택|라벨|텍|씰|스티커)[^.!?]{0,8}(떼|뜯|제거|없))|((떼|뜯|제거)[^.!?]{0,8}(택|라벨|텍|씰))/ },
     { id: 'delay', re: /(지연|늦어|늦게|늦었|안\s*와|안\s*왔|아직\s*안|아직도|언제\s*(와|오|도착)|출고[^.!?]{0,8}(안|지연|늦)|배송[^.!?]{0,8}(안|지연|늦)|도착[^.!?]{0,8}(안|늦))/ },
     { id: 'damage', re: /(파손|깨|찍|불량|하자|고장|긁|흠집|구겨|눌려|터져)/ },
@@ -2952,11 +3332,11 @@ body.rv-on .tabbar{display:none}
       },
       free: {
         A: '상품 안내에 무료 반품 조건이 적혀 있지 않다면 배송비는 규정대로 청구돼요. 대신 쿠폰으로 실질 부담을 줄여드리겠습니다.',
-        B: '단순변심 청약철회의 반환 비용은 구매자가 부담합니다(전자상거래법 제18조 제9항). 판매자가 위약금이나 손해배상을 청구할 수는 없고, 판매자도 반환 비용 외 금액을 요구할 수 없습니다.'
+        B: '단순변심 청약철회의 반환 비용은 구매자가 부담합니다(전자상거래법 제18조 제9항). 판매자가 반환 비용 외의 금액이나 손해배상을 청구할 수는 없습니다.'
       },
       comp: {
         A: '현금 보상은 어렵지만, 교환·부분환불로 최대한 맞춰 드리겠습니다.',
-        B: '청약철회를 이유로 위약금·손해배상을 청구할 수 없고, 반환에 필요한 배송 비용만 요구할 수 있습니다(전자상거래법 제18조 제9항).'
+        B: '청약철회를 이유로 추가 금액이나 손해배상을 청구할 수 없고, 반환에 필요한 배송 비용만 요구할 수 있습니다(전자상거래법 제18조 제9항).'
       },
       partial: {
         A: '전체 반품 대신 부분환불이나 부품 재발송으로도 도와드릴 수 있어요.',
@@ -3756,8 +4136,8 @@ body.rv-on .tabbar{display:none}
     if (shipping) {
       c.askKind = 'ship';
       return pick([
-        item + ' 주문 건은 출고 기록을 확인해서 오늘 안에 송장번호와 도착 예정일을 알려드리겠습니다.',
-        item + ' 주문 건은 보통 출고 후 1~2일 안에 도착하니, 지금 상태 확인해서 바로 알려드릴게요.',
+        item + ' 주문 건은 출고 기록과 택배사 상태를 확인해서 오늘 안에 송장번호와 도착 예정일을 다시 안내드리겠습니다.',
+        item + ' 주문 건은 지금 배송 상태를 확인 중이고, 오늘 안에 도착 예정일을 확정해서 알려드리겠습니다.',
         '출고 일정을 다시 확인해서 오늘 안에 송장번호와 도착 예정일을 문자로 드리겠습니다.'
       ], 'ask-ship');
     }
@@ -3793,7 +4173,7 @@ body.rv-on .tabbar{display:none}
   }
 
   var ASK_NEXT = {
-    ship: ['도착 예정일과 송장번호는 문자로도 보내드리겠습니다.', '출고되면 송장번호를 바로 문자로 알려드리겠습니다.'],
+    ship: ['도착 예정일은 확인된 위치 기준으로만 안내하고, 도착일을 단정하지 않습니다. 다시 안내할 시점은 오늘 안입니다.', '송장·배송 상태를 확인한 뒤 오늘 안에 다시 연락드리고, 도착일은 확정되는 대로만 알려드립니다.'],
     size: ['사이즈 실측표를 다시 정리해 보내드리겠습니다.', '실측 기준을 표로 정리해 보내드릴게요.'],
     swap: ['수거 일정은 접수 후 문자로 알려드리겠습니다.', '교환·반품 접수 결과는 단계마다 알려드리겠습니다.'],
     stock: ['입고 일정이 잡히면 바로 알려드리겠습니다.', '재고가 들어오면 가장 먼저 알려드릴게요.'],
@@ -3823,19 +4203,20 @@ body.rv-on .tabbar{display:none}
 
     if (c.situation === 'return') {
       if (F) {
-        p.push(pick([F.A, '이번 건은 저희 쪽에서 확인하고 책임지겠습니다. 회수·교환 배송비는 저희가 부담하니 추가로 내실 비용은 없습니다.'], 'ra-return-fault'));
+        p.push(pick([F.A, '이번 건은 저희 쪽에서 확인한 뒤, 판매자 귀책으로 확인되면 회수·교환 배송비는 저희가 부담합니다. 추가로 내실 비용은 없습니다.'], 'ra-return-fault'));
         p.push(pick([F.photo, '상태 사진 한 장만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다.'], 'ra-return-photo'));
       } else if (has('tag') || has('worn')) {
         p.push(APPAREL[c.cat]
           ? pick([
-            '이 경우에도 그냥 돌려보내지 마시고, 상태 사진을 한 장 보내주시면 부분환불로 접수해 드리겠습니다.',
-            '입어보신 상태라면 사진으로 확인하고 부분환불이나 교환으로 맞춰 드릴게요.'
+            '착용·세탁·택 제거로 상품 가치가 크게 줄면 청약철회가 제한될 수 있어, 먼저 상태 사진으로 확인하겠습니다. 사용감이 적으면 부분환불이나 교환으로 조정해 드릴 수 있습니다.',
+            '입어보신 상태라면 사진으로 먼저 확인하겠습니다. 가치 감소가 적으면 부분환불·교환으로 도와드리고, 판단이 어려우면 기준을 다시 안내드리겠습니다.'
           ], 'ra-worn-apparel')
           : pick([
-            '개봉·사용 흔적이 확인되면 부분환불이나 교환으로 조정해 드릴 수 있으니 상태 사진을 한 장 보내주세요.',
-            '사용하신 상태라면 사진으로 확인한 뒤 부분환불이나 교환으로 도와드리겠습니다.'
+            '개봉·사용 흔적으로 상품 가치가 크게 줄면 청약철회가 제한될 수 있어, 먼저 상태 사진으로 확인하겠습니다. 확인 결과에 따라 부분환불이나 교환으로 조정해 드리겠습니다.',
+            '사용하신 상태라면 사진으로 먼저 확인하겠습니다. 가치 감소가 적으면 부분환불·교환으로 도와드리고, 제한 사유에 해당하면 그 기준을 그대로 안내드리겠습니다.'
           ], 'ra-worn-etc'));
       } else {
+        if (has('open')) p.push('내용을 확인하려고 포장을 개봉하신 것만으로는 청약철회가 제한되지 않습니다 (전자상거래법 제17조 제2항 단서).');
         p.push(pick([
           '수령 후 7일 이내라면 단순변심 반품이 가능하고, 왕복 반품 배송비 ' + fee + '원만 부담하시면 됩니다. 수거는 ' + (c.st.cs || '저희CS') + '로 접수해 드릴게요.',
           '수령 후 7일 이내면 단순변심 반품이 가능해요. 왕복 배송비 ' + fee + '원만 부담하시면 되고, 수거는 저희가 접수해 드립니다.',
@@ -3855,7 +4236,7 @@ body.rv-on .tabbar{display:none}
     } else if (c.situation === 'damage') {
       p.push(pick([
         F ? F.A : '저희 측 확인 및 귀책 사유에 해당하는 경우 회수·교환 배송비는 전액 저희가 부담합니다 (고객님 추가 비용 0원).',
-        '이번 건은 저희가 책임지고 처리하겠습니다. 회수·교환 배송비는 전액 저희 부담이라 고객님께서 추가로 내실 비용은 없습니다.'
+        '이번 건은 저희 쪽에서 확인해서 기준대로 처리하겠습니다. 회수·교환 배송비는 전액 저희 부담이라 고객님께서 추가로 내실 비용은 없습니다.'
       ], 'ra-damage-a'));
       p.push(pick([
         F ? F.photo : '사진 2장(박스 외관 + 문제 부위)만 보내주시면 바로 교환 또는 환불로 접수해 드리겠습니다.',
@@ -3873,7 +4254,7 @@ body.rv-on .tabbar{display:none}
       p.push(pick([
         '말씀하신 부분은 바로 확인했습니다. 실제 하자라면 교환·환불로 처리하고, 저희 안내가 부족했다면 상세페이지의 실측·소재 안내를 바로 보강하겠습니다.',
         '남겨주신 내용 확인했습니다. 하자로 확인되면 교환·환불로 처리하고, 안내가 부족했던 부분은 상세페이지에 바로 반영하겠습니다.',
-        '확인했습니다. 실제 문제가 맞다면 교환·환불로 책임지고, 설명이 부족했던 부분은 다시 정리해 두겠습니다.'
+        '확인했습니다. 실제 문제로 확인되면 교환·환불로 처리하고, 설명이 부족했던 부분은 다시 정리해 두겠습니다.'
       ], 'ra-review'));
       p.push(pick([
         '리뷰는 구매자님 판단에 맡기고, 저희는 문제 해결로 보답하겠습니다.',
@@ -3955,12 +4336,14 @@ body.rv-on .tabbar{display:none}
     var rows = [];
     var ob = orderRefB(c);
     if (ob) rows.push(ob);
-    rows.push('근거: 전자상거래법 제17조(청약철회)·제18조(반환 비용·환급) 범위 안에서만 처리');
-    rows.push('범위 밖: 규정에 없는 위자료·합의금·현금 보상 요구는 수용하지 않음');
+    rows.push('근거: 전자상거래법 제17조(청약철회)·제18조(반환 비용·3영업일 환급) 시행 2026-07-21');
+    rows.push('범위 밖: 규정에 없는 위자료·합의금·현금 보상 요구는 수용하지 않음 (전자상거래법 제17조·제18조가 정한 범위)');
     rows.push('기록: 욕설·협박 메시지는 날짜·시간과 함께 캡처해 상담 기록으로 보관');
     rows.push('신고: 같은 요구가 반복되거나 허위로 게시되면 플랫폼 리뷰·구매자 신고 절차 진행');
-    rows.push('플랫폼: ' + P.citeReview);
+    rows.push('플랫폼: ' + P.citeReview + ' (' + regDateFor(c.platform) + ')');
+    rows.push('분쟁 경로: ' + (ESC_PATH[REG_PLATFORM[c.platform]] || ESC_PATH.smartstore));
     rows.push('절차: 본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행');
+    rows.push('다음 단계: ' + NEXT_LINE.abuse);
     var head = pick(B_GREET.firm, 'ab-bgreet')(c.st.store);
     return head + '\n\n' +
       pick(['확인된 내용과 처리 기준을 정리했습니다.', '남겨주신 내용에 대한 처리 기준입니다.'], 'ab-bintro') + '\n\n' +
@@ -4021,13 +4404,15 @@ body.rv-on .tabbar{display:none}
         rows.push('처리: 검수 결과에 따라 부담 주체를 확정하고 3영업일 안에 교환·환불');
         rows.push('플랫폼: ' + P.citeReturn);
       } else {
-        rows.push('기한: 수령 후 7일 이내 단순변심 반품 가능');
-        rows.push('비용: 반환에 필요한 배송비 ' + won(c.st.returnFee) + '원은 구매자 부담 (전자상거래법 제18조 제9항)');
+        rows.push('기한: 수령한 다음 날부터 7일 이내 (초일 불산입 · 전자상거래법 제17조 제1항, 시행 2026-07-21)');
+        rows.push('비용: 반환에 필요한 배송비 ' + won(c.st.returnFee) + '원은 구매자 부담 (전자상거래법 제18조 제9항, 시행 2026-07-21)');
         if (has('worn') || has('tag')) rows.push(APPAREL[c.cat]
-          ? '제한: 착용·세탁·택 제거로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.'
-          : '제한: 개봉·사용으로 상품 가치가 감소한 경우 청약철회 제한 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
+          ? '제한: 착용·세탁·택 제거로 상품 가치가 현저히 감소한 경우에만 청약철회가 제한됩니다 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.'
+          : '제한: 개봉·사용으로 상품 가치가 현저히 감소한 경우에만 청약철회가 제한됩니다 (전자상거래법 제17조 제2항). 내용 확인을 위한 포장 훼손은 제한 사유가 아닙니다.');
+        else rows.push('개봉: 상품 내용을 확인하려고 포장을 뜯은 것은 청약철회 제한 사유가 아닙니다 (전자상거래법 제17조 제2항 단서)');
+        rows.push('입증: 훼손 책임을 다루는 경우에는 판매자가 입증해야 합니다 (전자상거래법 제17조 제5항)');
         rows.push('플랫폼: ' + P.citeReturn);
-        rows.push('처리: 배송비 확인 후 3영업일 안에 환불, 미확인 시 환불 보류');
+        rows.push('처리: 반환받은 날부터 3영업일 안에 환급 — 배송비 미확인 시 환불 보류 (전자상거래법 제18조 제1항)');
       }
     } else if (c.situation === 'damage') {
       rows.push('접수: 파손·오배송은 판매자 귀책으로 보고 배송비 부담 없이 교환 또는 환불 (전자상거래법 제17조 제3항·제18조 제10항)');
@@ -4056,6 +4441,10 @@ body.rv-on .tabbar{display:none}
       if (has('comp')) rows.push('보상: 근거와 기준이 확인된 경우에만 진행, 규정 외 금액은 수용하지 않음');
       rows.push('플랫폼: ' + P.citeTalk);
     }
+    var lawCite = LAW_CITE[c.situation];
+    if (lawCite) rows.push('근거: ' + lawCite + ' · ' + P.short + ' ' + regDateFor(c.platform));
+    if (CHOICE_LINE[c.situation]) rows.push('선택지: ' + CHOICE_LINE[c.situation]);
+    if (NEXT_LINE[c.situation]) rows.push('다음 단계: ' + NEXT_LINE[c.situation]);
     return rows.join('\n');
   }
 
@@ -4076,7 +4465,8 @@ body.rv-on .tabbar{display:none}
       if (!(c.fault && /(배송비|회수비|반품비)/.test(extra))) rows.push(extra);
     }
     var intro = pick(B_INTRO[c.situation] || B_INTRO.return, 'bintro' + c.situation);
-    var body = head + '\n\n' + intro + '\n\n' + rows.map(function (r) { return '· ' + r; }).join('\n');
+    var emp = B_EMP[c.situation] && c.tone !== 'lite' ? pick(B_EMP[c.situation], 'bemp' + c.situation) : '';
+    var body = head + '\n\n' + (emp ? emp + '\n\n' : '') + intro + '\n\n' + rows.map(function (r) { return '· ' + r; }).join('\n');
     if (c.st.policy && !c.fault) body += '\n\n· 판매자 정책: ' + c.st.policy;
     if (c.tone === 'lite') {
       body = c.st.store + '입니다.\n\n' + rows.slice(0, 3).map(function (r) { return '· ' + r; }).join('\n');
@@ -4104,7 +4494,7 @@ body.rv-on .tabbar{display:none}
     },
     damage: {
       A: {
-        warm: '받아보신 상품에 문제가 있었다니 정말 속상하셨겠습니다. 저희가 확인을 놓친 부분이 있다면 책임지고 처리하겠습니다.',
+        warm: '받아보신 상품에 문제가 있었다니 정말 속상하셨겠습니다. 저희가 확인을 놓친 부분이 있다면 기준대로 처리하겠습니다.',
         firm: '파손·오배송 접수로 확인했습니다. 귀책과 처리 기준을 안내드리겠습니다.',
         comeback: '기다리신 만큼 실망이 크셨을 것 같아요. 이번 건은 확실하게 처리해 드리겠습니다.',
         lite: '파손 접수 확인했습니다.'
@@ -4143,7 +4533,7 @@ body.rv-on .tabbar{display:none}
       lite: '반품 요청 확인했습니다. 바로 안내드릴게요.'
     },
     damage: {
-      warm: '상품에 문제가 있었다니 마음이 무겁습니다. 확인해서 책임지고 처리하겠습니다.',
+      warm: '상품에 문제가 있었다니 마음이 무겁습니다. 확인해서 기준대로 처리하겠습니다.',
       firm: '파손·오배송 접수 확인했습니다. 귀책과 처리 기준을 아래와 같이 안내드립니다.',
       comeback: '기다리신 만큼 아쉬우셨을 것 같습니다. 이번 건 확실히 처리하고 다음엔 더 잘 준비하겠습니다.',
       lite: '파손 접수 확인했습니다.'
@@ -4234,6 +4624,39 @@ body.rv-on .tabbar{display:none}
     damage: ['파손·오배송 처리 기준은 아래와 같습니다.', '귀책 판단과 처리 절차를 정리했습니다.', '확인 절차와 처리 기준을 순서대로 정리했습니다.'],
     hold: ['정산·정품 소명 기준은 아래와 같습니다.', '확인된 사유와 소명 절차를 정리했습니다.', '보류 사유와 소명 방법을 정리했습니다.'],
     talk: ['상담 처리 기준은 아래와 같습니다.', '확인된 내용과 처리 방향을 정리했습니다.', '문의 내용과 처리 기준을 정리했습니다.']
+  };
+
+  /* 안 B 윗줄 — 공감 먼저, 그다음 확인된 사실·규정·선택지·다음 단계 순서 */
+  var B_EMP = {
+    review1: ['남겨주신 내용이 아쉬우셨을 것 같습니다. 사실관계와 처리 기준을 정리해 안내드리겠습니다.', '기대에 못 미친 부분이 있었다면 먼저 사과드립니다. 확인된 기준대로 안내드리겠습니다.'],
+    return: ['받아보신 상품이 기대와 달랐다면 아쉬우셨겠습니다. 확인된 내용과 규정 기준을 차례대로 안내드리겠습니다.', '불편하셨을 마음 먼저 헤아립니다. 아래 기준대로 처리 방향을 안내드리겠습니다.'],
+    damage: ['상품에 문제가 있어 불편하셨겠습니다. 확인된 내용과 처리 기준을 안내드리겠습니다.', '받아보신 상품에 문제가 있었다니 속상하셨겠습니다. 확인 절차와 기준을 정리했습니다.'],
+    hold: ['거래가 매끄럽지 못해 번거로우셨겠습니다. 확인된 사유와 소명 절차를 안내드리겠습니다.', '기다리시게 해 불편하셨겠습니다. 보류 사유와 처리 절차를 정리했습니다.'],
+    talk: ['문의 주셔서 감사합니다. 확인된 내용과 처리 방향을 안내드리겠습니다.', '급하게 문의하셨을 텐데 확인한 내용부터 안내드리겠습니다.']
+  };
+
+  /* 조문 + 시행일 — 모든 안 B 끝에 붙는 근거 줄 */
+  var LAW_CITE = {
+    return: '전자상거래법 제17조(청약철회)·제18조(반환 비용·3영업일 환급) 시행 2026-07-21',
+    damage: '전자상거래법 제17조 제3항(표시·광고와 다른 경우)·제18조 시행 2026-07-21',
+    review1: '전자상거래법 제17조 제3항(3개월·30일) 시행 2026-07-21',
+    hold: '전자상거래법 제17조·제18조 및 판매자 정산 정책 2026-12-02 확인',
+    talk: '전자상거래법 제17조·제18조 및 톡톡 파트너 운영정책 2026-12-02 확인'
+  };
+  var CHOICE_LINE = {
+    return: '교환 또는 환불 중 원하시는 방법으로 접수 (판매자 귀책이면 두 방법 모두 배송비 0원)',
+    damage: '교환 또는 환불 — 고객님이 고르신 방법으로 진행하며 임의로 교환으로 바꾸지 않습니다',
+    review1: '하자면 교환·환불, 단순 불만이면 안내로 정리 — 원하시는 방향을 먼저 확인',
+    hold: '소명 자료 제출 후 보류 해제 또는 이의 신청',
+    talk: '교환·부분환불 중 빠른 쪽으로 정리 (확인되는 대로 당일 안내)'
+  };
+  var NEXT_LINE = {
+    return: '회수 완료 후 3영업일 안에 처리 결과를 문자로 안내',
+    damage: '회수·검수 후 재발송 또는 환불까지 단계마다 문자로 안내',
+    review1: '공개 답글은 24시간 안에 등록하고, 실제 하자면 별도로 연락',
+    hold: '접수 번호와 제출 일시를 남기고 검토 결과를 안내',
+    talk: '오늘 안에 처리 방향과 기한을 다시 안내',
+    abuse: '규정 범위 밖 요구는 응대를 멈추고 플랫폼 분쟁 조정으로 이관'
   };
 
   var B_EXTRA = {
@@ -4385,6 +4808,9 @@ body.rv-on .tabbar{display:none}
     steps.push({ t: '답변 보내고 기록', d: sendTip(c) });
     var risk = riskFor(c);
     if (cat && cat.risk) risk += ' ' + cat.risk;
+    /* 제35조는 판매자 가이드에서만 알려 준다 — 고객에게 그대로 인용하면 판매자에게 불리하다 */
+    if (c.situation === 'return' && c.fault !== 'seller') risk += ' 상세페이지의 반품 제한 안내만으로는 적법한 청약철회를 막을 수 없습니다(전자상거래법 제35조).';
+    if (c.platform === 'zigzag' && (c.situation === 'return' || c.situation === 'talk' || c.situation === 'damage')) risk += ' 지그재그는 교환·환불 요청 후 14일을 넘기면 회사 판단으로 환불될 수 있습니다(판매자 약관).';
     return { steps: steps, est: est, risk: risk, path: P.paths[pathKey], cat: cat };
   }
 
@@ -4430,10 +4856,11 @@ body.rv-on .tabbar{display:none}
       seed: state.seed
     };
     c.depth = depthOf(c);
+    guardHit = 0;
     return {
       ctx: c,
-      A: buildA(c),
-      B: buildB(c),
+      A: guardText(buildA(c)),
+      B: guardText(buildB(c)),
       guide: buildGuide(c),
       cat: CATS[c.cat],
       platform: PLATFORMS[c.platform],
@@ -4635,6 +5062,7 @@ body.rv-on .tabbar{display:none}
     if (c.depth === 'short') chips.push('<span class="kw star">짧은 답글 모드</span>');
     else if (c.depth === 'mid') chips.push('<span class="kw star">핵심만 답변</span>');
     if (c.autoKind) chips.push('<span class="kw">문의 내용 보고 유형 자동 조정</span>');
+    chips.push('<span class="kw' + (guardHit ? ' star' : '') + '">' + (guardHit ? '금칙 표현 ' + guardHit + '건 자동 교정' : '금칙 표현 0건') + '</span>');
 
     var est = out.guide.est;
     var zeroNote = {
@@ -4700,6 +5128,7 @@ body.rv-on .tabbar{display:none}
       '<div class="pane" data-pane="b" role="tabpanel">' +
         '<div class="pane-head"><span class="tag b">' + headB + '</span><small>' + subB + '</small></div>' +
         '<p class="ans-text" data-t="b"></p>' +
+        regCardHtml(c) +
         '<p class="cite-foot">📎 <b>2026년 최신 전자상거래법 제17조·제18조</b> 및 플랫폼별 판매자 정책 기준 · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener">국가법령정보센터 원문 보기</a></p>' +
       '</div>' +
       '<div class="pane" data-pane="g" role="tabpanel">' +
@@ -4716,6 +5145,10 @@ body.rv-on .tabbar{display:none}
           '<label><input type="checkbox" data-ab="2"> 금액 요구는 근거와 금액을 문자로 받아 두었습니다</label>' +
           '<label><input type="checkbox" data-ab="3"> 이 건은 플랫폼 고객센터 분쟁 조정으로 이관합니다</label>' +
           '<p style="margin:6px 0 0;font-size:10.5px;color:#a15c07;line-height:1.5">아래 <b>🛑 응대 중단 체크 + 신고 문구 복사</b>를 누르면 체크리스트와 신고 문구가 한 번에 복사됩니다.</p>' +
+        '</div>' +
+        '<div class="regref" style="margin-top:10px"><div class="rh">🚨 진상·악성 클레임 3단계 대응<small>지금은 1차</small></div>' +
+          '<span class="rid" style="display:block">1차에서 더 주지 않으면 올라가는 것이 정상입니다. 2차는 같은 기준 재안내 + 플랫폼 분쟁조정, 3차는 폭언·협박 시 정중 종료와 기록입니다.</span>' +
+          escStagesHtml(c, true) +
         '</div>' : '') +
       '<div class="nextbar">' +
         '<div class="nb-head"><span class="fn" aria-hidden="true">3</span><b>다음 할 일</b><small>' + esc(plan.note) + '</small></div>' +
@@ -5078,7 +5511,7 @@ body.rv-on .tabbar{display:none}
 
   /* ---------- v11: 첫 화면 탭 (체험 / 규정 / 요금제 / 확장 / 기록) ---------- */
   var TABS = { try: 'panel-try', rules: 'panel-rules', pricing: 'panel-pricing', ext: 'panel-ext' };
-  var HASH_TAB = { '': 'try', top: 'try', lab: 'try', compare: 'try', record: 'try', platforms: 'rules', faq: 'rules', pricing: 'pricing', extension: 'ext', more: 'ext' };
+  var HASH_TAB = { '': 'try', top: 'try', lab: 'try', compare: 'try', record: 'try', platforms: 'rules', faq: 'rules', pricing: 'pricing', extension: 'ext', more: 'ext', regs: 'rules', abuse3: 'rules', 'reg-law': 'rules', 'reg-std': 'rules', 'reg-ecmc': 'rules', 'reg-smartstore': 'rules', 'reg-coupang': 'rules', 'reg-zigzag': 'rules', 'reg-ably': 'rules', 'reg-ohou': 'rules', 'reg-talktalk': 'rules' };
   var TAB_HASH = { try: '', rules: '#platforms', pricing: '#pricing', ext: '#extension' };
 
   function setTab(name, opts) {
@@ -5114,6 +5547,7 @@ body.rv-on .tabbar{display:none}
     setTab(t, { silent: true });
     if (h && h !== 'top') {
       var el = document.getElementById(h);
+      if (el && el.tagName === 'DETAILS') el.open = true;
       if (el) setTimeout(function () { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }, 60);
     }
   }
@@ -5292,6 +5726,7 @@ body.rv-on .tabbar{display:none}
       state.orderAuto = false;
       setOrder(r.order || {}, { noRefresh: true });
       renderPlatforms(); renderCats(); renderSituation(); renderExamples();
+    renderRegs(); renderEsc();
       $('#inquiry').focus({ preventScroll: true });
       setTimeout(goLab, 40);
       toast('같은 조건을 데모에 불러왔어요');
@@ -5350,12 +5785,16 @@ body.rv-on .tabbar{display:none}
 
     $('#platGrid').innerHTML = PLATFORM_ORDER.map(function (id) {
       var p = PLATFORMS[id];
-      return '<button type="button" class="pcard" data-p="' + id + '" aria-label="' + esc(p.name) + ' 규정으로 테스트">' +
-        '<span class="tick">규정 반영</span>' +
+      var tops = regTopFor(id);
+      return '<div class="pcard" data-p="' + id + '" role="group" aria-label="' + esc(p.name) + ' 규정으로 테스트">' +
+        '<span class="tick">규정 ' + regCountFor(id) + '건</span>' +
         '<span class="top"><span class="pmark" style="background:' + p.accent + '">' + p.mark + '</span><strong>' + esc(p.name) + '</strong></span>' +
         '<span class="rule">' + p.rule + '</span>' +
-        '<span class="go">이 플랫폼으로 테스트 →</span>' +
-      '</button>';
+        '<ul class="pkey">' + tops.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+        '<span class="srcdate">📎 ' + esc(regDateFor(id)) + '</span>' +
+        '<span class="pfoot"><button type="button" class="go" data-p="' + id + '">이 플랫폼으로 테스트 →</button>' +
+        '<a class="reglink" href="#reg-' + id + '" data-reg-open="' + id + '">원문 ' + regCountFor(id) + '건 보기 ↗</a></span>' +
+      '</div>';
     }).join('');
     syncPlatCards();
   }
@@ -5920,6 +6359,7 @@ body.rv-on .tabbar{display:none}
     try { localStorage.setItem(KEY_SET, JSON.stringify(merged)); } catch (e) {}
     applySettings(merged);
     renderPlatforms(); renderCats(); renderSituation(); renderExamples();
+    renderRegs(); renderEsc();
   }
 
   /* =========================================================
@@ -7598,7 +8038,7 @@ body.rv-on .tabbar{display:none}
       var go = c.querySelector('.go');
       if (go) go.textContent = on ? '✓ 선택됨 · 위 체험 화면에 적용' : '이 플랫폼으로 테스트 →';
       var tick = c.querySelector('.tick');
-      if (tick) tick.textContent = on ? '선택됨' : '규정 반영';
+      if (tick) tick.textContent = on ? '선택됨' : ('규정 ' + regCountFor(c.getAttribute('data-p')) + '건');
     });
   }
 
@@ -7633,6 +8073,8 @@ body.rv-on .tabbar{display:none}
     renderCats();
     renderSituation();
     renderExamples();
+    renderRegs();
+    renderEsc();
     renderRecords();
     $('#counter').textContent = '0 / 700';
     initStore();
@@ -7679,6 +8121,9 @@ body.rv-on .tabbar{display:none}
       if (b) selectPlatform(b.getAttribute('data-p'));
     });
     $('#platGrid').addEventListener('click', function (e) {
+      /* 원문 링크는 규정 아코디언으로 보낸다 (카드 선택으로 처리하지 않음) */
+      var rl = e.target.closest('a[data-reg-open], a[href^="#reg-"]');
+      if (rl) return;
       var b = e.target.closest('[data-p]');
       if (!b) return;
       selectPlatform(b.getAttribute('data-p'), true);
