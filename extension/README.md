@@ -1,4 +1,4 @@
-# 답싹 크롬 확장 (베타 시제품 · v0.1.1)
+# 답싹 크롬 확장 (베타 시제품 · v0.1.2)
 
 판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼을 띄워, **답변 초안 문장을 입력칸에 넣어 주는** 크롬 확장입니다.
 크롬 웹 스토어 **공식 심사 전 시제품**이며, 서명되지 않은 확장이라 설치할 때 경고가 뜰 수 있습니다.
@@ -15,6 +15,7 @@
 
 설치 후 판매자센터 화면 오른쪽 아래에 **⚡ 답싹** 버튼이, 리뷰·문의 글 옆에도 카드마다 작은 **⚡ 답싹** 버튼이 생깁니다. 툴바의 답싹 아이콘을 누르면 설정 팝업이 열립니다.
 
+> v0.1.2 에서 라이브 모의 판매자센터(https://kjoo95.github.io/dapssak/mock-seller.html)를 지원 화면에 추가했습니다. 판매자 계정이 없어도 확장을 실제로 시험해 볼 수 있습니다.
 > v0.1.1 에서 `default_locale` 때문에 확장이 설치되지 않던 문제를 고쳤습니다. 0.1.0 ZIP을 이미 받았다면 이 ZIP으로 다시 설치해 주세요.
 
 ## 2. 무엇을 하나요
@@ -44,6 +45,7 @@
 - `*.ably.com` — 에이블리
 - `partner.ohou.se`, `*.ohou.se` — 오늘의집
 - `talk.naver.com`, `talktalk.naver.com` — 네이버 톡톡
+- `kjoo95.github.io/dapssak/mock-seller.html` — 라이브 모의 판매자센터(테스트용, 가짜 데이터). 해시 `#smartstore` / `#coupang` / `#zigzag` 탭을 자동으로 인식합니다.
 
 ## 5. 한계 (솔직하게)
 
@@ -63,6 +65,7 @@ python3 test/ext-mock-zip.py   # 배포용 ZIP 설치 검증
 ```
 
 - `test/mock-seller.html` — 3탭 모의 판매자센터(칭찬 리뷰·파손/판매자 귀책·막무가내 클레임 3종씩). `ext-mock-e2e.py` 가 `--host-resolver-rules` 로 `sell.smartstore.naver.com` 등을 127.0.0.1 로 매핑해 manifest 의 matches 가 실제로 발동하게 합니다.
+- `mock-seller.html`(프로젝트 루트) — 같은 화면의 공개 라이브판. 페이지 안에서 해시로 3개 플랫폼을 전환하고, 확장이 주입되면 상단 배지가 '🟢 답싹 확장 연결됨'으로 바뀝니다. `test/live-mock-seller.py` 가 실제 라이브 URL에서 v0.1.2 확장을 올려 검증합니다.
 - 결과 이미지: `test/ext-mock-smartstore.png`, `test/ext-mock-coupang.png`, `test/ext-mock-zigzag.png`, `test/ext-mock-*-confirm.png`(위험 건 확인 대기), `test/ext-mock-popup.png`.
 
 ## 7. 다음 단계

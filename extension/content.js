@@ -19,6 +19,13 @@
     { re: /talktalk?\.naver\.com$/, name: '네이버 톡톡' }
   ];
 
+  /* 라이브 모의 판매자센터 — 판매자 계정 없이 확장을 시험하는 공개 테스트 페이지 */
+  var MOCK = {
+    host: 'kjoo95.github.io',
+    path: '/dapssak/mock-seller.html',
+    labels: { smartstore: '스마트스토어', coupang: '쿠팡 WING', zigzag: '지그재그' }
+  };
+
   var DEFAULTS = { store: '우리 스토어', fee: 6000, mode: 'confirm', on: true };
   var settings = Object.assign({}, DEFAULTS);
   var state = { box: null, inquiry: '', srcEl: null, kind: '', danger: false, draft: '', open: false };
@@ -36,12 +43,42 @@
   var HINT_GOOD = /(content|review|inquiry|question|qna|message|body|cont|txt|comment|문의|내용)/;
   var HINT_BAD = /(title|tit|subject|head|summary|summ|prod|goods|item|option|thumb|price|brand|name|count|cnt|date|time)/;
 
+  function isMockPage() {
+    if (!/(^|\/)mock-seller\.html$/.test(location.pathname)) return false;
+    var h = location.hostname;
+    return h === MOCK.host || h === 'localhost' || h === '127.0.0.1';
+  }
+
+  /* 모의 페이지에서 지금 골라 둔 플랫폼 탭 (#smartstore / #coupang / #zigzag) */
+  function mockKey() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (h === 'smartstore' || h === 'coupang' || h === 'zigzag') return h;
+    var b = (document.body && document.body.className) || '';
+    if (/(^|\s)coupang(\s|$)/.test(b)) return 'coupang';
+    if (/(^|\s)zigzag(\s|$)/.test(b)) return 'zigzag';
+    return 'smartstore';
+  }
+
   function platformName() {
+    if (isMockPage()) return MOCK.labels[mockKey()];
     var h = location.hostname;
     for (var i = 0; i < PLATFORMS.length; i++) {
       if (PLATFORMS[i].re.test(h)) return PLATFORMS[i].name;
     }
     return '';
+  }
+
+  /* 패널에 보여 줄 이름 — 모의 페이지면 '· 모의'를 붙여 실제 판매자센터로 오해하지 않게 */
+  function platformLabel() {
+    var n = platformName();
+    if (!n) return '';
+    return isMockPage() ? n + ' · 모의' : n;
+  }
+
+  /* 모의 페이지가 '확장 연결됨' 배지를 켜도록 표시를 남긴다 */
+  function markMock() {
+    if (!isMockPage()) return;
+    try { document.documentElement.setAttribute('data-dapssak', platformName()); } catch (e) {}
   }
 
   function looksHidden(el) {
@@ -375,7 +412,7 @@
     inquiryEl = document.getElementById('dapssakInquiry');
     draftEl = document.getElementById('dapssakPreview');
     statusEl = document.getElementById('dapssakStatus');
-    document.getElementById('dapssakPlat').textContent = platformName() || '지원 사이트';
+    document.getElementById('dapssakPlat').textContent = platformLabel() || '지원 사이트';
 
     fab.addEventListener('click', function () {
       state.open = !state.open;
@@ -546,11 +583,23 @@
     renderStatus();
   }
 
+  /* 모의 페이지의 탭 전환(#해시)에 맞춰 플랫폼 표기·버튼을 다시 맞춘다 */
+  function syncMock() {
+    if (!isMockPage()) return;
+    markMock();
+    var p = document.getElementById('dapssakPlat');
+    if (p) p.textContent = platformLabel();
+    if (state.box && !state.box.isConnected) state.box = null;
+    scan();
+  }
+
   /* ---------- 시작 ---------- */
   function start() {
     buildUi();
+    markMock();
     scan();
     renderStatus();
+    try { window.addEventListener('hashchange', function () { setTimeout(syncMock, 60); }); } catch (e) {}
     try {
       new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {
@@ -593,7 +642,7 @@
   try {
     chrome.runtime.onMessage.addListener(function (msg, sender, reply) {
       if (!msg) return;
-      if (msg.type === 'dapssak:ping') { reply({ ok: true, platform: platformName() }); return; }
+      if (msg.type === 'dapssak:ping') { reply({ ok: true, platform: platformName(), mock: isMockPage() }); return; }
       if (msg.type !== 'dapssak:fill') return;
       openPanel();
       if (!state.box || !state.box.isConnected) state.box = findReplyBox();

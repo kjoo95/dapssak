@@ -16,6 +16,22 @@
   var settings = Object.assign({}, DEFAULTS);
   var tabId = null;
 
+  /* 라이브 모의 판매자센터(판매자 계정 없이 확장을 시험하는 공개 페이지) */
+  var MOCK_HOST = 'kjoo95.github.io';
+  var MOCK_PATH = '/dapssak/mock-seller.html';
+  var MOCK_LABELS = { smartstore: '스마트스토어', coupang: '쿠팡 WING', zigzag: '지그재그' };
+
+  function mockPlatformOf(url) {
+    try {
+      var u = new URL(url);
+      if (!/(^|\/)mock-seller\.html$/.test(u.pathname)) return '';
+      var h = u.hostname;
+      if (!(h === MOCK_HOST || h === 'localhost' || h === '127.0.0.1')) return '';
+      var k = (u.hash || '').replace(/^#/, '').toLowerCase();
+      return MOCK_LABELS[k] || MOCK_LABELS.smartstore;
+    } catch (e) { return ''; }
+  }
+
   function platformOf(url) {
     try {
       var h = new URL(url).hostname;
@@ -24,24 +40,28 @@
     return '';
   }
 
-  function setSite(name) {
+  function setSite(name, mock) {
     var el = $('site');
-    if (name) {
+    if (name && mock) {
+      el.className = 'site';
+      el.textContent = '🧪 ' + name + ' 모의 테스트 화면 · 실제 판매자 계정 아님';
+    } else if (name) {
       el.className = 'site';
       el.textContent = '✅ ' + name + ' 판매자센터에서 사용 중입니다';
     } else {
       el.className = 'site warn';
-      el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·톡톡에서 열어 주세요';
+      el.textContent = '지원 사이트가 아닙니다 · 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·톡톡 판매자센터나 모의 테스트 화면(mock-seller.html)에서 열어 주세요';
     }
   }
 
   /* 탭 주소를 읽을 수 없을 때(권한 제한)는 화면에 주입된 답싹에 직접 물어본다 */
   function detectSite(tab) {
-    var name = platformOf(tab.url || '');
-    if (name || tabId == null) { setSite(name); return; }
+    var mock = mockPlatformOf(tab.url || '');
+    var name = mock || platformOf(tab.url || '');
+    if (name || tabId == null) { setSite(name, !!mock); return; }
     chrome.tabs.sendMessage(tabId, { type: 'dapssak:ping' }, function (res) {
       if (chrome.runtime.lastError || !res || !res.platform) setSite('');
-      else setSite(res.platform);
+      else setSite(res.platform, !!res.mock);
     });
   }
 
