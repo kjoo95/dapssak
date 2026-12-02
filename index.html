@@ -75,11 +75,11 @@ button,input,textarea,select{font-family:inherit}
 .btn:disabled{opacity:.7;cursor:default}
 
 /* ---------- hero ---------- */
-.hero{padding:96px 0 60px;text-align:center;background:linear-gradient(180deg,#fbfdfc 0%,#fff 72%)}
+.hero{padding:74px 0 46px;text-align:center;background:linear-gradient(180deg,#fbfdfc 0%,#fff 72%)}
 .hero h1{font-size:clamp(28px,4.6vw,48px);letter-spacing:-.05em;line-height:1.28;font-weight:800}
 .hero h1 b{font-weight:800;color:var(--green)}
 .hero-sub{margin:20px auto 0;max-width:520px;font-size:16px;color:var(--muted);line-height:1.7}
-.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero-cta .btn{min-width:160px}
 .hero-note{margin-top:22px;font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em}
 
@@ -590,8 +590,159 @@ body.cs-lock,body.onb-lock{overflow:hidden}
 .nb-fee.zero{color:var(--green-3)}
 .nextbar .saved-note{margin-top:7px}
 
+/* ---------- 3초 비교 카드 ---------- */
+.cmp3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c3{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;min-width:0}
+.c3-t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.c3-t .ce{font-size:15px;line-height:1}
+.c3-row{display:grid;gap:6px}
+.c3-them{font-size:11.5px;color:#8a9791;line-height:1.55;background:#f6f7f7;border-radius:10px;padding:8px 10px}
+.c3-them b{display:inline-block;font-size:9px;font-weight:800;color:#8a9791;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+.c3-ours{font-size:12px;color:var(--green);background:var(--mint);border:1px solid var(--mint-line);border-radius:10px;padding:9px 10px;font-weight:700;line-height:1.55}
+.c3-ours b{display:inline-block;font-size:9px;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+.c3-ours strong{font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+.c3-safe{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:11.5px;color:var(--body);line-height:1.55}
+.c3-safe li{display:flex;gap:7px;align-items:flex-start}
+.c3-safe i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9.5px;font-style:normal;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.c3-safe b{color:var(--ink)}
+.cmp-note{max-width:640px;margin:12px auto 0;text-align:center;font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ---------- PWA 설치 ---------- */
+.pwa-card{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0f3d2e,#1b5f48);color:#fff;border-radius:16px;padding:14px 17px;margin-top:14px;box-shadow:0 18px 38px -30px rgba(15,61,46,.7);flex-wrap:wrap}
+.pwa-ico{font-size:21px;line-height:1;flex:none}
+.pwa-t{flex:1 1 200px;min-width:0}
+.pwa-t b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.pwa-t span{display:block;font-size:11.3px;color:#bcd6c9;line-height:1.5;margin-top:2px}
+.pwa-card .btn{background:#fff;color:var(--green);padding:10px 15px;font-size:12.5px;border-radius:10px;white-space:nowrap;flex:none}
+.pwa-card .btn:hover{background:#eaf4ef}
+.pwa-help{margin-top:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--body);line-height:1.7}
+.pwa-help b{color:var(--green)}
+.pwa-help ol{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+
+/* ---------- 사장님 모드 (가동 스위치·모드·수신함) ---------- */
+.boss{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.boss-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.boss-ico{font-size:15px;line-height:1;flex:none}
+.boss-t{flex:1 1 130px;min-width:0}
+.boss-t b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.boss-t span{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px;overflow-wrap:anywhere;line-height:1.45}
+.switch{display:inline-flex;align-items:center;gap:7px;cursor:pointer;flex:none;margin:0;position:relative}
+.switch input{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:30px;opacity:0;margin:0;cursor:pointer;z-index:2}
+.switch .tr{width:46px;height:26px;border-radius:999px;background:#d6ded9;position:relative;transition:background .18s;flex:none}
+.switch .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s}
+.switch input:checked ~ .tr{background:var(--green-3)}
+.switch input:checked ~ .tr::after{transform:translateX(20px)}
+.switch input:focus-visible ~ .tr{outline:3px solid var(--mint-line);outline-offset:2px}
+.switch .sw-l{font-size:11px;font-weight:800;color:var(--muted);min-width:24px}
+.switch input:checked ~ .sw-l{color:var(--green-3)}
+.boss-state{margin:9px 0 0;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:7px 10px;line-height:1.5}
+.boss-state.on{color:var(--green);background:var(--mint);border-color:var(--mint-line)}
+.boss-state b{font-weight:800}
+.boss-modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.bm{text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 10px;cursor:pointer;font-size:12px;font-weight:800;color:var(--body);line-height:1.35;transition:.14s}
+.bm small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.bm:hover{border-color:var(--mint-line);background:var(--soft)}
+.bm.on{border-color:var(--green);background:var(--mint);color:var(--green)}
+.bm.on small{color:var(--green-3)}
+.boss-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.boss-act .btn{flex:1 1 150px;padding:11px 12px;font-size:12.5px;border-radius:10px}
+.boss-act .mini{flex:0 0 auto;align-self:center}
+
+/* 수신함 */
+.inbox{margin-bottom:12px}
+.inbox-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;margin-bottom:7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green-3);box-shadow:0 0 0 3px var(--mint);animation:pulse 1.7s infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.inbox-head .ib-count{margin-left:auto;font-size:11px;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.inbox-head .ib-count.zero{color:var(--muted);background:var(--soft);border-color:var(--line)}
+.iq{border:1px solid var(--amber-line);background:var(--amber-bg);border-radius:13px;padding:11px 12px;margin-bottom:7px}
+.iq-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;font-weight:800;color:var(--amber)}
+.iq-top .pmark{width:16px;height:16px;border-radius:5px;font-size:8px;color:#fff}
+.iq-top .t{margin-left:auto;font-weight:600;color:var(--muted)}
+.iq-txt{font-size:12px;color:var(--body);line-height:1.6;margin:6px 0 0}
+.iq-draft{margin-top:7px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:11.5px;color:var(--body);line-height:1.65;max-height:150px;overflow:auto;white-space:pre-line}
+.iq-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.iq-act .btn{padding:9px 12px;font-size:12px;border-radius:9px;flex:1 1 auto}
+.iq-act .mini{background:#fff;align-self:center}
+.iauto{border:1px solid var(--mint-line);background:var(--mint);border-radius:13px;padding:10px 12px;margin-bottom:7px;font-size:11.5px;color:var(--green);line-height:1.6}
+.iauto b{font-weight:800}
+.iauto .t{color:var(--green-3);font-weight:700}
+.ilog{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.ilog h5{font-size:10.5px;font-weight:800;color:var(--muted);margin:0 0 5px}
+.ilog ul{list-style:none;padding:0;margin:0;display:grid;gap:3px;font-size:11px;color:var(--body);line-height:1.45}
+.ilog li{display:flex;gap:6px}
+.ilog li span{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.inbox-empty{font-size:11.5px;color:var(--muted);border:1px dashed var(--line);border-radius:11px;padding:11px;text-align:center;line-height:1.6}
+
+/* 모바일 하단 2터치 독 */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(13,27,22,.5)}
+.dock .btn{flex:1 1 0;padding:14px 8px;font-size:13.5px;border-radius:12px;font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .btn-ghost{background:#fff;border-color:var(--mint-line);color:var(--green)}
+
+/* 악성 클레임 응대 중단 카드 */
+.abuse-card{background:#fef2f2;border:1px solid #fecaca;border-radius:13px;padding:12px 13px;margin-top:14px}
+.abuse-card h5{font-size:12px;font-weight:800;color:var(--red);margin:0 0 7px;letter-spacing:-.01em}
+.abuse-card label{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:var(--body);line-height:1.55;margin-bottom:5px;cursor:pointer}
+.abuse-card label input{margin:3px 0 0;accent-color:var(--red);flex:none}
+.abuse-card .btn{width:100%;margin-top:7px;padding:11px;font-size:12.5px;border-radius:10px}
+
+/* 크롬 확장 베타 */
+.ext-card{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
+.ext-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ext-ico{width:36px;height:36px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:17px;flex:none}
+.ext-h-t{flex:1 1 220px;min-width:0}
+.ext-h-t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.ext-h-t span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px}
+.ext-badge{font-size:10px;font-weight:800;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+.ext-steps{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ext-steps li{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:11.3px;line-height:1.5;min-width:0}
+.ext-steps b{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.ext-steps span{color:var(--muted);font-size:10.6px;overflow-wrap:anywhere}
+.ext-act{display:flex;gap:7px;flex-wrap:wrap}
+.ext-act .btn{padding:11px 16px;font-size:13px;border-radius:11px}
+.ext-note{margin:12px 0 0;font-size:10.5px;color:var(--muted);line-height:1.65;border-top:1px dashed var(--line);padding-top:10px}
+
+/* ---------- AI 전화 시범 통화 ---------- */
+.call-scrim{position:fixed;inset:0;z-index:140;background:rgba(13,27,22,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:16px 12px;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;animation:csfade .18s ease}
+.call-modal{width:min(480px,100%);margin:auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(13,27,22,.55);animation:csrise .2s ease;display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.call-mhead{display:flex;align-items:center;gap:9px;padding:14px 16px;background:var(--green);color:#fff;flex:none}
+.call-mh-t{flex:1;min-width:0}
+.call-mh-t strong{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em}
+.call-mh-t span{display:block;font-size:10.5px;color:#bcd6c9;margin-top:2px;font-weight:600}
+.call-mbody{overflow:auto;padding:14px 16px;display:grid;gap:11px;align-content:start}
+.call-lead{font-size:12.5px;color:var(--body);line-height:1.65}
+.call-scens{display:grid;gap:7px}
+.scen{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.4;transition:.14s}
+.scen .se{font-size:16px;line-height:1;flex:none;margin-top:1px}
+.scen small{display:block;font-weight:600;color:var(--muted);font-size:11px;margin-top:2px;line-height:1.45}
+.scen:hover{border-color:var(--mint-line);background:var(--soft)}
+.call-sound{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--body);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.call-sound input{accent-color:var(--green);margin:0;flex:none}
+.call-top{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0d1b16;color:#fff;font-size:11px;font-weight:700;flex:none}
+.rec-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.2s infinite;flex:none}
+.call-top b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.02em}
+.call-cap{max-height:min(46vh,320px);overflow:auto;padding:12px 14px;display:grid;gap:9px;background:#f7f9f8;align-content:start}
+.cap{display:flex;gap:7px;align-items:flex-start;animation:csfade .2s ease}
+.cap .who{flex:none;font-size:9px;font-weight:800;border-radius:999px;padding:2px 7px;margin-top:2px;white-space:nowrap}
+.cap.cust .who{color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line)}
+.cap.ai .who{color:#fff;background:var(--green-3)}
+.cap p{font-size:12.3px;line-height:1.65;color:var(--body);margin:0}
+.cap.ai p{font-weight:600;color:var(--ink)}
+.call-ctrl{display:flex;gap:7px;padding:11px 14px;border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
+.call-ctrl .btn{flex:1 1 120px;padding:12px;font-size:12.5px;border-radius:11px}
+.btn-danger{background:#b42318;color:#fff}
+.btn-danger:hover{background:#8f1c13}
+.call-report{padding:0;display:grid;gap:9px}
+.call-report .report{border-color:var(--mint-line)}
+.call-foot{display:flex;gap:7px;flex-wrap:wrap}
+.call-foot .btn{flex:1 1 130px;padding:11px;font-size:12.5px;border-radius:10px}
+.call-tip{font-size:10.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:9px}
+body.call-lock{overflow:hidden}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
+  .cmp3{grid-template-columns:1fr}
+  .ext-steps{grid-template-columns:1fr}
   .lab{grid-template-columns:1fr}
   .out{min-height:0}
   .dash{grid-template-columns:1fr}
@@ -606,7 +757,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   .wrap{padding:0 18px}
   .nav-in{padding:0 18px;gap:6px;height:56px}
   .nav-links a,.nav-links button{padding:7px 9px;font-size:13px}
-  .hero{padding:52px 0 40px}
+  .hero{padding:38px 0 32px}
   .hero h1{font-size:27px}
   .hero-sub{font-size:14.5px;margin-top:16px}
   .hero-cta{margin-top:26px}
@@ -656,6 +807,19 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   .fstep .fn{width:19px;height:19px}
   .ord-head small{font-size:10px}
   .nb-head small{flex:1 1 100%}
+  .dock.show{display:flex}
+  body.dock-on{padding-bottom:74px}
+  body.dock-on .cs-fab{bottom:calc(74px + env(safe-area-inset-bottom))}
+  .pwa-card{padding:12px 14px;gap:9px}
+  .pwa-card .btn{flex:1 1 100%}
+  .boss{padding:11px 12px}
+  .boss-modes{grid-template-columns:1fr}
+  .boss-act .btn{flex:1 1 100%}
+  .call-modal{max-height:calc(100vh - 16px)}
+  .call-mbody{padding:12px 13px}
+  .c3{padding:14px 13px}
+  .ext-card{padding:16px}
+  .ext-act .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -691,12 +855,57 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     </div>
   </section>
 
+  <!-- ================= 3초 비교 / 안전 약속 ================= -->
+  <section class="section" id="compare" style="padding:0 0 30px">
+    <div class="wrap">
+      <div class="cmp3">
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
+            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
+          </div>
+          <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
+            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
+          </div>
+          <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
+          <ul class="c3-safe">
+            <li><i aria-hidden="true">1</i><span><b>로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함</span></li>
+            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
+            <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 홈 화면 앱 설치 -->
+      <div class="pwa-card" id="pwaCard">
+        <span class="pwa-ico" aria-hidden="true">📱</span>
+        <div class="pwa-t">
+          <b>홈 화면에 앱으로 설치</b>
+          <span>아이폰 Safari·안드로이드 Chrome에서 앱처럼 전체화면으로 열립니다 · 한 손 2터치</span>
+        </div>
+        <button class="btn" type="button" id="pwaBtn">홈 화면에 추가</button>
+      </div>
+      <div class="pwa-help" id="pwaHelp" hidden></div>
+    </div>
+  </section>
+
   <!-- ================= LAB ================= -->
   <section class="section" id="lab" style="padding-top:12px">
     <div class="wrap">
       <div class="lab-head">
         <h2>지금 받은 클레임으로 바로 테스트</h2>
-        <p>칭찬 리뷰는 1~2줄로 짧게, 파손·반품은 근거까지 길게 — 문의에 맞춰 답변 강약이 달라집니다. 주문 정보와 문의를 한 화면에서 확인하고, 답변을 복사한 뒤 반품·교환 안내까지 이어서 끝내세요.</p>
+        <p>문의를 붙여넣으면 안 A·안 B·행동 가이드와 다음 할 일까지 한 번에. 답변 강약은 문의에 맞춰 자동으로 달라집니다.</p>
       </div>
 
       <!-- 3단계 작업 흐름 -->
@@ -722,34 +931,47 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         <button class="btn btn-sm btn-primary" type="button" id="onbStart">업체 등록</button>
       </div>
 
-      <!-- 업체 등록 후 : 1줄 컴팩트 바 -->
-      <div class="storebar" id="storeBar" hidden aria-live="polite">
-        <span class="sb-ico" aria-hidden="true">🏪</span>
-        <b class="sb-name" id="sbName">내 업체</b>
-        <span class="sb-mode auto" id="sbMode">완전 자동 ON</span>
-        <span class="sb-meta" id="sbMeta"></span>
-        <span class="sb-act">
-          <button class="mini" type="button" id="sbToggle">→ 1클릭 확인으로</button>
-          <button class="mini" type="button" id="sbEdit">설정 수정</button>
-          <button class="mini" type="button" id="sbReset">체험 종료</button>
-        </span>
+      <!-- 업체 등록 후 : 사장님 모드 (가동 스위치 · 모드 · 실시간 수신함) -->
+      <div class="boss" id="bossPanel" hidden>
+        <div class="boss-head">
+          <span class="boss-ico" aria-hidden="true">🏪</span>
+          <div class="boss-t">
+            <b id="bossName">내 업체</b>
+            <span id="bossMeta"></span>
+          </div>
+          <label class="switch" for="bossOn">
+            <input type="checkbox" id="bossOn" role="switch" aria-label="답싹 가동">
+            <span class="tr" aria-hidden="true"></span>
+            <span class="sw-l" id="bossOnL">OFF</span>
+          </label>
+        </div>
+        <p class="boss-state" id="bossState">🔴 꺼짐 · 켜두면 새로고침해도 유지됩니다</p>
+        <div class="boss-modes" role="radiogroup" aria-label="응답 모드">
+          <button class="bm" type="button" data-mode="confirm" role="radio" aria-checked="false">
+            🛡 안전 도우미 모드
+            <small>초안 보고 1클릭 전송</small>
+          </button>
+          <button class="bm" type="button" data-mode="auto" role="radio" aria-checked="false">
+            ⚡ 자동 모드
+            <small>일반 칭찬만 자동 · 위험 건은 확인 대기</small>
+          </button>
+        </div>
+        <div class="boss-act">
+          <button class="btn btn-primary" type="button" id="bossFetch">📩 새 문의 즉시 받기</button>
+          <button class="mini" type="button" id="bossEdit">설정 수정</button>
+          <button class="mini" type="button" id="bossReset">체험 종료</button>
+        </div>
       </div>
 
-      <!-- 새 리뷰·문의 수신 시뮬레이션 -->
-      <section class="card simpanel" id="simCard" aria-labelledby="simTitle" hidden>
-        <div class="sim-head">
-          <span class="sim-ico" aria-hidden="true">📩</span>
-          <span class="sim-htxt">
-            <strong id="simTitle">새 리뷰·문의 수신 시뮬레이션</strong>
-            <small id="simSub">내 업체 주력 플랫폼·상품 성향으로 1건이 도착합니다</small>
-          </span>
-          <span class="sim-badge" id="simBadge">대기</span>
+      <!-- 실시간 수신함 : 자동 처리 / 사장님 확인 대기 -->
+      <section class="inbox card pad" id="inboxPanel" aria-labelledby="inboxTitle" hidden>
+        <div class="inbox-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="inboxTitle">실시간 수신함</span>
+          <b class="ib-count zero" id="inboxCount">확인 대기 0건</b>
         </div>
-        <div class="sim-body">
-          <div id="simInbox"></div>
-          <button class="btn btn-primary" type="button" id="simBtn">📩 새 리뷰·문의 1건 들어온 척 테스트</button>
-          <p class="sim-note">실제 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다.</p>
-        </div>
+        <div id="inboxList"></div>
+        <div class="ilog" id="inboxLog" hidden></div>
       </section>
 
       <div class="lab">
@@ -1017,12 +1239,14 @@ body.cs-lock,body.onb-lock{overflow:hidden}
             <span class="mc-ico" aria-hidden="true">📞</span>
             <b class="mc-t">AI 전화 CS · 콜 플랜</b>
             <span class="mc-sub">감정 싸움은 전화가 빠릅니다<br>월 19,900원 · 15콜</span>
-            <span class="mc-more">리포트 미리보기</span>
+            <span class="mc-more">시범 통화 해보기</span>
           </summary>
           <div class="mc-body">
             <div class="call-card">
               <span class="call-tag">콜 플랜 · 월 19,900원 / 15콜</span>
               <div class="call-price">월 19,900원<small>초과 1콜 1,500원 · 프로 애드온 가능</small></div>
+              <button class="btn btn-primary" type="button" data-call="1" style="width:100%;margin:10px 0 4px;padding:12px;font-size:13px;border-radius:10px">📞 AI 전화 응대 시범 통화 해보기</button>
+              <p class="hintline" style="text-align:center;margin:0 0 6px">시나리오 3종 · 브라우저 한국어 음성 + 자막 · 통화 요약 리포트 자동 생성</p>
               <ul class="call-list">
                 <li>무료반품·파손·환불 협박 시 AI가 <b>먼저 전화</b>해 사실 확인</li>
                 <li>교환·회수 일정, 반품 배송비, 플랫폼 규정을 스크립트대로 안내</li>
@@ -1034,7 +1258,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
                 <div class="call-step"><b>2. AI 전화</b><span>2~3분, 교환·배송·규정 안내</span></div>
                 <div class="call-step"><b>3. 리포트</b><span>요약과 다음 할 일 전달</span></div>
               </div>
-              <div class="call-note">통화 API 연동 예정 스펙입니다. 지금은 <b>리포트 미리보기</b>만 동작합니다.</div>
+              <div class="call-note">실제 전화 발신은 통화 API 연동 예정입니다. 지금은 브라우저 안에서 재생되는 <b>시범 통화 + 요약 리포트</b>로 흐름을 확인할 수 있습니다.</div>
             </div>
             <div class="report">
               <div class="report-head">
@@ -1056,6 +1280,29 @@ body.cs-lock,body.onb-lock{overflow:hidden}
             </div>
           </div>
         </details>
+      </div>
+
+      <!-- 크롬 확장 베타 -->
+      <div class="ext-card" id="extension">
+        <div class="ext-head">
+          <span class="ext-ico" aria-hidden="true">🧩</span>
+          <div class="ext-h-t">
+            <b>크롬 확장 베타 · 3초 설치</b>
+            <span>판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼 — 비번·API 수집 0</span>
+          </div>
+          <span class="ext-badge">베타 · 스토어 심사 전</span>
+        </div>
+        <ol class="ext-steps">
+          <li><b>1. ZIP 내려받기</b><span>dapssak-chrome-extension.zip (약 13KB)</span></li>
+          <li><b>2. 압축 풀고 chrome://extensions</b><span>주소창에 입력 후 오른쪽 위 ‘개발자 모드’ 켜기</span></li>
+          <li><b>3. ‘압축해제된 확장 프로그램을 로드’</b><span>풀어둔 extension 폴더를 선택하면 끝</span></li>
+        </ol>
+        <div class="ext-act">
+          <a class="btn btn-primary" href="dapssak-chrome-extension.zip" download>⬇ 베타 ZIP 다운로드</a>
+          <a class="btn btn-ghost" href="https://github.com/kjoo95/dapssak/tree/main/extension" target="_blank" rel="noopener">소스 보기 (GitHub)</a>
+        </div>
+        <p class="ext-note">⚠️ 크롬 웹 스토어 공식 심사 전 시제품입니다. 서명되지 않은 확장이라 설치할 때 경고 문구가 뜰 수 있고, 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있습니다. 로그인 정보·비밀번호·API 키는 읽지도 저장하지도 않으며, 초안 문장을 입력칸에 넣는 일만 합니다. 자동 모드도 위험 신호가 보이면 먼저 멈추고 ‘사장님 확인’을 기다립니다.</p>
+        <p class="ext-note" style="border:0;padding-top:0;margin-top:6px">지원 화면: 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·네이버 톡톡</p>
       </div>
     </div>
   </section>
@@ -1118,6 +1365,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
           <p>사람 전화 CS 외주(월 25~39만 원대) 대신, AI가 먼저 전화해 안내하고 요약을 보냅니다. 프로 플랜에 애드온으로 붙일 수 있습니다.</p>
         </div>
         <div class="cp-price">19,900원<small>월 15콜 포함 · 연동 예정</small></div>
+        <button class="btn btn-primary" type="button" data-call="1" style="padding:12px 16px;font-size:13px;border-radius:11px">📞 시범 통화 해보기</button>
       </div>
 
       <p class="plan-note">부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
@@ -1267,6 +1515,27 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   <div class="cs-body" id="csBody"></div>
 </aside>
 
+<!-- ================= 모바일 하단 2터치 독 ================= -->
+<div class="dock" id="dock" aria-label="빠른 실행">
+  <button class="btn btn-primary" type="button" id="dockFetch">📩 새 문의 받기</button>
+  <button class="btn btn-ghost" type="button" id="dockApprove">✅ 확인 대기</button>
+</div>
+
+<!-- ================= AI 전화 시범 통화 ================= -->
+<div class="call-scrim" id="callScrim" hidden>
+  <div class="call-modal" role="dialog" aria-modal="true" aria-labelledby="callTitle" id="callModal">
+    <div class="call-mhead">
+      <span aria-hidden="true" style="font-size:16px">📞</span>
+      <div class="call-mh-t">
+        <strong id="callTitle">AI 전화 응대 · 시범 통화</strong>
+        <span>콜 플랜 월 19,900원 / 15콜 · 시뮬레이션</span>
+      </div>
+      <button class="cs-close" id="callClose" type="button" aria-label="통화 창 닫기">✕</button>
+    </div>
+    <div class="call-mbody" id="callBody"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1371,7 +1640,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: '판매관리 > 반품관리에서 접수 확인 → 3영업일 내 환불/거절/보류, 배송비 미납이면 환불보류(사유: 반품배송비 청구)',
         damage: '판매관리 > 반품관리에서 교환 접수 → 수거 후 검수 사진 남기고 재발송(귀책은 판매자 부담)',
         hold: '스토어센터 > 정산관리에서 보류 사유 확인 → 매입 증빙 첨부해 1:1 문의(1599-1598)',
-        talk: '톡톡파트너센터에서 상담시간·부재중 메시지 설정, 24시간 내 첫 답장'
+        talk: '톡톡파트너센터에서 상담시간·부재중 메시지 설정, 24시간 내 첫 답장',
+        abuse: '스토어센터 > 1:1 문의(1599-1598)로 분쟁 조정 신청 · 욕설·비방 리뷰는 리뷰 신고',
       },
       notes: {
         return: '반품은 수거 완료 후 3영업일 안에 환불 또는 보류로 처리되고, 배송비가 확인되지 않으면 환불이 잠시 보류됩니다.',
@@ -1402,7 +1672,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: 'WING > 고객관리 > 반품·교환 관리에서 접수 처리, 반품비는 상품 등록 시 입력한 값 적용',
         damage: 'WING > 반품·교환에서 수거 후 검수, 사진 근거로 귀책 판단',
         hold: 'WING > 정산관리에서 보류 사유 확인 → 판매자 귀책이 아니면 온라인 문의로 판매자점수 제외 요청(고객 대화내역 첨부)',
-        talk: 'WING > 고객문의에서 24시간 내 답변, 주말에도 하루 1회 확인'
+        talk: 'WING > 고객문의에서 24시간 내 답변, 주말에도 하루 1회 확인',
+        abuse: 'WING > 온라인 문의로 분쟁 조정 신청 · 상품평은 신고',
       },
       notes: {
         return: '판매자배송 상품은 수령 후 7일 이내 단순변심 반품이 가능하고, 반품비는 상품에 등록된 왕복 배송비 기준으로 차감됩니다.',
@@ -1433,7 +1704,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: '셀러 어드민 > 반품 관리에서 접수 확인, 검수에서 착용 흔적·라벨 제거·구성품 누락 시 거절/회송 처리',
         damage: '수거 상품 검수 사진(개봉 전 박스·문제 부위) 남기고 교환 처리(불량은 판매자 부담)',
         hold: '셀러 어드민 > 정산에서 내역 확인, 이의는 지그재그 파트너 지원 1:1 문의',
-        talk: '앱 채팅·1:1 문의 응대, 반품은 반드시 앱에서 접수하도록 안내'
+        talk: '앱 채팅·1:1 문의 응대, 반품은 반드시 앱에서 접수하도록 안내',
+        abuse: '셀러 어드민 > 1:1 문의로 분쟁 조정 신청 · 후기 신고',
       },
       notes: {
         return: '지그재그 반품은 반드시 앱에서 접수해야 하고, 수거 후 검수에서 착용 흔적·라벨 제거·구성품 누락이 확인되면 반품이 거절되거나 회송될 수 있습니다.',
@@ -1464,7 +1736,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: '어드민 > 반품 관리에서 접수 처리, 단순변심은 구매자·불량/오배송은 판매자 부담',
         damage: '불량 접수 시 사진 요청 → 어드민에서 교환/반품 처리(파트너스는 에이블리 CS가 대행)',
         hold: '어드민 > 정산에서 내역 확인, 파트너스는 월 1회 정산 주기 기준',
-        talk: '에이블리 앱 문의·판매자 채팅 응대, 답변 지연 시 고객센터로 이관될 수 있음'
+        talk: '에이블리 앱 문의·판매자 채팅 응대, 답변 지연 시 고객센터로 이관될 수 있음',
+        abuse: '셀러스 어드민 1:1 문의(파트너스는 에이블리 CS)로 분쟁 조정 · 허위 후기 신고',
       },
       notes: {
         return: '에이블리는 단순변심이면 구매자, 불량·오배송이면 판매자가 반품 비용을 부담하도록 정하고 있습니다.',
@@ -1495,7 +1768,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: '파트너센터 > 주문/반품 관리에서 접수 처리, 반품배송비 설정값(무료배송은 ×2) 확인',
         damage: '배송 직후 박스·개봉·문제 부위 사진 확보, 설치 전 상태 사진으로 귀책 구분',
         hold: '파트너센터 > 정산에서 보류 사유 확인, 설치·파손 분쟁은 사진 증빙으로 이의',
-        talk: '파트너센터 문의·채팅 응대, 설치 기사 방문 전 안내 문자'
+        talk: '파트너센터 문의·채팅 응대, 설치 기사 방문 전 안내 문자',
+        abuse: '파트너센터 > 1:1 문의로 분쟁 조정 신청 · 상품평 신고',
       },
       notes: {
         return: '오늘의집은 상품 수령 후 7일 이내·구매확정 전에 교환·반품을 신청할 수 있고, 무료배송 상품은 반품배송비가 2회 부과될 수 있습니다.',
@@ -1526,7 +1800,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return: '연결된 스토어 판매자센터에서 반품 처리, 톡톡에는 처리 절차와 기한 안내',
         damage: '사진·영상 요청 후 스토어 반품/교환 절차로 연결',
         hold: '정산·가품 이슈는 연결된 스토어 정산/고객센터로 이관, 톡톡에는 진행 상황 안내',
-        talk: '상담시간·부재중 메시지 설정, 24시간 내 첫 답장(응답률·응답시간 노출)'
+        talk: '상담시간·부재중 메시지 설정, 24시간 내 첫 답장(응답률·응답시간 노출)',
+        abuse: '톡톡 상담 기록을 남기고 연결된 스토어 고객센터로 분쟁 조정 신청',
       },
       notes: {
         return: '톡톡은 상담 채널이라 실제 반품·환불은 연결된 스토어(스마트스토어 등) 규정을 따릅니다.',
@@ -1765,9 +2040,10 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return: { id: 'return', name: '단순변심 무료반품 요구', emoji: '📦', desc: '배송비·재판매 손실', tag: '반품' },
     damage: { id: 'damage', name: '파손·오배송 클레임', emoji: '💔', desc: '귀책·증빙 싸움', tag: '클레임' },
     hold: { id: 'hold', name: '정산 보류·가품 의심', emoji: '⚖️', desc: '정산·소명', tag: '분쟁' },
-    talk: { id: 'talk', name: '톡톡 실시간 트집·협박', emoji: '💬', desc: '응답률·선 긋기', tag: '상담' }
+    talk: { id: 'talk', name: '톡톡 실시간 트집·협박', emoji: '💬', desc: '응답률·선 긋기', tag: '상담' },
+    abuse: { id: 'abuse', name: '막무가내·악성 클레임', emoji: '🚨', desc: '욕설·협박·억지', tag: '분쟁' }
   };
-  var SITUATION_ORDER = ['review5', 'review1', 'ask', 'return', 'damage', 'hold', 'talk'];
+  var SITUATION_ORDER = ['review5', 'review1', 'ask', 'return', 'damage', 'hold', 'talk', 'abuse'];
 
   var TONES = {
     warm: {
@@ -1846,7 +2122,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'return', t: '영양제 한 알만 먹어봤는데 저한테 안 맞아서 환불할게요.', c: 'food' },
       { s: 'review1', t: '화장품 쓴 다음날 얼굴이 빨개졌어요. 별점 1점.', c: 'beauty' },
       { s: 'review5', t: '배송도 빠르고 포장도 꼼꼼해요. 맨투맨 핏도 예쁘고 재구매할게요!', c: 'fashion' },
-      { s: 'ask', t: '주문한 지 이틀 됐는데 아직 송장이 없어요. 언제 출고되나요?', c: 'living' }
+      { s: 'ask', t: '주문한 지 이틀 됐는데 아직 송장이 없어요. 언제 출고되나요?', c: 'living' },
+      { s: 'abuse', t: '환불 안 해주면 소비자원 신고하고 커뮤니티에 다 올릴 거예요. 책임자 나오라고 하세요. 합의금도 준비해 두세요.' }
     ],
     coupang: [
       { s: 'review1', t: '로켓배송인 줄 알았는데 일반배송이네요. 기다리다 지쳐서 1점 드립니다.' },
@@ -1858,7 +2135,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'damage', t: '노트북 전원이 안 켜집니다. 초기 불량 같아요.', c: 'digital' },
       { s: 'return', t: '옷 택 떼고 한 번 입어봤는데 반품되나요?', c: 'fashion' },
       { s: 'review5', t: '무선 이어폰 음질도 좋고 배송도 빨라요. 가격 대비 만족합니다!', c: 'digital' },
-      { s: 'ask', t: '이 상품 재고 있나요? 다음 주에 선물할 건데 언제 받을 수 있을까요?', c: 'digital' }
+      { s: 'ask', t: '이 상품 재고 있나요? 다음 주에 선물할 건데 언제 받을 수 있을까요?', c: 'digital' },
+      { s: 'abuse', t: '답변 늦으면 소비자원 신고하고 언론사에 제보할 거예요. 정신적 피해 보상으로 50만 원 요구합니다.' }
     ],
     zigzag: [
       { s: 'return', t: '한 번 입어봤는데 핏이 별로예요. 반품할게요. 세탁은 안 했어요.' },
@@ -1870,7 +2148,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'return', t: '데님 첫 세탁했더니 물이 빠져서 불량 아닌가요?', c: 'denim' },
       { s: 'return', t: '신발 실내에서 신어봤는데 발이 아파서 반품할게요.', c: 'shoes' },
       { s: 'review5', t: '핏이 딱 좋고 색감도 화면이랑 똑같아요. 재구매 의사 있어요!', c: 'knit' },
-      { s: 'ask', t: '160인데 총장이 얼마나 되나요? 실측표보다 크게 나왔다는 후기가 있어서요.', c: 'knit' }
+      { s: 'ask', t: '160인데 총장이 얼마나 되나요? 실측표보다 크게 나왔다는 후기가 있어서요.', c: 'knit' },
+      { s: 'abuse', t: '리뷰 테러하고 커뮤니티에 박제할 거예요. 환불이랑 합의금 30만 원 둘 다 준비하세요.' }
     ],
     ably: [
       { s: 'return', t: '니트에서 털이 엄청 나요. 불량이니 무료 반품해주세요.' },
@@ -1882,7 +2161,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'return', t: '울 니트인데 잡사가 많고 보풀이 올라와요. 불량이죠?', c: 'knit' },
       { s: 'review1', t: '화이트 니트인데 목선에 화장품이 묻어 왔어요.', c: 'white' },
       { s: 'review5', t: '가성비 좋아요. 소재도 부드럽고 배송도 빨랐어요. 잘 입을게요!', c: 'fashion' },
-      { s: 'ask', t: '이거 교환하려면 어떻게 해야 하나요? 사이즈가 조금 작게 나온 것 같아요.', c: 'fashion' }
+      { s: 'ask', t: '이거 교환하려면 어떻게 해야 하나요? 사이즈가 조금 작게 나온 것 같아요.', c: 'fashion' },
+      { s: 'abuse', t: '에이블리 고객센터에 계속 신고할 테니 알아서 하세요. 사과문 공개하고 위자료 주세요.' }
     ],
     ohou: [
       { s: 'return', t: '조립 다 했는데 방 색이랑 안 맞아서 반품할게요.' },
@@ -1894,7 +2174,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'return', t: '이불 세탁했더니 보풀이 생겼어요. 반품 가능한가요?', c: 'bedding' },
       { s: 'damage', t: '조명 설치했는데 불이 안 들어옵니다. 교환해주세요.', c: 'lighting' },
       { s: 'review5', t: '조립도 쉽고 마감도 깔끔해요. 방 분위기가 확 살았습니다. 만족해요!', c: 'furniture' },
-      { s: 'ask', t: '설치 기사님이 조립까지 해주시나요? 조립 서비스가 포함인지 궁금해요.', c: 'furniture' }
+      { s: 'ask', t: '설치 기사님이 조립까지 해주시나요? 조립 서비스가 포함인지 궁금해요.', c: 'furniture' },
+      { s: 'abuse', t: '설치 기사 잘못인데 배로 물어내야죠. 고소할 테니 연락처랑 합의금 내놓으세요.' }
     ],
     talktalk: [
       { s: 'talk', t: '지금 톡톡 보고 있으면 바로 답 주세요. 안 되면 별점 1점이요.' },
@@ -1905,7 +2186,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       { s: 'hold', t: '환불 안 해주면 소비자원 신고하고 리뷰 테러할게요.' },
       { s: 'hold', t: '화장품 트러블인데 마켓에서 환불 거절당했어요.', c: 'beauty' },
       { s: 'review5', t: '문의 답장도 빨랐고 상품도 만족스러워요. 다음에 또 살게요!', c: 'beauty' },
-      { s: 'ask', t: '어제 주문했는데 오늘 출고 가능할까요? 급하게 필요해서요.', c: 'beauty' }
+      { s: 'ask', t: '어제 주문했는데 오늘 출고 가능할까요? 급하게 필요해서요.', c: 'beauty' },
+      { s: 'abuse', t: '지금 당장 환불 안 하면 커뮤니티에 캡처 올려서 박제할 거예요. 소비자원에도 고소장 접수합니다.' }
     ]
   };
 
@@ -1933,7 +2215,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return: ['worn', 'tag', 'size', 'free', 'comp', 'partial', 'delay'],
     damage: ['damage', 'worn', 'wrong', 'photo', 'urgent', 'comp', 'delay'],
     hold: ['counterfeit', 'settle', 'threat', 'comp', 'delay'],
-    talk: ['threat', 'comp', 'urgent', 'delay', 'damage', 'free']
+    talk: ['threat', 'comp', 'urgent', 'delay', 'damage', 'free'],
+    abuse: ['threat', 'comp', 'urgent', 'damage', 'free']
   };
 
   var CUE_COPY = {
@@ -2412,7 +2695,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return best;
   }
 
-  function analyze(text) {
+  function analyze(text, situation) {
     var cues = [], stars = null, demand = 0;
     var m = text.match(/([1-5])\s*점/);
     if (m) stars = parseInt(m[1], 10);
@@ -2426,8 +2709,9 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     });
 
     if (/(보상|배상|위자료|현금|입금|돈|만\s*원)/.test(text)) demand = detectAmount(text);
-    var needsPhoto = state.situation === 'damage' ||
-      (state.situation === 'review1' && (cues.indexOf('damage') >= 0 || cues.indexOf('worn') >= 0));
+    var sit = situation || state.situation;
+    var needsPhoto = sit === 'damage' ||
+      (sit === 'review1' && (cues.indexOf('damage') >= 0 || cues.indexOf('worn') >= 0));
     if (needsPhoto && cues.indexOf('photo') === -1) cues.push('noPhoto');
     return { cues: cues, stars: stars, demand: demand };
   }
@@ -2492,6 +2776,19 @@ body.cs-lock,body.onb-lock{overflow:hidden}
   }
 
   /* =========================================================
+     3-2. 막무가내·악성 클레임 감지
+     욕설·보복성 협박(소비자원·고소·언론·커뮤니티 폭로)·근거 없는 금액 요구가
+     함께 보이면 '악성 클레임'으로 분류하고, 정중한 사과 대신 선을 긋는다.
+     ========================================================= */
+  var ABUSE_RE = /(씨발|시발|좆|병신|지랄|개새|미친\s*(새끼|놈|년)|꺼져|닥쳐|죽여|죽일|죽어버|칼\s*들|가만두지|찾아가서|소비자원|고소|고발|소송|언론사|기자에게|방송에|공정위|금감원|테러|폭로|박제|깔아뭉|커뮤니티(에|에서)|카페에\s*올|맘카페|올릴\s*(거|게)|위자료|합의금|배로\s*(물|갚)|몇\s*배|정신적\s*피해|사과문\s*공개)/;
+
+  function abuseOf(text, situation) {
+    if (!text) return false;
+    if (situation === 'review5' || situation === 'ask') return false;
+    return ABUSE_RE.test(String(text));
+  }
+
+  /* =========================================================
      4. loss estimate
      ========================================================= */
   function estimate(c) {
@@ -2517,6 +2814,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       if (c.demand) add('추가 보상 요구', c.demand);
     } else if (c.situation === 'talk') {
       if (c.demand) add('부당 보상 요구', c.demand);
+    } else if (c.situation === 'abuse') {
+      if (c.demand) add('근거 없는 금액 요구(위자료·합의금)', c.demand);
     } else if (c.situation === 'review1') {
       if (c.demand) add('근거 없는 보상 요구', c.demand);
     }
@@ -2549,7 +2848,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return: ['free'],
     damage: ['damage', 'wrong'],
     hold: ['settle', 'counterfeit'],
-    talk: []
+    talk: [],
+    abuse: ['threat', 'comp', 'free', 'urgent', 'damage']
   };
 
   function cueLines(c, which) {
@@ -2897,8 +3197,58 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return p.join(' ');
   }
 
+  /* 막무가내·악성 클레임 — 감정적 사과 없이 기준과 절차만 세운다 */
+  function buildAbuseA(c) {
+    var P = PLATFORMS[c.platform];
+    var store = c.st.store || '저희 스토어';
+    var p = [];
+    p.push(pick([
+      '안녕하세요, ' + store + '입니다. 보내주신 내용은 확인했습니다.',
+      store + '입니다. 남겨주신 문의는 접수해서 확인했습니다.',
+      '안녕하세요, ' + store + ' 고객지원입니다. 문의 내용 확인했습니다.'
+    ], 'ab-greet'));
+    p.push(pick([
+      '다만 욕설·협박성 표현과 근거 없는 금액 요구는 저희가 개별 협의로 해결해 드릴 수 있는 범위를 벗어납니다.',
+      '말씀 중 욕설과 보복성 표현, 근거 없는 보상 요구는 응대 범위를 넘어서 개별 협의로 진행하기 어렵습니다.',
+      '다만 협박성 표현과 규정에 없는 금액 요구는 저희가 응대할 수 있는 범위 밖입니다.'
+    ], 'ab-l1'));
+    var oref = orderRef(c);
+    if (oref) p.push(oref);
+    p.push(pick([
+      '반품·교환·환불은 전자상거래법 제17조·제18조와 ' + P.short + ' 규정 범위 안에서 처리하며, 그 범위의 요청은 지금 바로 접수해 드리겠습니다.',
+      '청약철회·환불은 전자상거래법 제17조·제18조와 ' + P.short + ' 규정에 따라 처리합니다. 규정 안의 교환·반품은 바로 접수해 드릴 수 있습니다.',
+      '환불·교환은 전자상거래법과 ' + P.short + ' 규정에 정한 범위대로 처리하며, 가능한 요청은 즉시 접수하겠습니다.'
+    ], 'ab-l2'));
+    p.push(pick([
+      '본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행하겠습니다. 필요하시면 주문번호와 요청 내용을 문자로 정리해 보내주세요.',
+      '이 건은 플랫폼 고객센터 분쟁 조정 절차를 통해서만 진행하겠습니다. 요청 내용을 문자로 남겨주시면 그 기준으로 답변드리겠습니다.',
+      '앞으로의 논의는 플랫폼 고객센터 분쟁 조정 절차로만 진행하겠습니다. 주문번호와 요청 사항을 글로 남겨 주시면 확인해 안내드리겠습니다.'
+    ], 'ab-l3'));
+    p.push(pick(TONES.firm.sign, 'ab-sign'));
+    return p.filter(Boolean).join('\n\n');
+  }
+
+  function buildAbuseB(c) {
+    var P = PLATFORMS[c.platform];
+    var rows = [];
+    var ob = orderRefB(c);
+    if (ob) rows.push(ob);
+    rows.push('근거: 전자상거래법 제17조(청약철회)·제18조(반환 비용·환급) 범위 안에서만 처리');
+    rows.push('범위 밖: 규정에 없는 위자료·합의금·현금 보상 요구는 수용하지 않음');
+    rows.push('기록: 욕설·협박 메시지는 날짜·시간과 함께 캡처해 상담 기록으로 보관');
+    rows.push('신고: 같은 요구가 반복되거나 허위로 게시되면 플랫폼 리뷰·구매자 신고 절차 진행');
+    rows.push('플랫폼: ' + P.citeReview);
+    rows.push('절차: 본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행');
+    var head = pick(B_GREET.firm, 'ab-bgreet')(c.st.store);
+    return head + '\n\n' +
+      pick(['확인된 내용과 처리 기준을 정리했습니다.', '남겨주신 내용에 대한 처리 기준입니다.'], 'ab-bintro') + '\n\n' +
+      rows.map(function (r) { return '· ' + r; }).join('\n') + '\n\n' +
+      pick(B_SIGN.firm, 'ab-bsign');
+  }
+
   function buildA(c) {
     var d = c.depth || depthOf(c);
+    if (c.situation === 'abuse') return buildAbuseA(c);
     if (d === 'short') return buildShortA(c);
     if (d === 'mid') return buildAskA(c);
     var T = TONES[c.tone];
@@ -2989,6 +3339,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
 
   function buildB(c) {
     var d = c.depth || depthOf(c);
+    if (c.situation === 'abuse') return buildAbuseB(c);
     if (d === 'short') return buildShortB(c);
     if (d === 'mid') return buildAskB(c);
     var cat = CATS[c.cat];
@@ -3208,6 +3559,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return '사진 요청 → 귀책 확인 → 교환·부분환불까지 한 번에 안내하고, 회수·재발송 기한을 문자로 남기세요.';
       case 'hold':
         return '정품 증빙과 처리 예정일을 함께 안내하면 재문의가 줄어듭니다. 소명 접수 번호를 꼭 보관하세요.';
+      case 'abuse':
+        return '답장은 한 번만, 그 뒤로는 새로 약속하지 마세요. 욕설·협박은 캡처해 두고 플랫폼 분쟁 조정으로 넘기면 됩니다.';
       default:
         return '첫 답장은 24시간 안에. 협박성 메시지는 삭제하지 말고 캡처해 두세요. 같은 고객의 반복 클레임 이력도 함께 확인합니다.';
     }
@@ -3230,6 +3583,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return '매입처 세금계산서·정품 인증·입출고 기록을 한 폴더로 정리하세요.';
       case 'talk':
         return '상담 전체 대화를 캡처하고, 같은 고객의 이전 클레임 이력과 주문 기록을 확인하세요.';
+      case 'abuse':
+        return '욕설·협박 메시지 전문을 날짜·시간과 함께 캡처하고, 같은 구매자의 이전 클레임·반품 이력을 한 화면에 모아 두세요.';
       default:
         return P.proof;
     }
@@ -3248,6 +3603,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         return '정산·가품 소명은 기한을 넘기면 보류가 길어집니다. 접수 번호와 제출 자료를 남기세요.';
       case 'talk':
         return '24시간 내 첫 답장이 응답률로 고객에게 보입니다. 감정적 대응은 기록으로 남습니다.';
+      case 'abuse':
+        return '감정적으로 맞받으면 그 대화가 그대로 증거로 남습니다. 기준만 한 번 안내하고 분쟁 조정으로 넘기세요.';
       default:
         return P.risk;
     }
@@ -3309,29 +3666,41 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return { steps: steps, est: est, risk: risk, path: P.paths[pathKey], cat: cat };
   }
 
-  function buildAll() {
-    var text = ($('#inquiry').value || '').trim();
-    var a = analyze(text);
-    state.cues = a.cues;
-    state.stars = a.stars;
-    state.demand = a.demand;
-    var order = readOrderInputs();
-    state.order = order;
+  /* src 를 주면 화면 입력값을 건드리지 않고 그 조건으로만 답변을 만든다
+     (실시간 수신함·자동 처리 미리보기에서 사용) */
+  function buildAll(src) {
+    src = src || {};
+    var fromSrc = src.text != null;
+    var text = fromSrc ? String(src.text) : ($('#inquiry').value || '').trim();
+    var baseSit = src.situation || state.situation;
+    var a = analyze(text, baseSit);
+    if (!fromSrc) {
+      state.cues = a.cues;
+      state.stars = a.stars;
+      state.demand = a.demand;
+    }
+    var order = fromSrc ? (src.order || {}) : readOrderInputs();
+    if (!fromSrc) state.order = order;
+    var platform = src.platform || state.platform;
+    var catId = src.cat || getCat().id;
+    var tone = src.tone || state.tone;
     /* 칭찬 리뷰는 짧게, 단순 질문은 중간, 문제는 길게 — 문의를 보고 강약을 정한다 */
-    var praise = praiseOf(text, a.cues, a.stars, state.situation);
-    var sit = state.situation;
+    var praise = praiseOf(text, a.cues, a.stars, baseSit);
+    var sit = baseSit;
     if (praise && sit === 'review1') sit = 'review5';
     else if (sit === 'review5' && !praise) sit = 'review1';
+    /* 욕설·협박·억지 요구는 어떤 유형을 골랐든 악성 클레임으로 다시 분류 */
+    if (sit !== 'review5' && sit !== 'ask' && abuseOf(text, sit)) sit = 'abuse';
     var c = {
-      platform: state.platform,
-      cat: getCat().id,
+      platform: platform,
+      cat: catId,
       situation: sit,
-      tone: state.tone,
+      tone: tone,
       cues: a.cues,
       stars: a.stars,
       demand: a.demand,
       praise: praise,
-      autoKind: sit !== state.situation,
+      autoKind: sit !== baseSit,
       fault: faultOf(text, sit),
       st: getSettings(),
       text: text,
@@ -3494,6 +3863,25 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       };
     }
 
+    if (c.situation === 'abuse') {
+      var Pa = PLATFORMS[c.platform];
+      return {
+        label: '🛑 직접 응대 중단 체크 + 신고 문구 복사',
+        text: '[응대 중단 체크]\n' +
+          '· 직접 답장은 오늘 1회만 · 감정적 대응과 추가 약속 금지\n' +
+          '· 욕설·협박 메시지 캡처 (날짜·시간·주문번호 포함)\n' +
+          '· 금액 요구는 근거와 금액을 문자로 받아 두기\n' +
+          '· 같은 구매자의 반복 클레임 이력 확인\n' +
+          '· 응대는 플랫폼 고객센터 분쟁 조정으로 이관\n\n' +
+          '[플랫폼 신고 문구 · ' + Pa.short + ']\n' +
+          '욕설·협박성 메시지와 근거 없는 금액 요구로 정상 상담이 어려워 (1) 분쟁 조정 신청, (2) 욕설·비방이 포함된 리뷰·게시물 블라인드 처리, (3) 악성 구매자 신고를 함께 요청합니다. 주문번호와 대화 캡처(날짜·시간)를 첨부합니다.\n\n' +
+          '[고객 회신 문구]\n' +
+          '본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행하겠습니다. 규정 범위 안의 교환·반품 요청은 바로 접수해 드리겠습니다.',
+        fee: '규정 밖 요구는 <b>응대 중단</b> · 증거 보관 후 플랫폼 신고',
+        note: '답장은 한 번만, 그 뒤로는 대화를 남기지 말고 캡처만 모으세요.'
+      };
+    }
+
     /* 단순 리뷰 — 복사한 답글을 등록하고 케어 완료로 기록 */
     return {
       label: '',
@@ -3521,6 +3909,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     if (c.cues.indexOf('noPhoto') >= 0) chips.push('<span class="kw star">사진 미첨부</span>');
     if (c.fault === 'seller') chips.push('<span class="kw star">판매자 귀책 · 배송비 0원</span>');
     else if (c.fault === 'unclear') chips.push('<span class="kw star">귀책 미확정 · 검수 후 분기</span>');
+    if (c.situation === 'abuse') chips.push('<span class="kw star">🚨 악성 클레임 · 응대 중단</span>');
     if (c.depth === 'short') chips.push('<span class="kw star">짧은 답글 모드</span>');
     else if (c.depth === 'mid') chips.push('<span class="kw star">핵심만 답변</span>');
     if (c.autoKind) chips.push('<span class="kw">문의 내용 보고 유형 자동 조정</span>');
@@ -3533,7 +3922,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       damage: '판매자 귀책 처리 건입니다. 과도한 현금 보상 요구가 확인되면 지킨 금액이 잡힙니다.',
       return: '반품 배송비·재판매 손실이 확인되지 않았습니다.',
       hold: '보류 금액이 확인되지 않았습니다.',
-      talk: '금전 요구가 확인되지 않았습니다.'
+      talk: '금전 요구가 확인되지 않았습니다.',
+      abuse: '규정 밖 금액 요구는 지급 의무가 없습니다. 응대를 멈추고 증거를 남기세요.'
     };
     var zeroBreak = {
       review5: '현금성 손실 없음 · 짧은 답글로 재구매 연결',
@@ -3542,7 +3932,8 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       damage: '현금성 손실 없음 · 교환·재발송으로 처리',
       return: '현금성 손실 없음',
       hold: '보류 금액 미확인 · 소명 우선',
-      talk: '현금성 손실 없음 · 응답률 보호'
+      talk: '현금성 손실 없음 · 응답률 보호',
+      abuse: '현금성 손실 없음 · 분쟁 조정으로 이관'
     };
     var amountHtml = est.total > 0
       ? '<div class="amount"><div><small>보호한 매출 (현금 기준)</small><b>' + won(est.total) + '<span>원</span></b></div><div class="risknote">대표 상품 단가 ' + won(c.st.unitPrice) + '원' + (c.fault === 'seller' ? ' · 판매자 귀책 건(고객 배송비 부담 0원)' : c.fault === 'unclear' ? ' · 귀책 확정 전(검수 후 배송비 부담 결정)' : ' · 왕복 배송비 ' + won(c.st.returnFee) + '원') + ' 기준 추정</div></div>'
@@ -3565,10 +3956,11 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     lastNext = plan;
     var shortMode = c.depth === 'short';
     var midMode = c.depth === 'mid';
-    var tabALabel = shortMode ? '안 A · 감사 답글' : (midMode ? '안 A · 답변' : '안 A · 달래기');
-    var tabBLabel = shortMode ? '안 B · 한 줄 안내' : (midMode ? '안 B · 정리' : '안 B · 규정');
-    var headA = shortMode ? '안 A · 짧은 감사 답글' : (midMode ? '안 A · 질문 답변' : '안 A · 고객 달래기 &amp; 전환형');
-    var headB = shortMode ? '안 B · 두 줄 안내' : (midMode ? '안 B · 문의 정리' : '안 B · 규정 근거 안내형');
+    var abuseMode = c.situation === 'abuse';
+    var tabALabel = shortMode ? '안 A · 감사 답글' : (midMode ? '안 A · 답변' : (abuseMode ? '안 A · 선 긋기' : '안 A · 달래기'));
+    var tabBLabel = shortMode ? '안 B · 한 줄 안내' : (midMode ? '안 B · 정리' : (abuseMode ? '안 B · 근거' : '안 B · 규정'));
+    var headA = shortMode ? '안 A · 짧은 감사 답글' : (midMode ? '안 A · 질문 답변' : (c.situation === 'abuse' ? '안 A · 선 긋기 답변' : '안 A · 고객 달래기 &amp; 전환형'));
+    var headB = shortMode ? '안 B · 두 줄 안내' : (midMode ? '안 B · 문의 정리' : (c.situation === 'abuse' ? '안 B · 근거 · 처리 절차' : '안 B · 규정 근거 안내형'));
     var subA = shortMode ? '사장님 말투 · 1~2줄' : (midMode ? '2~3문장 · 핵심만' : esc(TONES[c.tone].name) + ' 톤');
     var subB = shortMode ? '주문 정보 + 안내 1줄' : (midMode ? '주문 + 답변 + 다음 단계' : '법령 · ' + esc(P.short) + ' 정책 인용');
 
@@ -3595,6 +3987,13 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         '<div class="grisk">⚠ ' + esc(out.guide.risk) + '</div>' +
         '<div class="gpath"><b>이의제기·확인 경로</b> · ' + esc(out.guide.path) + '</div></div>' +
       '</div>' +
+      (c.situation === 'abuse' ?
+        '<div class="abuse-card"><h5>🛑 직접 응대 중단 체크</h5>' +
+          '<label><input type="checkbox" data-ab="1"> 욕설·협박 메시지를 날짜·시간과 함께 캐처했습니다</label>' +
+          '<label><input type="checkbox" data-ab="2"> 금액 요구는 근거와 금액을 문자로 받아 두었습니다</label>' +
+          '<label><input type="checkbox" data-ab="3"> 이 건은 플랫폼 고객센터 분쟁 조정으로 이관합니다</label>' +
+          '<p style="margin:6px 0 0;font-size:10.5px;color:#a15c07;line-height:1.5">아래 <b>🛑 응대 중단 체크 + 신고 문구 복사</b>를 누르면 체크리스트와 신고 문구가 한 번에 복사됩니다.</p>' +
+        '</div>' : '') +
       '<div class="nextbar">' +
         '<div class="nb-head"><span class="fn" aria-hidden="true">3</span><b>다음 할 일</b><small>' + esc(plan.note) + '</small></div>' +
         '<div class="nb-actions">' +
@@ -4195,10 +4594,10 @@ body.cs-lock,body.onb-lock{overflow:hidden}
      12. 내 업체 등록 · 체험 온보딩 (dapssak.v4.storeProfile)
      ========================================================= */
   var KEY_PROFILE = 'dapssak.v4.storeProfile';
-  var MODE_ORDER = ['auto', 'confirm'];
+  var MODE_ORDER = ['confirm', 'auto'];
   var MODES = {
-    auto: { id: 'auto', name: '완전 자동 등록 ON', short: '완전 자동 ON', desc: '규정 범위 안의 답변은 사장님 확인 없이 바로 등록되고, 케어 기록에 자동으로 누적됩니다.' },
-    confirm: { id: 'confirm', name: '1클릭 확인 후 등록', short: '1클릭 확인', desc: '생성된 답변 A/B를 보고 ‘1클릭 승인’을 누르면 등록됩니다.' }
+    confirm: { id: 'confirm', name: '안전 도우미 모드', short: '안전 도우미', desc: '초안을 보고 1클릭 전송합니다. 모든 건을 사장님이 확인하고 보냅니다.' },
+    auto: { id: 'auto', name: '자동 모드', short: '자동', desc: '일반·긍정 리뷰만 자동 전송하고, 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 확인 대기로 멈춥니다.' }
   };
 
   /* 업체 주력 성향별로 실제 받을 법한 신규 리뷰·문의 1건 */
@@ -4327,8 +4726,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return cases.return;
   }
 
-  var onb = { platforms: [], cat: 'living', mode: 'auto' };
-  var sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+  var onb = { platforms: [], cat: 'living', mode: 'confirm' };
   var sbResetArmed = false;
 
   function readProfile() {
@@ -4349,7 +4747,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
         cs: typeof o.cs === 'string' ? o.cs : '',
         tone: TONES[o.tone] ? o.tone : 'warm',
         policy: typeof o.policy === 'string' ? o.policy : '',
-        mode: o.mode === 'confirm' ? 'confirm' : 'auto',
+        mode: o.mode === 'auto' ? 'auto' : 'confirm',
         simIdx: typeof o.simIdx === 'number' ? o.simIdx : -1,
         ts: o.ts || Date.now()
       };
@@ -4385,89 +4783,149 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     renderPlatforms(); renderCats(); renderSituation(); renderExamples();
   }
 
+  /* =========================================================
+     12-2. 사장님 모드 — 가동 ON 유지 · 안전 도우미/자동 · 실시간 수신함
+     ========================================================= */
+  var KEY_BOSS = 'dapssak.v5.boss';
+  var bossTimer = null;
+
+  function readBoss() {
+    var b = { on: false, mode: 'confirm', queue: [], log: [], seq: 0 };
+    try {
+      var raw = localStorage.getItem(KEY_BOSS);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          b.on = !!o.on;
+          b.mode = o.mode === 'auto' ? 'auto' : 'confirm';
+          b.queue = Array.isArray(o.queue) ? o.queue.slice(0, 12) : [];
+          b.log = Array.isArray(o.log) ? o.log.slice(0, 20) : [];
+          b.seq = typeof o.seq === 'number' ? o.seq : 0;
+        }
+      }
+    } catch (e) { /* 저장소 차단 시 기본값 */ }
+    return b;
+  }
+
+  function writeBoss(b) {
+    try {
+      localStorage.setItem(KEY_BOSS, JSON.stringify({
+        on: !!b.on,
+        mode: b.mode === 'auto' ? 'auto' : 'confirm',
+        queue: (b.queue || []).slice(0, 12),
+        log: (b.log || []).slice(0, 20),
+        seq: b.seq || 0
+      }));
+    } catch (e) {}
+  }
+
+  var boss = readBoss();
+
+  function bossLog(kind, title, extra) {
+    extra = extra || {};
+    boss.log.unshift({ ts: Date.now(), kind: kind, title: title, sit: extra.sit || '', amount: extra.amount || 0 });
+    if (boss.log.length > 20) boss.log.length = 20;
+  }
+
+  function bossModeName() { return (MODES[boss.mode] || MODES.confirm).name; }
+
   function renderStore() {
     var p = readProfile();
-    var card = $('#onbCard'), bar = $('#storeBar'), simCard = $('#simCard'), heroBtn = $('#heroOnbBtn');
+    var card = $('#onbCard'), panel = $('#bossPanel'), inbox = $('#inboxPanel'), heroBtn = $('#heroOnbBtn'), dock = $('#dock');
     if (!p) {
       if (card) card.hidden = false;
-      if (bar) bar.hidden = true;
-      if (simCard) simCard.hidden = true;
+      if (panel) panel.hidden = true;
+      if (inbox) inbox.hidden = true;
+      if (dock) { dock.classList.remove('show'); document.body.classList.remove('dock-on'); }
       if (heroBtn) heroBtn.textContent = '🏪 내 업체 등록';
       return;
     }
     if (card) card.hidden = true;
-    if (bar) bar.hidden = false;
-    if (simCard) simCard.hidden = false;
+    if (panel) panel.hidden = false;
     if (heroBtn) heroBtn.textContent = '🏪 ' + p.store + ' · 업체 설정';
-    var M = MODES[p.mode] || MODES.auto;
-    $('#sbName').textContent = p.store;
-    var mEl = $('#sbMode');
-    mEl.textContent = M.short;
-    mEl.className = 'sb-mode ' + p.mode;
+    var M = MODES[boss.mode] || MODES.confirm;
     var P = PLATFORMS[p.platform] || PLATFORMS.smartstore;
     var C = CATS[p.cat] || CATS.living;
-    $('#sbMeta').textContent = P.short + ' · ' + C.emoji + ' ' + C.name + ' · 왕복 ' + won(p.returnFee) + '원' + (p.cs ? ' · ' + p.cs : '');
-    $('#sbToggle').textContent = p.mode === 'auto' ? '→ 1클릭 확인으로' : '→ 완전 자동으로';
-    $('#sbReset').textContent = sbResetArmed ? '한 번 더 누르면 종료' : '체험 종료';
-    $('#simSub').textContent = p.store + ' · ' + P.short + ' · ' + C.name + ' 기준으로 1건이 도착합니다';
+    $('#bossName').textContent = p.store;
+    $('#bossMeta').textContent = P.short + ' · ' + C.emoji + ' ' + C.name + ' · 왕복 ' + (p.returnFee ? won(p.returnFee) + '원' : '무료') + (p.cs ? ' · ' + p.cs : '');
+    var onEl = $('#bossOn');
+    if (onEl) onEl.checked = !!boss.on;
+    var onL = $('#bossOnL');
+    if (onL) onL.textContent = boss.on ? 'ON' : 'OFF';
+    var st = $('#bossState');
+    if (st) {
+      if (boss.on) {
+        st.className = 'boss-state on';
+        st.innerHTML = '🟢 <b>가동 중</b> (새로고침해도 유지됨) · ' + esc(M.name) + ' · ' +
+          (boss.mode === 'auto' ? '칭찬 리뷰만 자동, 위험 건은 확인 대기' : '모든 초안을 사장님이 확인 후 전송');
+      } else {
+        st.className = 'boss-state';
+        st.innerHTML = '🔴 <b>꺼짐</b> · 켜두면 새로고침·재방문해도 상태가 유지됩니다';
+      }
+    }
+    $$('.bm', panel).forEach(function (b) {
+      var on = b.getAttribute('data-mode') === boss.mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var rs = $('#bossReset');
+    if (rs) rs.textContent = sbResetArmed ? '한 번 더 누르면 종료' : '체험 종료';
+    if (dock) {
+      var mobile = window.matchMedia('(max-width:640px)').matches;
+      dock.classList.toggle('show', mobile && !!boss.on);
+      document.body.classList.toggle('dock-on', mobile && !!boss.on);
+    }
   }
 
-  function renderSim() {
+  function renderInbox() {
     var p = readProfile();
-    var box = $('#simInbox'), badge = $('#simBadge'), btn = $('#simBtn');
-    if (!box) return;
-    if (!p) { box.innerHTML = ''; if (badge) { badge.textContent = '대기'; badge.className = 'sim-badge'; } return; }
-    var M = MODES[p.mode] || MODES.auto;
-    if (sim.phase === 'idle' || !sim.text) {
-      box.innerHTML = '';
-      badge.textContent = '대기';
-      badge.className = 'sim-badge';
-      btn.textContent = '📩 새 리뷰·문의 1건 들어온 척 테스트';
-      btn.disabled = false;
-      return;
+    var panel = $('#inboxPanel');
+    if (!panel) return;
+    if (!p) { panel.hidden = true; return; }
+    panel.hidden = false;
+    var list = $('#inboxList');
+    var cnt = $('#inboxCount');
+    var n = boss.queue.length;
+    cnt.textContent = '확인 대기 ' + n + '건';
+    cnt.className = 'ib-count' + (n ? '' : ' zero');
+    var html = '';
+    boss.log.filter(function (l) { return l.kind === 'auto'; }).slice(0, 2).forEach(function (l) {
+      var S = SITUATIONS[l.sit];
+      html += '<div class="iauto">✅ <b>자동 답글 완료</b> · ' + esc(S ? S.emoji + ' ' + S.name : '일반 리뷰') +
+        ' <span class="t">' + fmtTime(l.ts) + '</span>' + (l.amount ? ' · 지킨 금액 ' + won(l.amount) + '원' : '') + '</div>';
+    });
+    if (!boss.on) {
+      html += '<div class="inbox-empty">가동 스위치를 켜면 새 리뷰·문의가 이 수신함으로 들어옵니다.<br>위 <b>📩 새 문의 즉시 받기</b>로 바로 테스트할 수 있어요.</div>';
+    } else if (!n) {
+      html += '<div class="inbox-empty">새 문의를 기다리는 중입니다 · <b>📩 새 문의 즉시 받기</b>를 누르면 1건이 바로 도착합니다.</div>';
     }
-    var P = PLATFORMS[sim.plat] || PLATFORMS[p.platform] || PLATFORMS.smartstore;
-    var S = SITUATIONS[sim.sit] || SITUATIONS.return;
-    var isReview = sim.sit === 'review1' || sim.sit === 'review5';
-    var html = '<div class="sim-msg"><div class="sim-msg-top"><span class="pmark" style="background:' + P.accent + '">' + P.mark + '</span><b>' + esc(P.short) + ' · ' + (isReview ? '새 리뷰' : '새 문의') + '</b><span class="sim-time">방금 도착</span></div>' +
-      (isReview ? '<div class="sim-stars" aria-label="별점 ' + (sim.sit === 'review5' ? '5' : '1') + '점">' + (sim.sit === 'review5' ? '★★★★★' : '★☆☆☆☆') + '</div>' : '') +
-      '<p>' + esc(sim.text) + '</p></div>';
-
-    if (sim.phase === 'receiving') {
-      html += '<div class="sim-flow recv"><b>수신 중…</b> 접수 직후 자동 분석을 시작합니다.</div>';
-    } else if (sim.phase === 'auto-done') {
-      var rec = sim.recId ? findRec(sim.recId) : null;
-      html += '<div class="sim-flow auto"><b>✅ 규정 범위 내 자동 답변 처리 완료</b> <span style="font-weight:700">(시뮬레이션)</span>' +
-        '<div class="sim-lines">' +
-        '<span>· ' + esc(P.short) + ' 규정 · ' + esc(S.name) + ' 기준으로 <b>안 A(달래기)·안 B(규정 근거)</b>를 만들고 안 A를 등록했습니다.</span>' +
-        '<span>· 사장님이 고른 <b>' + esc(M.name) + '</b> 상태라 확인 없이 처리했고, ' +
-          (sim.sit === 'review5' ? '칭찬 리뷰라 배송비 언급 없이 1~2줄 감사 답글만 등록했습니다.' :
-           sim.sit === 'ask' ? '단순 문의라 2~3문장으로 핵심만 답했습니다.' :
-           faultOf(sim.text, sim.sit) === 'seller' ? '판매자 귀책 건이라 배송비 청구 없이 교환·환불 안내로만 답했습니다.' : '왕복 반품배송비 ' + won(p.returnFee) + '원 선 안에서만 답했습니다.') + '</span>' +
-        '<span>· 케어 기록 자동 누적 +1건' + (rec ? ' · 지킨 금액 ' + won(rec.amount) + '원' : '') + '</span>' +
+    boss.queue.forEach(function (it) {
+      var P = PLATFORMS[it.plat] || PLATFORMS.smartstore;
+      var S = SITUATIONS[it.sit] || SITUATIONS.return;
+      html += '<div class="iq" data-q="' + esc(it.id) + '">' +
+        '<div class="iq-top"><span class="pmark" style="background:' + P.accent + '">' + P.mark + '</span>' +
+        esc(P.short) + ' · ' + esc(S.emoji + ' ' + S.name) + '<span class="t">' + fmtTime(it.ts) + '</span></div>' +
+        '<p class="iq-txt">' + esc(it.text) + '</p>' +
+        '<div class="iq-draft">' + esc(it.A) + '</div>' +
+        '<div class="iq-act">' +
+          '<button class="btn btn-success" type="button" data-qact="approve">✅ 1클릭 승인 전송</button>' +
+          '<button class="mini" type="button" data-qact="rewrite">✏️ 수정</button>' +
+          '<button class="mini" type="button" data-qact="copy">📋 복사</button>' +
         '</div></div>';
-      badge.textContent = '자동 등록 완료';
-      badge.className = 'sim-badge done';
-    } else if (sim.phase === 'pending') {
-      var recP = sim.recId ? findRec(sim.recId) : null;
-      html += '<div class="sim-flow wait"><b>⏳ 사장님 확인 대기 1건</b>' +
-        '<div class="sim-lines">' +
-        '<span>· ' + esc(P.short) + ' · ' + esc(S.name) + ' 기준으로 <b>답변 A/B와 셀러 행동 가이드</b>를 만들었습니다.</span>' +
-        '<span>· 1클릭 확인 모드라 자동 등록하지 않고 대기 중입니다.' + (recP ? (recP.amount > 0 ? ' 예상 지킨 금액 ' + won(recP.amount) + '원.' : ' 이 건은 현금이 아니라 평점·노출이 걸린 건입니다.') : '') + '</span>' +
-        '</div><div class="sim-approve"><button class="btn btn-success" type="button" id="simApprove">✅ 1클릭 승인 등록</button><button class="mini" type="button" id="simAdjust">답변 다시 보기</button></div></div>';
-      badge.textContent = '확인 대기';
-      badge.className = 'sim-badge wait';
-    } else if (sim.phase === 'confirmed') {
-      var recC = sim.recId ? findRec(sim.recId) : null;
-      html += '<div class="sim-flow auto"><b>✅ 1클릭 승인 등록 완료</b><div class="sim-lines">' +
-        '<span>· 안 A를 ' + esc(P.short) + ' 판매자센터에 등록한 것으로 처리했습니다(시뮬레이션).</span>' +
-        '<span>· 케어 기록 +1건' + (recC ? ' · 지킨 금액 ' + won(recC.amount) + '원' : '') + '</span></div></div>';
-      badge.textContent = '등록 완료';
-      badge.className = 'sim-badge done';
+    });
+    list.innerHTML = html;
+    var logEl = $('#inboxLog');
+    var logs = boss.log.slice(0, 6);
+    if (!logs.length) {
+      logEl.hidden = true;
+    } else {
+      logEl.hidden = false;
+      logEl.innerHTML = '<h5>처리 로그 · 새로고침해도 남습니다</h5><ul>' + logs.map(function (l) {
+        var icon = l.kind === 'auto' ? '✅' : l.kind === 'approved' ? '📤' : l.kind === 'wait' ? '⏳' : l.kind === 'on' ? '🟢' : '🔴';
+        var S = SITUATIONS[l.sit];
+        return '<li><span>' + fmtTime(l.ts) + '</span>' + icon + ' ' + esc(l.title) + (S ? ' · ' + esc(S.name) : '') + '</li>';
+      }).join('') + '</ul>';
     }
-    box.innerHTML = html;
-    btn.textContent = '📩 다음 리뷰·문의 1건 테스트';
-    btn.disabled = sim.phase === 'receiving';
   }
 
   function findRec(id) {
@@ -4487,76 +4945,132 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     return true;
   }
 
-  function runSim() {
+  /* 수신함에서 처리한 건을 케어 기록에 쌓는다 (데모 입력값은 건드리지 않음) */
+  function pushRecordFromItem(item) {
+    var recs = readRecords();
+    var id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    recs.unshift({
+      id: id, ts: Date.now(), platform: item.plat, cat: item.cat, situation: item.sit,
+      tone: item.tone || 'warm', snippet: String(item.text || '').replace(/\s+/g, ' ').slice(0, 160),
+      amount: item.amount || 0, defended: true, order: item.order || null,
+      a: item.A, b: item.B, auto: !!item.auto
+    });
+    writeRecords(recs);
+    renderRecords();
+    return id;
+  }
+
+  function liveCase(p, sit) {
+    var meta = ORDER_META[p.cat] || ORDER_META.living;
+    if (sit === 'review5' || sit === 'ask') return simFallback(p.cat, sit);
+    if (sit === 'abuse') {
+      return '환불 안 해주면 소비자원 신고하고 커뮤니티에 다 올릴 거예요. ' + meta.item + ' 책임자 나오라고 하세요. 합의금도 준비해 두세요.';
+    }
+    var cases = SIM_CASES[p.cat] || SIM_CASES.living;
+    return cases[sit] || simFallback(p.cat, sit);
+  }
+
+  /* 새 리뷰·문의 1건 수신 → 모드에 따라 자동 처리 또는 확인 대기 */
+  function bossFetchOne(silent) {
     var p = readProfile();
     if (!p) { openOnb(); return; }
-    if (sim.phase === 'receiving') return;
-    sim.idx = (sim.idx + 1) % SIM_SITUATIONS.length;
-    var sit = SIM_SITUATIONS[sim.idx];
-    var cases = SIM_CASES[p.cat] || SIM_CASES.living;
-    var text = cases[sit] || simFallback(p.cat, sit);
+    if (!boss.on) { if (!silent) toast('먼저 위 가동 스위치를 켜 주세요 · 켜두면 새로고침해도 유지됩니다'); return; }
+    var order = ['review5', 'abuse', 'return', 'ask', 'damage', 'talk'];
+    var sit0 = order[boss.seq % order.length];
+    boss.seq = (boss.seq + 1) % 600;
+    var text = liveCase(p, sit0);
     var plat = platformForCat(p.cat, p.platforms);
-    // 체험기 조건을 등록한 업체에 맞춤
-    state.platform = plat;
-    state.cat = p.cat;
-    state.catManual = true;
-    state.situation = sit;
-    state.tone = p.tone;
-    $('#inquiry').value = text;
-    $('#counter').textContent = text.length + ' / 700';
-    setOrder(orderSample(text, p.cat), { noRefresh: true });
-    state.orderAuto = true;
-    renderPlatforms(); renderCats(); renderSituation(); renderExamples();
-    sim.text = text; sim.plat = plat; sim.sit = sit; sim.recId = null; sim.phase = 'receiving';
-    renderSim();
-    var lab = document.getElementById('lab');
-    if (lab && window.innerWidth < 1000) lab.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () {
-      if (sim.phase !== 'receiving') return;
-      generate();
-      setTimeout(simAfterGenerate, 1450);
-    }, 650);
-  }
-
-  function simAfterGenerate() {
-    if (sim.phase !== 'receiving') return;
-    var p = readProfile();
-    if (!p) return;
-    if (!state.current) { sim.phase = 'idle'; renderSim(); return; }
-    sim.recId = state.current;
-    if (p.mode === 'auto') {
-      setDefended(sim.recId);
-      sim.phase = 'auto-done';
-      renderSim();
-      toast('완전 자동 등록 ON · 규정 범위 안에서 답변 등록 완료 (시뮬레이션)');
+    var ord = orderSample(text, p.cat);
+    var out = buildAll({ text: text, situation: sit0, platform: plat, cat: p.cat, tone: p.tone, order: ord });
+    var fin = out.ctx.situation;
+    var risky = fin !== 'review5' && fin !== 'ask';
+    var item = {
+      id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      ts: Date.now(), plat: plat, cat: p.cat, sit: fin, tone: p.tone,
+      text: text, order: ord, A: out.A, B: out.B, amount: out.guide.est.total || 0
+    };
+    if (boss.mode === 'auto' && !risky) {
+      item.auto = true;
+      pushRecordFromItem(item);
+      bossLog('auto', '자동 답글 완료 · ' + PLATFORMS[plat].short, { sit: fin, amount: item.amount });
+      if (!silent) toast('⚡ 자동 모드 · 칭찬 리뷰라 확인 없이 답글을 등록했습니다');
     } else {
-      sim.phase = 'pending';
-      renderSim();
-      toast('1클릭 확인 모드 · 사장님 확인 대기 1건이 쌓였어요');
+      boss.queue.unshift(item);
+      boss.queue = boss.queue.slice(0, 12);
+      bossLog('wait', '사장님 확인 대기', { sit: fin, amount: item.amount });
+      if (!silent) toast(risky ? '⚠️ 위험 신호가 있어 자동 전송을 멈췄습니다 · 확인 대기 1건' : '🛡 안전 도우미 모드 · 초안이 확인 대기에 쌓였습니다');
     }
-  }
-
-  function simApprove() {
-    var p = readProfile();
-    if (!p || !sim.recId) return;
-    setDefended(sim.recId);
-    sim.phase = 'confirmed';
-    renderSim();
-    toast('✅ 1클릭 승인 등록 완료 · 케어 기록에 반영');
-  }
-
-  function toggleMode() {
-    var p = readProfile();
-    if (!p) return;
-    p.mode = p.mode === 'auto' ? 'confirm' : 'auto';
-    writeProfile(p);
+    writeBoss(boss);
     renderStore();
-    renderSim();
-    toast('자동 응답 모드 변경 · ' + MODES[p.mode].name);
+    renderInbox();
+  }
+
+  function bossApprove(id) {
+    var i = -1;
+    for (var k = 0; k < boss.queue.length; k++) { if (boss.queue[k].id === id) { i = k; break; } }
+    if (i < 0) return;
+    var item = boss.queue.splice(i, 1)[0];
+    pushRecordFromItem(item);
+    bossLog('approved', '1클릭 승인 전송 완료 · ' + (PLATFORMS[item.plat] ? PLATFORMS[item.plat].short : ''), { sit: item.sit, amount: item.amount });
+    writeBoss(boss);
+    renderStore();
+    renderInbox();
+    toast('✅ 1클릭 승인 전송 완료 · 케어 기록에 반영');
+  }
+
+  function bossRewrite(id) {
+    var item = null;
+    for (var k = 0; k < boss.queue.length; k++) { if (boss.queue[k].id === id) { item = boss.queue[k]; break; } }
+    var p = readProfile();
+    if (!item || !p) return;
+    state.seed = (state.seed + 1) % 97;
+    pickBags = {};
+    var out = buildAll({ text: item.text, situation: item.sit, platform: item.plat, cat: item.cat, tone: item.tone, order: item.order });
+    item.A = out.A;
+    item.B = out.B;
+    item.amount = out.guide.est.total || 0;
+    writeBoss(boss);
+    renderInbox();
+    toast('✏️ 초안을 다시 썼어요 · 마음에 들 때까지 수정할 수 있습니다');
+  }
+
+  function setBossOn(on) {
+    boss.on = !!on;
+    bossLog(boss.on ? 'on' : 'off', boss.on ? '가동 시작 · 새 리뷰·문의 수신' : '가동 중지');
+    writeBoss(boss);
+    renderStore();
+    renderInbox();
+    if (boss.on) startBossTimer(); else stopBossTimer();
+    toast(boss.on ? '🟢 가동 중 · 새로고침해도 유지됩니다' : '🔴 가동을 멈췄습니다 · 처리 로그는 남아 있어요');
+  }
+
+  function setBossMode(m) {
+    boss.mode = m === 'auto' ? 'auto' : 'confirm';
+    var p = readProfile();
+    if (p) { p.mode = boss.mode; writeProfile(p); }
+    writeBoss(boss);
+    renderStore();
+    renderInbox();
+    toast(boss.mode === 'auto'
+      ? '⚡ 자동 모드 · 일반 칭찬만 자동, 위험 건은 확인 대기'
+      : '🛡 안전 도우미 모드 · 초안 보고 1클릭 전송');
+  }
+
+  function startBossTimer() {
+    if (bossTimer) return;
+    bossTimer = setInterval(function () {
+      if (!boss.on) { stopBossTimer(); return; }
+      if (document.visibilityState !== 'visible') return;
+      if (boss.queue.length >= 6) return;
+      bossFetchOne(true);
+    }, 30000);
+  }
+  function stopBossTimer() {
+    if (bossTimer) { clearInterval(bossTimer); bossTimer = null; }
   }
 
   function clearProfile() {
-    var btn = $('#sbReset');
+    var btn = $('#bossReset');
     if (!sbResetArmed) {
       sbResetArmed = true;
       if (btn) btn.textContent = '한 번 더 누르면 종료';
@@ -4568,10 +5082,12 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     }
     sbResetArmed = false;
     try { localStorage.removeItem(KEY_PROFILE); } catch (e) {}
-    sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+    boss = { on: false, mode: 'confirm', queue: [], log: [], seq: 0 };
+    writeBoss(boss);
+    stopBossTimer();
     renderStore();
-    renderSim();
-    toast('업체 체험 등록을 해제했어요 · 케어 기록은 그대로 남습니다');
+    renderInbox();
+    toast('업체 체험 등록을 해제했어요 · 수신함을 비웠고 케어 기록은 그대로 남습니다');
   }
 
   function syncProfileFromSettings() {
@@ -4591,7 +5107,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     var s = getSettings();
     onb.platforms = p ? p.platforms.slice() : [state.platform];
     onb.cat = p ? p.cat : state.cat;
-    onb.mode = p ? p.mode : 'auto';
+    onb.mode = p ? p.mode : 'confirm';
     $('#onbStore').value = p ? p.store : (s.store && s.store !== '우리 스토어' && s.store !== '달빛스토어' ? s.store : '');
     $('#onbFee').value = p ? p.returnFee : s.returnFee;
     $('#onbCs').value = p ? p.cs : (s.cs && s.cs !== '서울 성동구 성수이로 00 · 010-0000-0000' ? s.cs : '');
@@ -4660,12 +5176,18 @@ body.cs-lock,body.onb-lock{overflow:hidden}
       simIdx: -1
     };
     writeProfile(p);
-    sim = { idx: -1, phase: 'idle', text: '', plat: '', sit: '', recId: null };
+    boss.mode = p.mode;
+    boss.on = true;
+    boss.queue = [];
+    boss.seq = 0;
+    bossLog('on', '가동 시작 · ' + store + ' 등록', {});
+    writeBoss(boss);
     applyProfile(p);
     renderStore();
-    renderSim();
+    renderInbox();
+    startBossTimer();
     closeOnb();
-    toast('🏪 ' + store + ' 등록 완료 · ' + MODES[p.mode].short + '로 체험을 시작합니다');
+    toast('🏪 ' + store + ' 등록 완료 · ' + MODES[p.mode].short + ' + 가동 ON');
     var lab = document.getElementById('lab');
     if (lab) setTimeout(function () { lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   }
@@ -4699,28 +5221,321 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     $('#onbClose').addEventListener('click', closeOnb);
     $('#onbCancel').addEventListener('click', closeOnb);
     $('#onbScrim').addEventListener('click', function (e) { if (e.target === this) closeOnb(); });
-    ['onbStart', 'heroOnbBtn', 'sbEdit', 'navStore'].forEach(function (id) {
+    ['onbStart', 'heroOnbBtn', 'bossEdit', 'navStore'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('click', openOnb);
     });
-    $('#sbToggle').addEventListener('click', toggleMode);
-    $('#sbReset').addEventListener('click', clearProfile);
-    $('#simBtn').addEventListener('click', runSim);
-    $('#simInbox').addEventListener('click', function (e) {
-      if (e.target.closest('#simApprove')) { simApprove(); return; }
-      if (e.target.closest('#simAdjust')) {
-        var out = $('#outResult');
-        if (out && !out.hidden) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else toast('답변을 먼저 생성해 주세요');
+    var bossOnEl = $('#bossOn');
+    if (bossOnEl) bossOnEl.addEventListener('change', function () { setBossOn(this.checked); });
+    var modesEl = $('#bossPanel');
+    if (modesEl) modesEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]');
+      if (b) setBossMode(b.getAttribute('data-mode'));
+    });
+    $('#bossFetch').addEventListener('click', function () { bossFetchOne(false); });
+    $('#bossReset').addEventListener('click', clearProfile);
+    $('#inboxList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qact]');
+      var card = e.target.closest('[data-q]');
+      if (!b || !card) return;
+      var id = card.getAttribute('data-q');
+      var act = b.getAttribute('data-qact');
+      if (act === 'approve') bossApprove(id);
+      else if (act === 'rewrite') bossRewrite(id);
+      else if (act === 'copy') {
+        var it = null;
+        for (var k = 0; k < boss.queue.length; k++) { if (boss.queue[k].id === id) { it = boss.queue[k]; break; } }
+        if (it) copyText(it.A, b, null);
       }
     });
+    var dockFetch = $('#dockFetch'), dockApprove = $('#dockApprove');
+    if (dockFetch) dockFetch.addEventListener('click', function () { bossFetchOne(false); });
+    if (dockApprove) dockApprove.addEventListener('click', function () {
+      var panel = $('#inboxPanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!boss.queue.length) toast(boss.on ? '확인 대기 중인 건이 없어요' : '가동 스위치를 먼저 켜 주세요');
+    });
+    window.addEventListener('resize', function () { renderStore(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('#onbScrim').hidden) closeOnb();
     });
     var p = readProfile();
-    if (p) { applyProfile(p); }
+    if (p) {
+      applyProfile(p);
+      /* 처음 이 버전으로 들어온 기존 업체는 가동 ON 상태로 이어서 체험 */
+      if (!localStorage.getItem(KEY_BOSS)) {
+        boss = { on: true, mode: p.mode, queue: [], log: [], seq: 0 };
+        bossLog('on', '가동 시작 · ' + p.store, {});
+        writeBoss(boss);
+      } else if (boss.mode !== p.mode) {
+        p.mode = boss.mode;
+        writeProfile(p);
+      }
+      if (boss.on) startBossTimer();
+    }
     renderStore();
-    renderSim();
+    renderInbox();
+  }
+
+  /* =========================================================
+     13. AI 전화 CS — 시범 통화 (브라우저 한국어 음성 + 실시간 자막)
+     ========================================================= */
+  var call = { open: false, scen: '', i: 0, t0: 0, tick: null, step: null, muted: false, ended: false };
+
+  function callScen() {
+    var fee = won(getSettings().returnFee);
+    return {
+      damage: {
+        emoji: '💔', name: '파손·오배송 항의',
+        desc: '깨져서 왔는데 교환 요구 · 사진 확인 후 0원 교환',
+        lines: [
+          ['c', '여보세요? 주문한 니트가 박스가 찌그러진 채로 왔고 목 부분에 구멍이 나 있어요. 이거 교환해 주셔야겠는데요.'],
+          ['a', '네, 고객님. 불편 드린 점 확인했습니다. 주문번호와 문제 부위 사진을 문자로 보내주시면 바로 접수해 드리겠습니다.'],
+          ['c', '사진은 방금 찍어뒀어요. 근데 교환하면 배송비는 누가 내요?'],
+          ['a', '파손은 저희 쪽 귀책이라 회수·교환 배송비는 전액 저희가 부담합니다. 고객님 추가 비용은 0원입니다.'],
+          ['c', '그럼 교환으로 해주세요. 수거는 언제 와요?'],
+          ['a', '오늘 오후에 수거 접수하고 기사님이 1~3영업일 안에 방문합니다. 새 상품은 검수 후 1~2영업일 안에 발송됩니다.'],
+          ['c', '네, 그렇게 해주세요. 감사합니다.'],
+          ['a', '접수 번호는 문자로 보내드리겠습니다. 전화 주셔서 감사합니다.']
+        ],
+        report: {
+          meta: ['파손·오배송', '판매자 귀책'],
+          rows: [
+            ['고객 요청', '파손된 상품 교환 · 배송비 부담 여부 확인'],
+            ['귀책 판정', '판매자 귀책(파손) — 사진 확인 후 확정 · 고객 배송비 0원'],
+            ['처리 결과', '교환 접수 · 수거 1~3영업일 · 재발송 1~2영업일 · 추가 비용 0원'],
+            ['다음 할 일', '사진 확인 → 회수 → 검수 후 재발송, 단계마다 문자 안내']
+          ],
+          sum: '파손으로 확인되어 교환 접수했습니다. 회수·교환 배송비는 전액 판매자 부담이라 고객님 추가 비용은 없습니다.'
+        }
+      },
+      return: {
+        emoji: '📦', name: '단순변심 무료반품 억지',
+        desc: '택 제거·착용 후 무료 반품 요구 · 기준 안내와 부분환불',
+        lines: [
+          ['c', '한 번 입어봤는데 핏이 별로예요. 무료 반품 된다고 해서 그냥 반품할게요.'],
+          ['a', '확인했습니다. 수령 후 7일 이내면 단순변심 반품이 가능합니다. 다만 왕복 배송비 ' + fee + '원은 고객님 부담입니다.'],
+          ['c', '택은 뗐고 한 번 입어봤는데 무료로 해줘야죠. 다른 데는 다 무료던데요.'],
+          ['a', '착용 흔적이 있으면 재판매가 어려워 단순변심 반품이 제한될 수 있습니다. 대신 부분환불이나 교환으로 조정해 드릴 수 있습니다.'],
+          ['c', '그럼 부분환불은 얼마나 돼요?'],
+          ['a', '검수 후 상태에 따라 결제금액의 30%까지 부분환불로 안내드립니다. 상태 사진 한 장만 보내주시면 바로 확인해 드리겠습니다.'],
+          ['c', '알겠어요. 사진 보내볼게요.'],
+          ['a', '확인 후 문자로 정리해 보내드리겠습니다. 감사합니다.']
+        ],
+        report: {
+          meta: ['단순변심 반품', '구매자 귀책'],
+          rows: [
+            ['고객 요청', '착용·택 제거 상태에서 무료 반품 요구'],
+            ['귀책 판정', '구매자 귀책(단순변심·착용 흔적) · 택 제거로 재판매 제한 가능'],
+            ['처리 결과', '부분환불(최대 30%) 또는 교환 안내 · 단순변심 반품 시 왕복 ' + fee + '원 구매자 부담'],
+            ['다음 할 일', '상태 사진 확인 → 부분환불/교환 확정 후 문자 발송']
+          ],
+          sum: '무료 반품은 규정상 어렵고, 착용 흔적이 있어 부분환불로 조정 안내했습니다. 배송비 ' + fee + '원은 구매자 부담입니다.'
+        }
+      },
+      abuse: {
+        emoji: '🚨', name: '막무가내 고성·욕설',
+        desc: '신고·폭로 협박 · 선 긋고 분쟁 조정으로 이관',
+        lines: [
+          ['c', '야, 너희 뭐하는 거야? 환불 안 해주면 소비자원이고 뭐고 다 신고할 테니까 당장 처리해!'],
+          ['a', '고객님, 문의는 접수했습니다. 다만 욕설과 협박성 표현은 통화를 이어가기 어렵게 만듭니다.'],
+          ['c', '협박? 내가 돈 달라는 것도 아니고 환불해 달라는 거잖아! 책임자 바꿔!'],
+          ['a', '환불은 전자상거래법과 플랫폼 규정 범위 안에서 바로 접수해 드릴 수 있습니다. 규정에 없는 금액 요구는 안내드릴 수 없습니다.'],
+          ['c', '그럼 규정대로 해. 근데 늦으면 커뮤니티에 다 올릴 거야.'],
+          ['a', '그 부분은 캡처해 두고 분쟁 조정 절차로 넘기겠습니다. 처리 결과는 문자로 정리해 보내드립니다.'],
+          ['c', '…알겠어. 빨리 해.'],
+          ['a', '본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행하겠습니다. 통화 종료하겠습니다.']
+        ],
+        report: {
+          meta: ['악성 클레임', '응대 중단'],
+          rows: [
+            ['고객 요청', '환불 요구 + 신고·커뮤니티 폭로 협박, 고성'],
+            ['귀책 판정', '욕설·협박으로 정상 협의 불가 · 규정 밖 요구는 수용하지 않음'],
+            ['처리 결과', '응대 1회로 종료 · 플랫폼 고객센터 분쟁 조정으로 이관'],
+            ['다음 할 일', '통화·메시지 캡처 → 플랫폼 신고 문구 복사 → 같은 구매자 이력 확인']
+          ],
+          sum: '감정적 대응 없이 기준만 안내하고 통화를 마무리했습니다. 이후 논의는 플랫폼 분쟁 조정 절차로만 진행합니다.'
+        }
+      }
+    };
+  }
+
+  function callSetSound(on) {
+    call.muted = !on;
+    try { localStorage.setItem(KEY_CALL_SOUND, on ? '1' : '0'); } catch (e) {}
+    if (!on && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var b = $('#callSoundBtn');
+    if (b) b.textContent = call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기';
+  }
+
+  function koreanVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    var vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
+    for (var i = 0; i < vs.length; i++) { if (/^ko(-|_)?/i.test(vs[i].lang || '')) return vs[i]; }
+    return null;
+  }
+
+  function callSpeak(text) {
+    if (call.muted) return;
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 1.02;
+      var v = koreanVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* 음성 미지원 시 자막만 */ }
+  }
+
+  function openCall() {
+    call.open = true;
+    $('#callScrim').hidden = false;
+    document.body.classList.add('call-lock');
+    renderCallPick();
+    setTimeout(function () { var b = $('#callClose'); if (b) b.focus({ preventScroll: true }); }, 60);
+  }
+
+  function closeCall() {
+    call.open = false;
+    call.ended = true;
+    if (call.step) { clearTimeout(call.step); call.step = null; }
+    if (call.tick) { clearInterval(call.tick); call.tick = null; }
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    $('#callScrim').hidden = true;
+    document.body.classList.remove('call-lock');
+    $('#callBody').innerHTML = '';
+  }
+
+  function renderCallPick() {
+    var S = callScen();
+    var html = '<p class="call-lead">시나리오를 고르면 AI 상담원이 실제 통화처럼 응대합니다. 소리가 나지 않으면 <b>자막</b>으로 그대로 확인할 수 있어요.</p>' +
+      '<div class="call-scens">' + ['damage', 'return', 'abuse'].map(function (k) {
+        var s = S[k];
+        return '<button class="scen" type="button" data-scen="' + k + '"><span class="se" aria-hidden="true">' + s.emoji + '</span><span>' + esc(s.name) + '<small>' + esc(s.desc) + '</small></span></button>';
+      }).join('') + '</div>' +
+      '<label class="call-sound"><input type="checkbox" id="callSound"' + (call.muted ? '' : ' checked') + '> 음성으로 듣기 (한국어 음성 · 끄면 자막만)</label>' +
+      '<p class="call-tip">시범 통화는 브라우저 안에서만 재생되는 시뮬레이션입니다. 실제 전화 발신·녹취는 통화 API 연동 후 제공됩니다.</p>';
+    $('#callBody').innerHTML = html;
+    $('#callBody').setAttribute('data-phase', 'pick');
+  }
+
+  function startCall(key) {
+    var S = callScen();
+    if (!S[key]) return;
+    call.scen = key;
+    call.i = 0;
+    call.ended = false;
+    call.t0 = Date.now();
+    var s = S[key];
+    $('#callBody').innerHTML =
+      '<div class="call-live">' +
+        '<div class="call-top"><span class="rec-dot" aria-hidden="true"></span><span>통화 중 · AI 답싹</span><b id="callTimer">00:00</b></div>' +
+        '<div class="call-cap" id="callCap" aria-live="polite"></div>' +
+      '</div>' +
+      '<div class="call-ctrl">' +
+        '<button class="btn btn-ghost" type="button" id="callSoundBtn">' + (call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기') + '</button>' +
+        '<button class="btn btn-ghost" type="button" id="callSkip">⏩ 건너뛰고 리포트</button>' +
+        '<button class="btn btn-danger" type="button" id="callEnd">통화 종료</button>' +
+      '</div>' +
+      '<p class="call-tip">' + esc(s.emoji + ' ' + s.name) + ' · 자막과 음성이 함께 흘러갑니다.</p>';
+    $('#callBody').setAttribute('data-phase', 'live');
+    call.tick = setInterval(function () {
+      var el = $('#callTimer');
+      if (!el) return;
+      var sec = Math.floor((Date.now() - call.t0) / 1000);
+      el.textContent = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
+    }, 500);
+    playCallLine();
+  }
+
+  function playCallLine() {
+    var s = callScen()[call.scen];
+    if (!s || call.ended) return;
+    var cap = $('#callCap');
+    if (call.i >= s.lines.length) { endCall(false); return; }
+    var line = s.lines[call.i];
+    var div = document.createElement('div');
+    div.className = 'cap ' + (line[0] === 'c' ? 'cust' : 'ai');
+    div.innerHTML = '<span class="who">' + (line[0] === 'c' ? '고객' : 'AI 답싹') + '</span><p>' + esc(line[1]) + '</p>';
+    cap.appendChild(div);
+    cap.scrollTop = cap.scrollHeight;
+    callSpeak(line[1]);
+    var dur = Math.max(2000, Math.min(6200, line[1].length * 92));
+    call.i++;
+    call.step = setTimeout(playCallLine, dur);
+  }
+
+  function endCall(early) {
+    if (call.ended) return;
+    call.ended = true;
+    if (call.step) { clearTimeout(call.step); call.step = null; }
+    if (call.tick) { clearInterval(call.tick); call.tick = null; }
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    var sec = Math.max(1, Math.round((Date.now() - call.t0) / 1000));
+    var s = callScen()[call.scen];
+    var st = getSettings();
+    var rows = s.report.rows.map(function (r) {
+      return '<div class="report-row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>';
+    }).join('');
+    var now = new Date();
+    var stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+    var html = '<div class="call-report"><div class="report">' +
+      '<div class="report-head"><strong>📋 통화 요약 리포트</strong><span class="demo">DEMO</span><span class="time">' + stamp + ' · ' + Math.floor(sec / 60) + '분 ' + pad(sec % 60) + '초</span></div>' +
+      '<div class="report-meta"><span>발신 · AI 답싹</span><span>구매자 김*님</span><span>' + esc(st.store) + '</span>' + s.report.meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
+      '<div class="report-rows">' + rows + '</div>' +
+      '<div class="bubble"><b>통화 요약</b>' + esc(s.report.sum) + '</div>' +
+      '</div>' +
+      '<div class="call-foot"><button class="btn btn-primary" type="button" id="callCopyReport">📋 리포트 복사</button><button class="btn btn-ghost" type="button" id="callAgain">다른 시나리오 해보기</button></div>' +
+      '<p class="call-tip">' + (early ? '통화를 중간에 마무리하고 리포트를 만들었습니다. ' : '') + '실제 콜 플랜에서는 이 리포트가 문자·메일로 사장님께 전달되고, 고객 동의 후에만 녹취됩니다.</p></div>';
+    $('#callBody').innerHTML = html;
+    $('#callBody').setAttribute('data-phase', 'report');
+  }
+
+  function callReportText() {
+    var s = callScen()[call.scen];
+    if (!s) return '';
+    var st = getSettings();
+    return '[AI 전화 상담 리포트 · 시범 통화]\n' +
+      '· 매장: ' + st.store + '\n' +
+      '· 유형: ' + s.name + ' (' + s.report.meta.join(' · ') + ')\n' +
+      s.report.rows.map(function (r) { return '· ' + r[0] + ': ' + r[1]; }).join('\n') + '\n' +
+      '· 요약: ' + s.report.sum;
+  }
+
+  /* =========================================================
+     14. 홈 화면 앱(PWA) 설치
+     ========================================================= */
+  var deferredPrompt = null;
+
+  function initPwa() {
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    var btn = $('#pwaBtn'), help = $('#pwaHelp');
+    if (!btn || !help) return;
+    btn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        return;
+      }
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+      help.hidden = false;
+      if (standalone) {
+        help.innerHTML = '<b>이미 앱으로 실행 중입니다.</b> 홈 화면의 ⚡ 답싹 아이콘으로 열면 주소창 없이 전체화면으로 뜹니다.';
+      } else if (isIOS) {
+        help.innerHTML = '<b>아이폰 Safari에서 추가하는 방법</b><ol><li>아래 공유 버튼(□↑)을 누릅니다</li><li>‘홈 화면에 추가’를 선택합니다</li><li>오른쪽 위 ‘추가’를 누르면 ⚡ 답싹 아이콘이 생깁니다</li></ol>카카오톡·네이버 앱 안의 브라우저에서는 설치가 안 되니 <b>Safari</b>로 열어 주세요.';
+      } else {
+        help.innerHTML = '<b>안드로이드 Chrome에서 추가하는 방법</b><ol><li>오른쪽 위 ⋮ 메뉴를 엽니다</li><li>‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택합니다</li><li>설치를 누르면 앱처럼 열립니다</li></ol>PC 크롬은 주소창 오른쪽 설치 아이콘으로도 추가할 수 있습니다.';
+      }
+      help.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   }
 
   /* =========================================================
@@ -5015,6 +5830,34 @@ body.cs-lock,body.onb-lock{overflow:hidden}
     }, { passive: true });
     window.addEventListener('resize', fabAvoid);
     fabAvoid();
+
+    // AI 전화 시범 통화
+    try { call.muted = localStorage.getItem(KEY_CALL_SOUND) === '0'; } catch (e) {}
+    $$('[data-call]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); openCall(); });
+    });
+    $('#callClose').addEventListener('click', closeCall);
+    $('#callScrim').addEventListener('click', function (e) { if (e.target === this) closeCall(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && call.open) closeCall();
+    });
+    $('#callBody').addEventListener('click', function (e) {
+      var sc = e.target.closest('[data-scen]');
+      if (sc) { startCall(sc.getAttribute('data-scen')); return; }
+      if (e.target.closest('#callSkip')) { endCall(true); return; }
+      if (e.target.closest('#callEnd')) { endCall(false); return; }
+      if (e.target.closest('#callSoundBtn')) { callSetSound(call.muted); return; }
+      if (e.target.closest('#callCopyReport')) { copyText(callReportText(), e.target.closest('#callCopyReport')); return; }
+      if (e.target.closest('#callAgain')) { renderCallPick(); return; }
+    });
+    $('#callBody').addEventListener('change', function (e) {
+      if (e.target.id === 'callSound') callSetSound(e.target.checked);
+    });
+
+    initPwa();
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
