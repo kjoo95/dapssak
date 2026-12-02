@@ -780,6 +780,29 @@ html.pwa-lock,html.pwa-lock body{overflow:hidden}
 .call-tip{font-size:10.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:9px}
 body.call-lock{overflow:hidden}
 
+/* ---------- 회원 계정 (v0.6) ---------- */
+.nav-auth{display:flex;align-items:center;gap:6px;margin-left:6px}
+.nav-links .nav-signin{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+.nav-links .nav-signin:hover{background:var(--green-3);border-color:var(--green-3)}
+.nav-links .nav-who{display:inline-flex;align-items:center;max-width:160px;background:var(--mint);color:var(--green);border:1px solid var(--mint-line);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-links .nav-who:hover{background:#dff3e9;color:var(--green)}
+.nav-links .nav-out{background:none;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.nav-links .nav-out:hover{color:var(--red);border-color:#fecaca;background:#fef2f2}
+.auth-tabs{display:flex;gap:6px;padding:12px 18px 0;flex:none}
+.auth-tab{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:13px;font-weight:800;color:var(--body);cursor:pointer;transition:.14s}
+.auth-tab:hover{background:var(--soft-2)}
+.auth-tab.on{background:var(--mint);border-color:var(--mint-line);color:var(--green)}
+.auth-links{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);align-items:center}
+.auth-links button{background:none;border:0;padding:0;font-size:11.5px;font-weight:700;color:var(--green);text-decoration:underline;cursor:pointer}
+.auth-links .sep{color:#cdd8d3}
+.auth-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:12px;background:var(--soft);line-height:1.45}
+.auth-row .k{font-weight:700;color:var(--muted);white-space:nowrap}
+.auth-row .v{margin-left:auto;font-weight:800;color:var(--body);max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-sync{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--green)}
+.auth-sync.off{color:var(--muted)}
+.auth-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.auth-hint b{color:var(--body)}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .cmp3{grid-template-columns:1fr}
@@ -796,8 +819,14 @@ body.call-lock{overflow:hidden}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
-  .nav-in{padding:0 18px;gap:6px;height:56px}
-  .nav-links a,.nav-links button{padding:7px 9px;font-size:13px}
+  .nav-in{padding:0 14px;gap:4px;height:56px}
+  .nav-links a,.nav-links button{padding:7px 8px;font-size:12.5px}
+  .nav-links #navStore{display:none}
+  .nav-links .nav-auth{margin-left:2px;gap:4px}
+  .nav-links .nav-who{max-width:78px;padding:6px 7px;font-size:11px}
+  .nav-links .nav-signin{padding:7px 9px;font-size:11.5px}
+  .nav-links .nav-out{padding:6px 7px;font-size:10.5px}
+  .auth-tabs{padding:10px 14px 0}
   .hero{padding:38px 0 32px}
   .hero h1{font-size:27px}
   .hero-sub{font-size:14.5px;margin-top:16px}
@@ -862,6 +891,11 @@ body.call-lock{overflow:hidden}
   .ext-card{padding:16px}
   .ext-act .btn{flex:1 1 100%}
 }
+/* 아주 좁은 화면: 로그아웃은 계정 창 안에서 */
+@media (max-width:345px){
+  .nav-links .nav-out{display:none}
+  .nav-links .nav-who{max-width:96px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -877,6 +911,11 @@ body.call-lock{overflow:hidden}
       <a href="#lab">체험</a>
       <a href="#pricing">요금제</a>
       <button type="button" id="navStore">내 업체</button>
+      <div class="nav-auth" id="navAuth">
+        <button type="button" class="nav-signin" id="authOpen">로그인 / 회원가입</button>
+        <button type="button" class="nav-who" id="authWho" hidden aria-haspopup="dialog" aria-controls="authModal">내 매장</button>
+        <button type="button" class="nav-out" id="authOut" hidden>로그아웃</button>
+      </div>
     </nav>
   </div>
 </header>
@@ -1431,7 +1470,7 @@ body.call-lock{overflow:hidden}
         </details>
         <details class="qa">
           <summary>고객 정보나 문의 내용이 저장되나요?</summary>
-          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(localStorage)에만 남습니다. 스토어 설정과 고객 케어 기록도 마찬가지이며, ‘전체 삭제’로 언제든 지울 수 있습니다.</p>
+          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(localStorage)에만 남습니다. 스토어 설정과 고객 케어 기록도 이 기기에 저장되며, ‘전체 삭제’로 언제든 지울 수 있습니다. 다만 <b>로그인한 경우</b>에는 내 가게 설정(가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드)만 서버에 저장되어 다른 기기에서도 이어집니다 — 문의·답변·케어 기록은 로그인해도 서버로 보내지 않습니다.</p>
         </details>
         <details class="qa">
           <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
@@ -1530,11 +1569,113 @@ body.call-lock{overflow:hidden}
       </div>
 
       <p class="onb-err" id="onbErr" hidden></p>
-      <p class="onb-note">실제 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다. 입력한 업체 정보는 서버로 전송되지 않고 이 브라우저(localStorage)에만 저장되며, 언제든 ‘체험 종료’로 지울 수 있습니다.</p>
+      <p class="onb-note">실제 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다. 입력한 업체 정보는 이 브라우저(localStorage)에 저장되며, 언제든 ‘체험 종료’로 지울 수 있습니다. 로그인(회원가입)하면 같은 가게 설정이 서버에도 저장되어 다른 기기에서 이어집니다.</p>
     </div>
     <div class="onb-foot">
       <button class="btn btn-primary" type="button" id="onbSubmit">업체 등록하고 체험 시작</button>
       <button class="btn btn-ghost" type="button" id="onbCancel">취소</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 로그인 · 회원가입 모달 ================= -->
+<div class="onb-scrim" id="authScrim" hidden>
+  <div class="onb-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle" id="authModal">
+    <div class="onb-head">
+      <span class="oh-ico" aria-hidden="true">🔐</span>
+      <div class="onb-htxt">
+        <strong id="authTitle">답싹 로그인 · 회원가입</strong>
+        <span>로그인하면 내 가게 설정이 서버에 저장되어 다른 폰·PC에서도 그대로 이어집니다</span>
+      </div>
+      <button class="cs-close" id="authClose" type="button" aria-label="계정 창 닫기">✕</button>
+    </div>
+
+    <div class="auth-tabs" id="authTabs" role="tablist" aria-label="로그인 또는 회원가입">
+      <button type="button" class="auth-tab on" id="authTabLogin" role="tab" aria-selected="true" aria-controls="authLogin" data-atab="login">로그인</button>
+      <button type="button" class="auth-tab" id="authTabJoin" role="tab" aria-selected="false" aria-controls="authJoin" data-atab="join">회원가입</button>
+    </div>
+
+    <div class="onb-body" id="authLogin" role="tabpanel" aria-labelledby="authTabLogin">
+      <div>
+        <label class="label" for="authEmail">이메일</label>
+        <input class="input" id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="seller@example.com">
+      </div>
+      <div>
+        <label class="label" for="authPw">비밀번호</label>
+        <input class="input" id="authPw" type="password" autocomplete="current-password" placeholder="6자 이상">
+      </div>
+      <p class="onb-err" id="authErr" hidden></p>
+      <p class="auth-links">
+        <button type="button" id="authForgot">비밀번호를 잊으셨나요?</button>
+        <span class="sep">·</span>
+        <button type="button" id="authGoJoin">처음이면 회원가입</button>
+      </p>
+      <p class="onb-note" id="authNote" hidden></p>
+      <p class="onb-note">로그인하지 않아도 무료 체험과 사장님 ON 데모는 그대로 쓸 수 있습니다. 로그인하면 <b>가게명·플랫폼·상품 성향·가동 ON/모드</b>가 서버에 저장되어 다른 기기에서도 유지되며, 문의·답변 내용은 서버로 보내지 않습니다.</p>
+    </div>
+
+    <div class="onb-body" id="authJoin" role="tabpanel" aria-labelledby="authTabJoin" hidden>
+      <div>
+        <label class="label" for="authJoinEmail">이메일 <span class="req">필수</span></label>
+        <input class="input" id="authJoinEmail" type="email" inputmode="email" autocomplete="email" placeholder="seller@example.com">
+      </div>
+      <div>
+        <label class="label" for="authJoinPw">비밀번호 <span class="req">6자 이상</span></label>
+        <input class="input" id="authJoinPw" type="password" autocomplete="new-password" placeholder="6자 이상 입력">
+      </div>
+      <div>
+        <label class="label" for="authJoinStore">가게명(스토어명) <span class="req">필수</span></label>
+        <input class="input" id="authJoinStore" type="text" maxlength="20" autocomplete="organization" placeholder="예: 진표네 생활상회">
+      </div>
+      <div>
+        <span class="label" id="authPlatLabel">주력 플랫폼 <span class="opt">(여러 개 선택 가능)</span></span>
+        <div class="onb-plats" id="authPlats" role="group" aria-labelledby="authPlatLabel"></div>
+      </div>
+      <div>
+        <span class="label" id="authCatLabel">상품 성향 <span class="opt">(14종 중 1개)</span></span>
+        <div class="onb-cats" id="authCats" role="radiogroup" aria-labelledby="authCatLabel"></div>
+      </div>
+      <p class="onb-err" id="authJoinErr" hidden></p>
+      <p class="onb-note">가입 즉시 로그인됩니다(이메일 인증 없이 베타 운영). 비밀번호는 6자 이상, 다른 사이트와 다른 것으로 정해 주세요. 문의·답변 내용은 서버로 보내지 않고 가게 설정만 저장합니다.</p>
+    </div>
+
+    <div class="onb-body" id="authReset" role="tabpanel" hidden>
+      <div>
+        <label class="label" for="authResetPw">새 비밀번호 <span class="req">6자 이상</span></label>
+        <input class="input" id="authResetPw" type="password" autocomplete="new-password" placeholder="새 비밀번호 입력">
+      </div>
+      <div>
+        <label class="label" for="authResetPw2">새 비밀번호 확인</label>
+        <input class="input" id="authResetPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력">
+      </div>
+      <p class="onb-err" id="authResetErr" hidden></p>
+      <p class="onb-note">메일로 받은 재설정 링크로 들어오셨습니다. 새 비밀번호를 정하면 바로 로그인된 상태가 됩니다.</p>
+    </div>
+
+    <div class="onb-body" id="authAccount" role="tabpanel" hidden>
+      <div class="auth-row"><span class="k">이메일</span><span class="v" id="authAccEmail">-</span></div>
+      <div class="auth-row"><span class="k">내 매장</span><span class="v" id="authAccStore">-</span></div>
+      <div class="auth-row"><span class="k">설정</span><span class="v" id="authAccMeta">-</span></div>
+      <p class="auth-sync" id="authAccSync">☁️ 서버 저장 준비됨</p>
+      <p class="auth-hint">가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드가 서버에 저장됩니다. 이 기기의 체험 데이터는 그대로 남고, 다른 기기에서 로그인하면 서버 설정을 불러옵니다.</p>
+      <button class="btn btn-ghost" type="button" id="authAccPull" style="padding:10px 14px;font-size:12.5px;border-radius:10px">서버 설정 다시 불러오기</button>
+    </div>
+
+    <div class="onb-foot" id="authFootLogin">
+      <button class="btn btn-primary" type="button" id="authSignIn">로그인</button>
+      <button class="btn btn-ghost" type="button" id="authSignInLater">나중에</button>
+    </div>
+    <div class="onb-foot" id="authFootJoin" hidden>
+      <button class="btn btn-primary" type="button" id="authSignUp">가입하고 시작하기</button>
+      <button class="btn btn-ghost" type="button" id="authJoinLater">취소</button>
+    </div>
+    <div class="onb-foot" id="authFootReset" hidden>
+      <button class="btn btn-primary" type="button" id="authResetSave">새 비밀번호 저장</button>
+      <button class="btn btn-ghost" type="button" id="authResetLater">취소</button>
+    </div>
+    <div class="onb-foot" id="authFootAccount" hidden>
+      <button class="btn btn-primary" type="button" id="authAccClose">닫기</button>
+      <button class="btn btn-ghost" type="button" id="authAccOut">로그아웃</button>
     </div>
   </div>
 </div>
@@ -4823,6 +4964,7 @@ body.call-lock{overflow:hidden}
   function writeProfile(p) {
     p.ts = Date.now();
     try { localStorage.setItem(KEY_PROFILE, JSON.stringify(p)); } catch (e) {}
+    cloudQueue();
     return p;
   }
 
@@ -4883,6 +5025,7 @@ body.call-lock{overflow:hidden}
         seq: b.seq || 0
       }));
     } catch (e) {}
+    cloudQueue();
   }
 
   var boss = readBoss();
@@ -4941,6 +5084,7 @@ body.call-lock{overflow:hidden}
       dock.classList.toggle('show', mobile && !!boss.on);
       document.body.classList.toggle('dock-on', mobile && !!boss.on);
     }
+    authNavTame();
   }
 
   function renderInbox() {
@@ -5341,6 +5485,569 @@ body.call-lock{overflow:hidden}
     }
     renderStore();
     renderInbox();
+  }
+
+  /* =========================================================
+     12-4. 회원 계정 — Supabase Auth(이메일) + 서버 저장
+     ========================================================= */
+  var SB_URL = 'https://zbzvhnsfyhnbjkcbzabs.supabase.co';
+  var SB_KEY = 'sb_publishable_7dN4lcxuH3GBl_WQ0YAn1A_tMmnOCVR';
+  var KEY_SESSION = 'dapssak.v6.session';
+  var AUTH_CAT_IDS = ['living', 'food', 'beauty', 'digital', 'fashion', 'knit', 'white', 'denim', 'outer', 'shoes', 'furniture', 'bedding', 'lighting', 'kitchen'];
+  var auth = {
+    user: null, session: null, view: 'login', busy: false, pull: false,
+    pushT: null, syncedAt: 0, lastErr: '', note: '',
+    form: { platforms: ['smartstore'], cat: 'living' }
+  };
+
+  function authSessionRead() {
+    try {
+      var raw = localStorage.getItem(KEY_SESSION);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.access_token) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function authSessionWrite(d) {
+    if (!d || !d.access_token) return auth.session;
+    var prev = auth.session || {};
+    var who = (d.user && d.user.id) ? { id: d.user.id, email: d.user.email || '' } : (prev.user || { id: '', email: '' });
+    var s = {
+      access_token: d.access_token,
+      refresh_token: d.refresh_token || prev.refresh_token || '',
+      expires_at: d.expires_at || (Date.now() + ((d.expires_in || 3600) * 1000) - 60000),
+      user: who
+    };
+    auth.session = s;
+    auth.user = who.id ? who : auth.user;
+    try { localStorage.setItem(KEY_SESSION, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+
+  function authSessionClear() {
+    auth.session = null;
+    auth.user = null;
+    auth.syncedAt = 0;
+    auth.lastErr = '';
+    try { localStorage.removeItem(KEY_SESSION); } catch (e) {}
+  }
+
+  /* Supabase REST 요청 — 공개(publishable) 키 + 로그인 토큰만 사용 */
+  function authReq(path, opts) {
+    opts = opts || {};
+    var headers = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+    var token = opts.token || (opts.bare ? '' : (auth.session && auth.session.access_token) || '');
+    if (token) headers.Authorization = 'Bearer ' + token;
+    if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+    var init = { method: opts.method || 'GET', headers: headers };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    return fetch(SB_URL + path, init).then(function (res) {
+      return res.text().then(function (t) {
+        var data = null;
+        try { data = t ? JSON.parse(t) : null; } catch (e) { data = t; }
+        return { ok: res.ok, status: res.status, data: data };
+      });
+    });
+  }
+
+  function authRefresh() {
+    var s = auth.session;
+    if (!s || !s.refresh_token) return Promise.resolve(false);
+    return authReq('/auth/v1/token?grant_type=refresh_token', { method: 'POST', bare: true, body: { refresh_token: s.refresh_token } })
+      .then(function (r) {
+        if (!r.ok || !r.data || !r.data.access_token) return false;
+        authSessionWrite(r.data);
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  function authEnsure() {
+    if (!auth.session || !auth.session.access_token) return Promise.resolve(false);
+    if (auth.session.expires_at && auth.session.expires_at > Date.now()) return Promise.resolve(true);
+    return authRefresh();
+  }
+
+  function authMsg(r) {
+    var d = (r && r.data) || {};
+    var code = String((d && (d.error_code || d.code)) || '');
+    var raw = String((d && (d.msg || d.message || d.error_description || d.error)) || '');
+    if (code === 'invalid_credentials' || /invalid login credentials/i.test(raw)) return '이메일 또는 비밀번호가 맞지 않습니다';
+    if (code === 'email_not_confirmed' || /email not confirmed/i.test(raw)) return '이메일 인증이 필요합니다. 받은 메일의 인증 링크를 눌러 주세요';
+    if (/already registered|already been registered|user already exists/i.test(raw) || code === 'user_already_exists') return '이미 가입된 이메일입니다. 로그인 탭에서 로그인해 주세요';
+    if (code === 'weak_password' || /password should be at least|weak.?password/i.test(raw)) return '비밀번호는 6자 이상으로 정해 주세요';
+    if (code === 'over_email_send_rate_limit' || /rate limit/i.test(raw)) return '메일 발송 한도에 걸렸습니다. 잠시 후 다시 시도해 주세요';
+    if (code === 'validation_failed' || /invalid format|unable to validate email/i.test(raw)) return '이메일 주소 형식을 확인해 주세요';
+    if (r && r.status === 429) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요';
+    if (raw) return '요청을 처리하지 못했습니다 (' + raw.slice(0, 80) + ')';
+    return '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요';
+  }
+
+  function authShowErr(id, msg) {
+    var el = $(id);
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; } else { el.textContent = ''; el.hidden = true; }
+  }
+
+  function authShowNote(msg) {
+    var el = $('#authNote');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.hidden = false; } else { el.textContent = ''; el.hidden = true; }
+  }
+
+  function authBusy(on) {
+    auth.busy = !!on;
+    ['authSignIn', 'authSignUp', 'authResetSave', 'authForgot'].forEach(function (id) {
+      var el = $('#' + id);
+      if (el) el.disabled = !!on;
+    });
+  }
+
+  function authNavName() {
+    var p = readProfile();
+    return p ? p.store : '내 매장';
+  }
+
+  function renderAuthPanel() {
+    var box = $('#authAccount');
+    if (!box) return;
+    var on = !!auth.user;
+    var p = readProfile();
+    $('#authAccEmail').textContent = on ? (auth.user.email || '(이메일 없음)') : '-';
+    $('#authAccStore').textContent = p ? p.store : '-';
+    var meta = $('#authAccMeta');
+    if (meta) {
+      if (p) {
+        var P = PLATFORMS[p.platform] || PLATFORMS.smartstore;
+        var C = CATS[p.cat] || CATS.living;
+        meta.textContent = P.short + ' · ' + C.name + ' · ' + (boss.on ? '가동 ON' : '가동 OFF');
+      } else { meta.textContent = '-'; }
+    }
+    var sy = $('#authAccSync');
+    if (sy) {
+      if (!on || !auth.session) { sy.className = 'auth-sync off'; sy.textContent = '로그아웃 상태 · 체험 데이터는 이 기기에만 저장됩니다'; }
+      else if (auth.lastErr) { sy.className = 'auth-sync off'; sy.textContent = '⚠️ ' + auth.lastErr + ' · 설정을 바꾸면 다시 시도합니다'; }
+      else if (auth.syncedAt) { sy.className = 'auth-sync'; sy.textContent = '☁️ 서버에 저장됨 · ' + new Date(auth.syncedAt).toTimeString().slice(0, 5); }
+      else { sy.className = 'auth-sync'; sy.textContent = '☁️ 로그인됨 · 설정을 바꾸면 자동 저장'; }
+    }
+  }
+
+  function renderAuth() {
+    var signin = $('#authOpen'), who = $('#authWho'), out = $('#authOut');
+    if (!signin || !who || !out) return;
+    var on = !!auth.user;
+    signin.hidden = on;
+    who.hidden = !on;
+    out.hidden = !on;
+    if (on) {
+      var name = authNavName();
+      who.textContent = '🏪 ' + name;
+      who.title = (auth.user.email || '') + ' · 내 계정·설정';
+    }
+    authNavTame();
+    renderAuthPanel();
+  }
+
+  /* 좁은 화면에서 매장명이 길어도 가로 넘침이 생기지 않게 */
+  function authNavTame() {
+    var who = $('#authWho');
+    if (!who) return;
+    var p = readProfile();
+    var name = p ? p.store : '내 매장';
+    var narrow = window.matchMedia('(max-width:640px)').matches;
+    who.textContent = '🏪 ' + (narrow && name.length > 5 ? name.slice(0, 5) + '…' : name);
+    who.title = name;
+  }
+
+  function renderAuthForm() {
+    var plats = $('#authPlats'), cats = $('#authCats');
+    if (!plats || !cats) return;
+    plats.innerHTML = PLATFORM_ORDER.map(function (id) {
+      var P = PLATFORMS[id], on = auth.form.platforms.indexOf(id) >= 0;
+      return '<button type="button" class="onb-plat' + (on ? ' on' : '') + '" data-ap="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="pmark" style="background:' + P.accent + '">' + P.mark + '</span>' + esc(P.short) + '</button>';
+    }).join('');
+    cats.innerHTML = AUTH_CAT_IDS.map(function (id) {
+      var C = CATS[id], on = auth.form.cat === id;
+      return '<button type="button" class="onb-cat' + (on ? ' on' : '') + '" data-ac="' + id + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" title="' + esc(C.name + ' · ' + C.desc) + '">' +
+        '<span class="ce" aria-hidden="true">' + C.emoji + '</span>' + esc(C.name) + '</button>';
+    }).join('');
+  }
+
+  function authShow(view) {
+    auth.view = view;
+    var acc = view === 'account';
+    var tabs = $('#authTabs');
+    if (tabs) tabs.hidden = acc || view === 'reset';
+    $('#authLogin').hidden = view !== 'login';
+    $('#authJoin').hidden = view !== 'join';
+    $('#authReset').hidden = view !== 'reset';
+    $('#authAccount').hidden = !acc;
+    $('#authFootLogin').hidden = view !== 'login';
+    $('#authFootJoin').hidden = view !== 'join';
+    $('#authFootReset').hidden = view !== 'reset';
+    $('#authFootAccount').hidden = !acc;
+    var tl = $('#authTabLogin'), tj = $('#authTabJoin');
+    if (tl) { tl.classList.toggle('on', view === 'login'); tl.setAttribute('aria-selected', view === 'login' ? 'true' : 'false'); }
+    if (tj) { tj.classList.toggle('on', view === 'join'); tj.setAttribute('aria-selected', view === 'join' ? 'true' : 'false'); }
+    var title = $('#authTitle'), sub = $('#authModal') && $('#authModal').querySelector('.onb-htxt span');
+    if (title) title.textContent = acc ? '내 계정' : (view === 'reset' ? '새 비밀번호 정하기' : '답싹 로그인 · 회원가입');
+    if (sub) sub.textContent = acc
+      ? '가게 설정이 서버에 저장되어 다른 기기에서도 그대로 이어집니다'
+      : '로그인하면 내 가게 설정이 서버에 저장되어 다른 폰·PC에서도 그대로 이어집니다';
+    renderAuthForm();
+    renderAuthPanel();
+  }
+
+  function authPrefillJoin(force) {
+    var p = readProfile();
+    var st = $('#authJoinStore');
+    if (st && (force || !st.value)) st.value = p ? p.store : '';
+    if (force || !auth.form.platforms.length) auth.form.platforms = p && p.platforms.length ? p.platforms.slice() : [state.platform];
+    if (force) auth.form.cat = p ? p.cat : state.cat;
+  }
+
+  function openAuth(view) {
+    if (!auth.user) view = (view === 'join' ? 'join' : 'login');
+    else if (view !== 'account' && view !== 'reset') view = 'account';
+    authShowErr('#authErr', '');
+    authShowErr('#authJoinErr', '');
+    authShowErr('#authResetErr', '');
+    authShowNote('');
+    if (view === 'join') {
+      authPrefillJoin(true);
+      if (!$('#authJoinEmail').value && auth.user) $('#authJoinEmail').value = auth.user.email || '';
+    }
+    authShow(view);
+    $('#authScrim').hidden = false;
+    document.body.classList.add('onb-lock');
+    setTimeout(function () {
+      var el = view === 'login' ? $('#authEmail') : view === 'join' ? $('#authJoinEmail') : view === 'reset' ? $('#authResetPw') : $('#authAccClose');
+      if (el && el.focus) el.focus({ preventScroll: true });
+    }, 60);
+  }
+
+  function closeAuth() {
+    var sc = $('#authScrim');
+    if (sc) sc.hidden = true;
+    document.body.classList.remove('onb-lock');
+  }
+
+  /* ---- 서버 저장 ---- */
+  function cloudPushNow() {
+    if (!auth.user || !auth.session) return Promise.resolve(false);
+    var p = readProfile();
+    if (!p) return Promise.resolve(false);
+    var row = {
+      user_id: auth.user.id,
+      email: (auth.user.email || '').slice(0, 200),
+      store: p.store, platforms: p.platforms, platform: p.platform, cat: p.cat,
+      tone: p.tone, return_fee: p.returnFee, cs: p.cs, policy: p.policy,
+      boss_on: !!boss.on, boss_mode: boss.mode
+    };
+    return authEnsure().then(function (ok) {
+      if (!ok) throw new Error('session');
+      return authReq('/rest/v1/dapssak_profiles', {
+        method: 'POST', body: row,
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }
+      });
+    }).then(function (r) {
+      if (!r.ok) {
+        auth.lastErr = r.status === 401 ? '로그인이 만료되어 저장하지 못했습니다' : '서버 저장 실패 (' + r.status + ')';
+        renderAuthPanel();
+        return false;
+      }
+      auth.lastErr = '';
+      auth.syncedAt = Date.now();
+      renderAuthPanel();
+      return true;
+    }).catch(function () {
+      auth.lastErr = '서버에 연결하지 못해 저장하지 못했습니다';
+      renderAuthPanel();
+      return false;
+    });
+  }
+
+  function cloudQueue() {
+    if (!auth.user || auth.pull) return;
+    clearTimeout(auth.pushT);
+    auth.pushT = setTimeout(function () { cloudPushNow(); }, 900);
+  }
+
+  function cloudPull(quiet) {
+    if (!auth.user) return Promise.resolve(false);
+    auth.pull = true;
+    return authEnsure().then(function (ok) {
+      if (!ok) throw new Error('session');
+      return authReq('/rest/v1/dapssak_profiles?select=*&user_id=eq.' + encodeURIComponent(auth.user.id));
+    }).then(function (r) {
+      if (!r.ok) throw new Error('pull ' + r.status);
+      var row = (r.data && r.data[0]) || null;
+      if (!row) { auth.pull = false; return cloudPushNow(); }
+      var plats = Array.isArray(row.platforms) ? row.platforms.filter(function (id) { return !!PLATFORMS[id]; }) : [];
+      if (!plats.length) plats = [PLATFORMS[row.platform] ? row.platform : 'smartstore'];
+      var local = readProfile();
+      var p = {
+        store: String(row.store || (local && local.store) || '').slice(0, 20) || '우리 스토어',
+        platforms: plats,
+        platform: PLATFORMS[row.platform] ? row.platform : plats[0],
+        cat: CATS[row.cat] ? row.cat : 'living',
+        returnFee: Math.max(0, Math.min(50000, num(row.return_fee, 6000))),
+        cs: typeof row.cs === 'string' ? row.cs : '',
+        tone: TONES[row.tone] ? row.tone : 'warm',
+        policy: typeof row.policy === 'string' ? row.policy : '',
+        mode: row.boss_mode === 'auto' ? 'auto' : 'confirm',
+        simIdx: local ? local.simIdx : -1
+      };
+      writeProfile(p);
+      applyProfile(p);
+      boss.on = !!row.boss_on;
+      boss.mode = p.mode;
+      writeBoss(boss);
+      renderStore();
+      renderInbox();
+      if (boss.on) startBossTimer();
+      auth.pull = false;
+      auth.syncedAt = Date.now();
+      auth.lastErr = '';
+      renderAuth();
+      refreshLive();
+      if (!quiet) toast('☁️ 서버에 저장된 매장 설정을 불러왔습니다');
+      return true;
+    }).catch(function () {
+      auth.pull = false;
+      auth.lastErr = '서버 설정을 불러오지 못했습니다';
+      renderAuthPanel();
+      if (!quiet) toast('서버 설정을 불러오지 못했습니다 · 잠시 후 다시 시도해 주세요');
+      return false;
+    });
+  }
+
+  /* ---- 가입 / 로그인 / 로그아웃 ---- */
+  function authAfterLogin(pullQuiet) {
+    renderAuth();
+    renderAuthForm();
+    return cloudPull(pullQuiet === true);
+  }
+
+  function authSignIn() {
+    if (auth.busy) return;
+    var email = ($('#authEmail').value || '').trim();
+    var pw = $('#authPw').value || '';
+    authShowErr('#authErr', '');
+    authShowNote('');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { authShowErr('#authErr', '이메일 주소를 정확히 입력해 주세요'); $('#authEmail').focus(); return; }
+    if (!pw) { authShowErr('#authErr', '비밀번호를 입력해 주세요'); $('#authPw').focus(); return; }
+    authBusy(true);
+    var fail = function (msg) { authBusy(false); authShowErr('#authErr', msg); };
+    authReq('/auth/v1/token?grant_type=password', { method: 'POST', bare: true, body: { email: email, password: pw } })
+      .then(function (r) {
+        if (!r.ok || !r.data || !r.data.access_token) { fail(authMsg(r)); return; }
+        authSessionWrite(r.data);
+        $('#authPw').value = '';
+        authBusy(false);
+        closeAuth();
+        toast('🔐 로그인 완료 · ' + (auth.user && auth.user.email ? auth.user.email : email));
+        authAfterLogin(false);
+      })
+      .catch(function () { fail('서버에 연결하지 못했습니다. 네트워크를 확인해 주세요'); });
+  }
+
+  function authSignUp() {
+    if (auth.busy) return;
+    var email = ($('#authJoinEmail').value || '').trim();
+    var pw = $('#authJoinPw').value || '';
+    var store = ($('#authJoinStore').value || '').trim().slice(0, 20);
+    var err = '#authJoinErr';
+    authShowErr(err, '');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { authShowErr(err, '이메일 주소를 정확히 입력해 주세요'); $('#authJoinEmail').focus(); return; }
+    if (pw.length < 6) { authShowErr(err, '비밀번호는 6자 이상으로 정해 주세요'); $('#authJoinPw').focus(); return; }
+    if (!store) { authShowErr(err, '가게명(스토어명)을 입력해 주세요'); $('#authJoinStore').focus(); return; }
+    if (!auth.form.platforms.length) { authShowErr(err, '주력 플랫폼을 1개 이상 골라 주세요'); return; }
+    if (!CATS[auth.form.cat]) { authShowErr(err, '상품 성향을 골라 주세요'); return; }
+    var plats = auth.form.platforms.slice();
+    var runPlat = platformForCat(auth.form.cat, plats);
+    if (plats.indexOf(runPlat) < 0) plats.push(runPlat);
+    authBusy(true);
+    var fail = function (msg) { authBusy(false); authShowErr(err, msg); };
+    authReq('/auth/v1/signup', {
+      method: 'POST', bare: true,
+      body: { email: email, password: pw, data: { store: store, platforms: plats, platform: runPlat, cat: auth.form.cat } }
+    }).then(function (r) {
+      if (!r.ok) { fail(authMsg(r)); return; }
+      if (r.data && r.data.access_token) {
+        authSessionWrite(r.data);
+        var p = readProfile() || {};
+        var merged = {
+          store: store, platforms: plats, platform: runPlat, cat: auth.form.cat,
+          returnFee: p.returnFee != null ? p.returnFee : 6000,
+          cs: p.cs || '', tone: p.tone || 'warm', policy: p.policy || '',
+          mode: boss.mode === 'auto' ? 'auto' : 'confirm', simIdx: p.simIdx != null ? p.simIdx : -1
+        };
+        writeProfile(merged);
+        applyProfile(merged);
+        renderStore();
+        renderInbox();
+        authBusy(false);
+        $('#authJoinPw').value = '';
+        closeAuth();
+        toast('🎉 가입 완료 · ' + store + ' 계정으로 시작합니다');
+        cloudPushNow().then(function (ok) {
+          if (!ok) toast('서버 저장을 다시 시도합니다 · 설정을 바꾸면 자동 저장됩니다');
+        });
+        authAfterLogin(true);
+      } else {
+        /* 이메일 인증이 켜진 프로젝트일 때 */
+        authBusy(false);
+        authShowNote('가입 확인 메일을 보냈습니다. 메일의 인증 링크를 누른 뒤 로그인해 주세요.');
+      }
+    }).catch(function () { fail('서버에 연결하지 못했습니다. 네트워크를 확인해 주세요'); });
+  }
+
+  function authForgot() {
+    if (auth.busy) return;
+    var email = ($('#authEmail').value || '').trim();
+    authShowErr('#authErr', '');
+    authShowNote('');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { authShowErr('#authErr', '재설정 메일을 받을 이메일을 먼저 입력해 주세요'); $('#authEmail').focus(); return; }
+    authBusy(true);
+    var body = { email: email };
+    if (location.hostname === 'kjoo95.github.io') body.redirect_to = 'https://kjoo95.github.io/dapssak/';
+    authReq('/auth/v1/recover', { method: 'POST', bare: true, body: body })
+      .then(function (r) {
+        authBusy(false);
+        if (!r.ok) { authShowErr('#authErr', authMsg(r)); return; }
+        authShowNote('재설정 메일을 보냈습니다. 메일의 링크를 누르면 새 비밀번호를 정할 수 있습니다. (메일이 안 보이면 스팸함도 확인해 주세요)');
+      })
+      .catch(function () { authBusy(false); authShowErr('#authErr', '서버에 연결하지 못했습니다. 네트워크를 확인해 주세요'); });
+  }
+
+  function authResetSave() {
+    if (auth.busy) return;
+    var pw = $('#authResetPw').value || '';
+    var pw2 = $('#authResetPw2').value || '';
+    authShowErr('#authResetErr', '');
+    if (pw.length < 6) { authShowErr('#authResetErr', '비밀번호는 6자 이상으로 정해 주세요'); return; }
+    if (pw !== pw2) { authShowErr('#authResetErr', '두 비밀번호가 서로 다릅니다'); return; }
+    authBusy(true);
+    var done = function (msg) { authBusy(false); authShowErr('#authResetErr', msg); };
+    authReq('/auth/v1/user', { method: 'PUT', body: { password: pw } }).then(function (r) {
+      if (!r.ok) { done(authMsg(r)); return; }
+      authBusy(false);
+      $('#authResetPw').value = '';
+      $('#authResetPw2').value = '';
+      closeAuth();
+      toast('🔐 새 비밀번호로 저장했습니다');
+      authAfterLogin(true);
+    }).catch(function () { done('서버에 연결하지 못했습니다'); });
+  }
+
+  function authLogout() {
+    var s = auth.session;
+    authSessionClear();
+    renderAuth();
+    closeAuth();
+    if (bossTimer) { clearInterval(bossTimer); bossTimer = null; }
+    renderStore();
+    toast('로그아웃했습니다 · 체험 데이터는 이 기기에 남아 있습니다');
+    if (s && s.access_token) {
+      authReq('/auth/v1/logout', { method: 'POST', token: s.access_token, bare: false }).catch(function () {});
+    }
+  }
+
+  /* 메일 재설정 링크로 돌아온 경우(#access_token=...&type=recovery) */
+  function authRecoveryHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h || h.indexOf('access_token=') < 0) return false;
+    var q = {};
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (q.type !== 'recovery' || !q.access_token) return false;
+    auth.session = { access_token: q.access_token, refresh_token: q.refresh_token || '', expires_at: Date.now() + 3600000, user: { id: '', email: '' } };
+    try { localStorage.setItem(KEY_SESSION, JSON.stringify(auth.session)); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    authReq('/auth/v1/user').then(function (r) {
+      if (r.ok && r.data && r.data.id) { auth.user = { id: r.data.id, email: r.data.email || '' }; renderAuth(); }
+      openAuth('reset');
+    }).catch(function () { openAuth('reset'); });
+    return true;
+  }
+
+  function initAuth() {
+    var openJoin = function () { openAuth('join'); };
+    var bind = function (id, fn) { var el = $('#' + id); if (el) el.addEventListener('click', fn); };
+    bind('authOpen', function () { openAuth(auth.user ? 'account' : 'login'); });
+    bind('authWho', function () { openAuth('account'); });
+    bind('authOut', authLogout);
+    bind('authAccOut', authLogout);
+    bind('authClose', closeAuth);
+    bind('authSignInLater', closeAuth);
+    bind('authJoinLater', closeAuth);
+    bind('authResetLater', closeAuth);
+    bind('authAccClose', closeAuth);
+    bind('authGoJoin', openJoin);
+    bind('authSignIn', authSignIn);
+    bind('authSignUp', authSignUp);
+    bind('authForgot', authForgot);
+    bind('authResetSave', authResetSave);
+    bind('authAccPull', function () { cloudPull(false); });
+    $('#authScrim').addEventListener('click', function (e) { if (e.target === this) closeAuth(); });
+    $('#authTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-atab]');
+      if (!b) return;
+      authShowErr('#authErr', '');
+      authShowNote('');
+      if (b.getAttribute('data-atab') === 'join') authPrefillJoin(false);
+      authShow(b.getAttribute('data-atab'));
+    });
+    $('#authPlats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ap]');
+      if (!b) return;
+      var id = b.getAttribute('data-ap');
+      var i = auth.form.platforms.indexOf(id);
+      if (i >= 0) {
+        if (auth.form.platforms.length === 1) { toast('주력 플랫폼은 1개 이상 필요해요'); return; }
+        auth.form.platforms.splice(i, 1);
+      } else { auth.form.platforms.push(id); }
+      renderAuthForm();
+    });
+    $('#authCats').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ac]');
+      if (!b) return;
+      auth.form.cat = b.getAttribute('data-ac');
+      renderAuthForm();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && $('#authScrim') && !$('#authScrim').hidden) closeAuth();
+    });
+    $('#authPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); authSignIn(); } });
+    $('#authJoinPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); authSignUp(); } });
+
+    renderAuthForm();
+    renderAuth();
+    if (authRecoveryHash()) return;
+
+    var s = authSessionRead();
+    if (!s) return;
+    auth.session = s;
+    auth.user = s.user && s.user.id ? s.user : null;
+    renderAuth();
+    authEnsure().then(function (ok) {
+      if (!ok) { authSessionClear(); renderAuth(); return; }
+      return authReq('/auth/v1/user').then(function (r) {
+        if (r.ok && r.data && r.data.id) {
+          auth.user = { id: r.data.id, email: r.data.email || '' };
+          auth.session.user = auth.user;
+          try { localStorage.setItem(KEY_SESSION, JSON.stringify(auth.session)); } catch (e) {}
+        }
+        renderAuth();
+        return cloudPull(true);
+      });
+    }).catch(function () { /* 오프라인·차단 시 조용히 로컬 모드 */ });
   }
 
   /* =========================================================
@@ -6095,6 +6802,7 @@ body.call-lock{overflow:hidden}
     });
 
     initPwa();
+    initAuth();
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
     }
