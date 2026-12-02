@@ -124,7 +124,7 @@ button,input,textarea,select{font-family:inherit}
 .textarea{min-height:112px;resize:vertical}
 .textarea.short{min-height:64px}
 select.input{appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23788a83' d='M1.4 1.4 6 6l4.6-4.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;font-weight:600;cursor:pointer}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .hintline{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mini{border:1px solid var(--line);background:#fff;color:var(--body);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer}
@@ -660,7 +660,7 @@ body.cs-lock,body.onb-lock{overflow:hidden}
 .ord-head b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
 .ord-head small{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.4}
 .ord-head .mini{margin-left:auto;padding:3px 8px;font-size:10.5px}
-.ord-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ord-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
 .ord-f{min-width:0}
 .ord-f label{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-bottom:3px}
 .ord-f .input{font-size:12.5px;padding:8px 10px;border-radius:9px;background:#fff}
@@ -1075,6 +1075,129 @@ body.call-lock{overflow:hidden}
   html{scroll-behavior:auto}
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
+/* ================= v11 — 탭 첫 화면 · 요금제 차별화 ================= */
+html{scroll-padding-top:112px}
+.tabbar{position:sticky;top:59px;z-index:78;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabbar-in{max-width:1080px;margin:0 auto;padding:7px 24px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tb{flex:none;display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:none;color:var(--body);border-radius:999px;padding:8px 13px;font-size:12.8px;font-weight:800;letter-spacing:-.015em;cursor:pointer;white-space:nowrap;line-height:1.2}
+.tb:hover{background:var(--soft-2);color:var(--green)}
+.tb.on{background:var(--green);border-color:var(--green);color:#fff}
+.tb:focus-visible{outline:3px solid var(--mint-line);outline-offset:2px}
+.vpanel{display:none}
+.vpanel.on{display:block}
+body.rv-on .tabbar{display:none}
+
+.hero2{padding:34px 0 16px}
+.hero2 h1{font-size:clamp(25px,3.6vw,38px)}
+.hero2 .hero-sub{margin-top:13px;max-width:560px;font-size:14.5px}
+.hero2 .hero-sub b{color:var(--green);font-weight:800}
+.hero2 .hero-badge{margin-bottom:13px}
+
+.lab-section{padding:6px 0 40px}
+.lab-head.slim{margin-bottom:16px}
+.lab-head.slim h2{font-size:clamp(19px,2.4vw,24px)}
+.lab-head.slim p{margin-top:7px;font-size:13px}
+
+.trial-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 26px 60px -46px rgba(13,27,22,.55);padding:20px}
+.trial-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.trial-head b{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.th-step{width:22px;height:22px;border-radius:999px;background:var(--mint);border:1px solid var(--mint-line);color:var(--green);display:grid;place-items:center;font-size:11.5px;font-weight:900;flex:none}
+.th-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.trial-card .quickfill{margin:0 0 10px;padding:9px 10px 10px}
+.trial-card .qf-head{margin-bottom:6px}
+.trial-card .plats{gap:5px}
+.trial-card .plats .plat, .trial-card #platBtns>*{font-size:11.8px;padding:6px 9px}
+.trial-card .textarea{min-height:130px}
+.trial-card .gen{width:100%;margin-top:12px;padding:16px;font-size:16px;border-radius:14px}
+.trial-card .hintline{margin-top:9px;font-size:10.8px}
+.adv{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.adv>summary{padding:11px 13px;font-size:12px;font-weight:800;color:var(--body);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;line-height:1.4}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:11px;transition:transform .2s}
+.adv[open]>summary::after{transform:rotate(180deg)}
+.adv-opt{font-size:10.5px;font-weight:700;color:var(--muted)}
+.adv-body{padding:2px 13px 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.adv-body>*{min-width:0}
+.adv-body .card{box-shadow:none}
+
+/* 요금제 */
+.px-keys{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.px-keys span{font-size:11.5px;font-weight:800;color:var(--green);background:var(--mint);border:1px solid var(--mint-line);border-radius:999px;padding:7px 12px}
+.plans.plans4{grid-template-columns:repeat(4,1fr);gap:11px}
+.plans4 .plan{padding:18px}
+.plans4 .plan.pop,.plans4 .plan.call{padding-top:29px}
+.plans4 .plan .desc{min-height:32px;font-size:11.6px}
+.plans4 .price{font-size:24px;margin-top:9px}
+.plans4 .plan ul{font-size:11.6px;margin:13px 0 15px;gap:5px}
+.plans4 .plan .btn{padding:11px 8px;font-size:12.4px}
+.plan .pn{display:inline-block;margin-left:4px;font-size:9.5px;font-weight:800;color:var(--green-3);background:var(--mint);border-radius:999px;padding:2px 6px;vertical-align:2px;letter-spacing:0}
+.plan.pop::before{content:"자동화 시작"}
+.plan.call{border-color:#e8dcc3;background:linear-gradient(180deg,#fffdf7,#fff)}
+.plan.call::before{content:"전화 응대 포함";position:absolute;top:-11px;left:18px;background:var(--amber);color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+.ptable-wrap{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ptable{width:100%;min-width:620px;border-collapse:collapse;font-size:12.4px}
+.ptable caption{text-align:left}
+.ptable th,.ptable td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.ptable thead th{background:var(--soft-2);font-size:12px;font-weight:800;color:var(--green);line-height:1.35}
+.ptable thead th small{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.ptable thead th.f{text-align:left;color:var(--body)}
+.ptable tbody th{text-align:left;font-weight:700;color:var(--body);background:#fff;font-size:12.2px}
+.ptable tbody tr:last-child th,.ptable tbody tr:last-child td{border-bottom:0}
+.ptable .hl{background:#f4fbf7}
+.ptable .yes{color:var(--green-3);font-weight:900}
+.ptable .no{color:#c2cdc8}
+.ptable-hint{text-align:center;font-size:11px;color:var(--muted);margin-top:9px}
+.more-lead{margin:26px 0 10px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.px-cmp{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.px-cmp>b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.px-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:6px 0;border-top:1px dashed var(--line);font-size:12px}
+.px-row:first-of-type{border-top:0}
+.px-row span{flex:0 0 128px;font-weight:800;color:var(--body)}
+.px-row em{font-style:normal;color:var(--muted);font-weight:600;flex:1;min-width:0}
+.px-row.ours span,.px-row.ours em{color:var(--green)}
+.px-row.ours em{font-weight:800}
+
+@media (max-width:1000px){
+  .plans.plans4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:960px){
+  .tabbar{top:56px}
+}
+@media (max-width:640px){
+  #flow{display:none}
+  /* 첫 화면: 문의 입력 → 버튼이 먼저, 플랫폼·고급 설정은 그 아래 */
+  .trial-card{display:flex;flex-direction:column;padding:14px}
+  .trial-head{order:1}
+  #quickFill{order:2}
+  .trial-card .textarea-wrap{order:3}
+  #genBtn{order:4;margin-top:10px}
+  .trial-card>.hintline{order:5;margin-top:7px}
+  #platLabel{order:6;margin-top:13px !important}
+  #platBtns{order:7}
+  #advBox{order:8}
+  .tabbar-in{padding:6px 14px}
+  .tb{padding:7px 10px;font-size:11.8px}
+  .trial-card .qf-head small{display:none}
+  .hero2 h1{font-size:23px}
+  .hero2{padding:16px 0 10px}
+  .hero2 h1{font-size:24px}
+  .hero2 .hero-sub{font-size:13.6px;margin-top:11px}
+  .lab-section{padding:2px 0 32px}
+  .trial-card{padding:15px;border-radius:20px}
+  .trial-head b{font-size:13.5px}
+  .th-hint{display:none}
+  .trial-card .textarea{min-height:104px}
+  .trial-card .gen{font-size:15px;padding:15px}
+  .adv-body{padding:2px 10px 12px}
+  .plans.plans4{grid-template-columns:1fr}
+  .plans4 .plan{padding:16px}
+  .plans4 .plan ul{font-size:12px}
+  .px-row span{flex:0 0 100%}
+  .px-cmp{padding:12px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -1083,8 +1206,6 @@ body.call-lock{overflow:hidden}
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="답싹 홈으로"><span class="bolt" aria-hidden="true">⚡</span> 답싹</a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#lab">체험</a>
-      <a href="#pricing">요금제</a>
       <a href="mailto:thswlsvy1021@naver.com" class="nav-help" data-cs-mail="1">고객센터</a>
       <button type="button" id="navStore">내 업체</button>
       <button type="button" class="nav-rec" id="navRec" aria-controls="recordsView" aria-expanded="false">📅 기록<span class="nav-rec-n" id="navRecN" hidden>0</span></button>
@@ -1096,6 +1217,17 @@ body.call-lock{overflow:hidden}
     </nav>
   </div>
 </header>
+
+<!-- ================= 화면 탭 (첫 화면은 체험만) ================= -->
+<div class="tabbar" id="tabbar" role="tablist" aria-label="답싹 화면 전환">
+  <div class="tabbar-in">
+    <button class="tb on" type="button" data-tab="try" role="tab" aria-selected="true">⚡ 1초 답변</button>
+    <button class="tb" type="button" data-tab="rules" role="tab" aria-selected="false">📋 규정</button>
+    <button class="tb" type="button" data-tab="pricing" role="tab" aria-selected="false">💎 요금제</button>
+    <button class="tb" type="button" data-tab="ext" role="tab" aria-selected="false">🧩 크롬 확장</button>
+    <button class="tb" type="button" data-tab="records" role="tab" aria-selected="false">📅 기록</button>
+  </div>
+</div>
 
 <!-- ================= 기록 전용 페이지 (#records) — 상단 📅 기록 버튼으로 전환 ================= -->
 <section class="rv" id="recordsView" hidden aria-labelledby="rvTitle">
@@ -1129,88 +1261,32 @@ body.call-lock{overflow:hidden}
 </section>
 
 <main id="top">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero">
+<div class="vpanel on" id="panel-try" role="tabpanel" aria-label="1초 답변 체험">
+  <!-- ================= HERO (압축: 핵심 카피 3줄 + 체험 칸 하나) ================= -->
+  <section class="hero hero2">
     <div class="wrap">
-      <p class="hero-badge">🔌 타사처럼 복잡한 API 키·아이디 연결 <b>불필요</b><span class="hb-long"> · </span><b>1초 만에 무료 시작</b></p>
-      <h1>까다로운 클레임,<br>이제 감정 소모하지 말고<br><b>3초 만에</b> 넘기세요.</h1>
-      <p class="hero-sub">고객 문의를 붙여넣으면 달래는 답변과 규정 근거, 셀러 행동 가이드가 한 번에 나옵니다.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#lab">⚡ 바로 써보기</a>
-        <button class="btn btn-ghost" type="button" id="heroOnbBtn">🏪 내 업체 등록</button>
-      </div>
-      <p class="hero-note">6개 플랫폼 실제 규정 · 상품 성향 14종 · 무료 10건 · 카드 등록 없음 · API 키 없음<br>로그인·업체 설정은 암호화 서버에 안전하게 · 오늘의 고객 케어 기록은 브라우저(기기)에만</p>
+      <p class="hero-badge nokey-badge">🔌 API 키·계정 연결 없이 <b>1초 만에 시작</b> · 카드 등록 없음</p>
+      <h1>까다로운 클레임,<br><b>규정 근거로 당당하게</b> 답하세요.</h1>
+      <p class="hero-sub">전화 대신 복사해서 보내는 답변 — 고객 문의를 붙여넣으면 <b>답변 2안</b>과 <b>규정·법령 근거</b>가 바로 나옵니다.</p>
     </div>
   </section>
 
-  <!-- ================= 3초 비교 / 안전 약속 ================= -->
-  <section class="section" id="compare" style="padding:0 0 30px">
+  <!-- ================= LAB (첫 화면의 단일 체험 칸) ================= -->
+  <section class="section lab-section" id="lab">
     <div class="wrap">
-      <div class="cmp3">
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
-          <div class="c3-row">
-            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
-            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
-          </div>
-          <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
-        </article>
-
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
-          <div class="c3-row">
-            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
-            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
-          </div>
-          <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
-        </article>
-
-        <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
-          <ul class="c3-safe">
-            <li><i aria-hidden="true">1</i><span><b>판매자센터 로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함(답싹 계정은 이메일만)</span></li>
-            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
-            <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- 홈 화면 앱 설치 -->
-      <p class="store-note">🔐 <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다.</p>
-      <div class="pwa-card" id="pwaCard">
-        <span class="pwa-ico" aria-hidden="true">📱</span>
-        <div class="pwa-t">
-          <b>홈 화면에 앱으로 설치</b>
-          <span>아이폰 Safari·안드로이드 Chrome에서 앱처럼 전체화면으로 열립니다 · 한 손 2터치</span>
-        </div>
-        <button class="btn" type="button" id="pwaBtn">홈 화면에 추가</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= LAB ================= -->
-  <section class="section" id="lab" style="padding-top:12px">
-    <div class="wrap">
-      <div class="lab-head">
-        <span class="nokey-badge">🔌 API 키·계정 연결 없이 1초 만에 시작</span>
-        <h2>지금 받은 클레임으로 바로 테스트</h2>
-        <p>문의를 붙여넣으면 안 A·안 B·행동 가이드와 다음 할 일까지 한 번에. 답변 강약은 문의에 맞춰 자동으로 달라집니다.</p>
-      </div>
-
       <!-- 3단계 작업 흐름 -->
       <ol class="flow" id="flow" aria-label="작업 순서">
         <li class="fstep on" data-fs="1" aria-current="step">
           <span class="fn" aria-hidden="true">1</span>
-          <span class="ft"><b>주문·문의 확인</b><small>주문 정보와 문의를 한 화면에서</small></span>
+          <span class="ft"><b>문의 붙여넣기</b><small>예시 칩을 누르면 바로 채워짐</small></span>
         </li>
         <li class="fstep" data-fs="2">
           <span class="fn" aria-hidden="true">2</span>
-          <span class="ft"><b>답변 선택·복사</b><small>안 A·안 B 중 골라 복사</small></span>
+          <span class="ft"><b>답변 2안·근거 확인</b><small>안 A·안 B·규정 근거</small></span>
         </li>
         <li class="fstep" data-fs="3">
           <span class="fn" aria-hidden="true">3</span>
-          <span class="ft"><b>후속 처리</b><small>수거 안내·케어 완료까지</small></span>
+          <span class="ft"><b>복사해서 전송</b><small>케어 완료로 기록까지</small></span>
         </li>
       </ol>
 
@@ -1267,121 +1343,133 @@ body.call-lock{overflow:hidden}
       <div class="lab">
         <!-- left : 입력 -->
         <div class="lab-col">
-
-          <section class="card pad" aria-labelledby="s2">
-            <h3 id="s2" class="sr">클레임 입력</h3>
-
-            <!-- 주문 정보 (문의와 한 화면) -->
-            <div class="ordcard" id="ordCard">
-              <div class="ord-head">
-                <span class="oi" aria-hidden="true">📦</span>
-                <b>주문 정보</b>
-                <small>자동 입력 · 수정 가능</small>
-                <button class="mini" type="button" id="ordClear">비우기</button>
-              </div>
-              <div class="ord-grid">
-                <div class="ord-f"><label for="ordName">고객명</label><input class="input" id="ordName" type="text" maxlength="20" placeholder="예: 김민지"></div>
-                <div class="ord-f"><label for="ordDate">수령일</label><input class="input" id="ordDate" type="date"></div>
-                <div class="ord-f"><label for="ordItem">상품명</label><input class="input" id="ordItem" type="text" maxlength="40" placeholder="예: 울 혼방 니트"></div>
-                <div class="ord-f"><label for="ordOpt">옵션</label><input class="input" id="ordOpt" type="text" maxlength="40" placeholder="예: 아이보리 / F"></div>
-              </div>
-              <p class="ord-sum" id="ordSum">결제·반품배송비 조건은 내 스토어 설정을 따릅니다</p>
+          <div class="trial-card" id="trialCard">
+            <div class="trial-head">
+              <span class="th-step" aria-hidden="true">1</span>
+              <b>받은 고객 문의를 붙여넣으세요</b>
+              <span class="th-hint">로그인 없이 바로 됩니다</span>
             </div>
-
-            <span class="label" id="platLabel">판매 플랫폼</span>
-            <div class="plats" id="platBtns" role="group" aria-labelledby="platLabel"></div>
-
-            <span class="label" id="catLabel" style="margin-top:16px">상품 성향 <span class="opt" id="catOpt"></span></span>
-            <div class="cats" id="catChips" role="radiogroup" aria-labelledby="catLabel"></div>
-            <p class="catnote" id="catNote"></p>
-
-            <div class="f2" style="margin-top:16px">
-              <div>
-                <span class="label" id="sitLabel">상황 유형</span>
-                <div id="sitPicks" role="radiogroup" aria-labelledby="sitLabel"></div>
-              </div>
-              <div>
-                <span class="label" id="toneLabel">답변 톤</span>
-                <div id="tonePicks" role="radiogroup" aria-labelledby="toneLabel"></div>
-              </div>
-            </div>
-
-            <span class="label" id="exLabel" style="margin-top:16px">빠른 예시 <span class="opt" id="exCount"></span></span>
-            <div class="examples" id="examples" role="group" aria-labelledby="exLabel"></div>
-            <button class="mini extoggle" type="button" id="exToggle" aria-expanded="false">예시 더보기</button>
 
             <div class="quickfill" id="quickFill">
               <div class="qf-head">⚡ 원클릭 예시 문의 <small>누르면 입력창에 바로 채워져요 · 생성 버튼만 누르면 끝</small></div>
               <div class="qf-chips" role="group" aria-label="원클릭 예시 문의">
-                <button class="qf-chip" type="button" data-qf="0">📦 단순변심 반품 (착용 흔적)</button>
+                <button class="qf-chip" type="button" data-qf="0">📦 단순변심 반품</button>
                 <button class="qf-chip" type="button" data-qf="1">🚚 배송 지연 문의</button>
-                <button class="qf-chip" type="button" data-qf="2">⚠️ 상품 파손·불량 접수</button>
-                <button class="qf-chip" type="button" data-qf="3">📏 사이즈 교환 요청</button>
+                <button class="qf-chip" type="button" data-qf="2">⚠️ 상품 파손</button>
+                <button class="qf-chip" type="button" data-qf="3">📏 사이즈 교환</button>
               </div>
             </div>
 
-            <div class="textarea-wrap" style="margin-top:16px">
-              <label class="label" for="inquiry">받은 문의 <span class="opt">(위 주문 정보와 함께 확인)</span></label>
+            <div class="textarea-wrap">
+              <label class="label sr" for="inquiry">받은 문의</label>
               <textarea class="textarea" id="inquiry" maxlength="700" placeholder="받은 문의를 그대로 붙여넣으세요. 예) 한 번 입어봤는데 핏이 별로예요. 택은 뗐고 세탁은 안 했어요. 반품할게요."></textarea>
               <span class="counter" id="counter">0 / 700</span>
             </div>
 
+            <span class="label" id="platLabel" style="margin-top:14px">판매 플랫폼 <span class="opt">규정 근거가 이 플랫폼 기준으로 나옵니다</span></span>
+            <div class="plats" id="platBtns" role="group" aria-labelledby="platLabel"></div>
+
             <button type="button" class="btn btn-primary gen" id="genBtn">
               <span class="bolt-i" aria-hidden="true">⚡</span>
               <span class="spin" aria-hidden="true"></span>
-              <span id="genLabel">3단 클레임 대응 생성</span>
+              <span id="genLabel">답변 2안 + 규정 근거 받기</span>
             </button>
-            <p class="hintline" style="text-align:center">입력한 문의는 서버로 전송되지 않고 브라우저(기기)에서만 처리·보관됩니다</p>
-          </section>
+            <p class="hintline" style="text-align:center">입력한 문의는 서버로 전송되지 않고 브라우저(기기)에서만 처리·보관됩니다 · 무료 10건</p>
 
-          <!-- 내 스토어 기본 설정 (접이식) -->
-          <section class="card set" id="setCard" aria-labelledby="setTitle">
-            <button class="set-head" id="setToggle" type="button" aria-expanded="false" aria-controls="setBody">
-              <span class="set-ico" aria-hidden="true">🏷️</span>
-              <span class="set-txt">
-                <strong id="setTitle">내 스토어 기본 설정</strong>
-                <small>스토어명·반품배송비·정책이 답변에 자동으로 들어갑니다</small>
-              </span>
-              <span class="set-state" id="setState">저장됨</span>
-              <span class="chev" aria-hidden="true">▾</span>
-            </button>
-            <div class="set-body" id="setBody" hidden>
-              <div class="f2">
+            <details class="adv" id="advBox">
+              <summary>주문 정보 · 상품 성향 · 답변 톤 · 내 스토어 설정 <span class="adv-opt">선택 · 더 정확한 답변</span></summary>
+              <div class="adv-body">
+
+                <!-- 주문 정보 (문의와 함께 반영) -->
+                <div class="ordcard" id="ordCard">
+                  <div class="ord-head">
+                    <span class="oi" aria-hidden="true">📦</span>
+                    <b>주문 정보</b>
+                    <small>자동 입력 · 수정 가능</small>
+                    <button class="mini" type="button" id="ordClear">비우기</button>
+                  </div>
+                  <div class="ord-grid">
+                    <div class="ord-f"><label for="ordName">고객명</label><input class="input" id="ordName" type="text" maxlength="20" placeholder="예: 김민지"></div>
+                    <div class="ord-f"><label for="ordDate">수령일</label><input class="input" id="ordDate" type="date"></div>
+                    <div class="ord-f"><label for="ordItem">상품명</label><input class="input" id="ordItem" type="text" maxlength="40" placeholder="예: 울 혼방 니트"></div>
+                    <div class="ord-f"><label for="ordOpt">옵션</label><input class="input" id="ordOpt" type="text" maxlength="40" placeholder="예: 아이보리 / F"></div>
+                  </div>
+                  <p class="ord-sum" id="ordSum">결제·반품배송비 조건은 내 스토어 설정을 따릅니다</p>
+                </div>
+
+                <span class="label" id="catLabel">상품 성향 <span class="opt" id="catOpt"></span></span>
+                <div class="cats" id="catChips" role="radiogroup" aria-labelledby="catLabel"></div>
+                <p class="catnote" id="catNote"></p>
+
+                <div class="f2">
+                  <div>
+                    <span class="label" id="sitLabel">상황 유형</span>
+                    <div id="sitPicks" role="radiogroup" aria-labelledby="sitLabel"></div>
+                  </div>
+                  <div>
+                    <span class="label" id="toneLabel">답변 톤</span>
+                    <div id="tonePicks" role="radiogroup" aria-labelledby="toneLabel"></div>
+                  </div>
+                </div>
+
                 <div>
-                  <label class="label" for="storeName">스토어명</label>
-                  <input class="input" id="storeName" type="text" value="달빛스토어" maxlength="20" autocomplete="organization" placeholder="예: 달빛스토어">
+                  <span class="label" id="exLabel">빠른 예시 <span class="opt" id="exCount"></span></span>
+                  <div class="examples" id="examples" role="group" aria-labelledby="exLabel"></div>
+                  <button class="mini extoggle" type="button" id="exToggle" aria-expanded="false">예시 더보기</button>
                 </div>
-                <div>
-                  <label class="label" for="returnFee">왕복 반품배송비 <span class="opt">(원)</span></label>
-                  <input class="input" id="returnFee" type="number" inputmode="numeric" min="0" max="50000" step="500" value="6000">
-                </div>
+
+                <!-- 내 스토어 기본 설정 (접이식) -->
+                <section class="card set" id="setCard" aria-labelledby="setTitle">
+                  <button class="set-head" id="setToggle" type="button" aria-expanded="false" aria-controls="setBody">
+                    <span class="set-ico" aria-hidden="true">🏷️</span>
+                    <span class="set-txt">
+                      <strong id="setTitle">내 스토어 기본 설정</strong>
+                      <small>스토어명·반품배송비·정책이 답변에 자동으로 들어갑니다</small>
+                    </span>
+                    <span class="set-state" id="setState">저장됨</span>
+                    <span class="chev" aria-hidden="true">▾</span>
+                  </button>
+                  <div class="set-body" id="setBody" hidden>
+                    <div class="f2">
+                      <div>
+                        <label class="label" for="storeName">스토어명</label>
+                        <input class="input" id="storeName" type="text" value="달빛스토어" maxlength="20" autocomplete="organization" placeholder="예: 달빛스토어">
+                      </div>
+                      <div>
+                        <label class="label" for="returnFee">왕복 반품배송비 <span class="opt">(원)</span></label>
+                        <input class="input" id="returnFee" type="number" inputmode="numeric" min="0" max="50000" step="500" value="6000">
+                      </div>
+                    </div>
+                    <div class="f2">
+                      <div>
+                        <label class="label" for="unitPrice">대표 상품 단가 <span class="opt">(지킨 금액 계산용)</span></label>
+                        <input class="input" id="unitPrice" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="39000">
+                      </div>
+                      <div>
+                        <label class="label" for="coupon">사과·전환 쿠폰 <span class="opt">(원)</span></label>
+                        <input class="input" id="coupon" type="number" inputmode="numeric" min="0" max="50000" step="500" value="3000">
+                      </div>
+                    </div>
+                    <div>
+                      <label class="label" for="csInfo">반품 수거지 · CS 연락처</label>
+                      <input class="input" id="csInfo" type="text" maxlength="60" value="서울 성동구 성수이로 00 · 010-0000-0000" placeholder="예: 서울 성동구 … · 010-0000-0000">
+                      <p class="hintline">답변 하단 [교환·반품 안내]에 그대로 들어갑니다.</p>
+                    </div>
+                    <div>
+                      <label class="label" for="policyNote">무료교환 · 부분환불 정책</label>
+                      <textarea class="textarea short" id="policyNote" maxlength="160" placeholder="예: 불량·오배송은 왕복 배송비 무료 교환 1회, 사용감 있는 단순변심은 30% 부분환불">불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불</textarea>
+                      <div class="presets" id="policyPresets">
+                        <button class="mini" type="button" data-policy="불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불">불량 무료교환 + 30% 부분환불</button>
+                        <button class="mini" type="button" data-policy="단순변심은 왕복 배송비 구매자 부담, 교환 1회 무료, 부분환불 없음">교환 1회 무료</button>
+                        <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 반품 불가">엄격 기준(반품 제한)</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
               </div>
-              <div class="f2">
-                <div>
-                  <label class="label" for="unitPrice">대표 상품 단가 <span class="opt">(지킨 금액 계산용)</span></label>
-                  <input class="input" id="unitPrice" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="39000">
-                </div>
-                <div>
-                  <label class="label" for="coupon">사과·전환 쿠폰 <span class="opt">(원)</span></label>
-                  <input class="input" id="coupon" type="number" inputmode="numeric" min="0" max="50000" step="500" value="3000">
-                </div>
-              </div>
-              <div>
-                <label class="label" for="csInfo">반품 수거지 · CS 연락처</label>
-                <input class="input" id="csInfo" type="text" maxlength="60" value="서울 성동구 성수이로 00 · 010-0000-0000" placeholder="예: 서울 성동구 … · 010-0000-0000">
-                <p class="hintline">답변 하단 [교환·반품 안내]에 그대로 들어갑니다.</p>
-              </div>
-              <div>
-                <label class="label" for="policyNote">무료교환 · 부분환불 정책</label>
-                <textarea class="textarea short" id="policyNote" maxlength="160" placeholder="예: 불량·오배송은 왕복 배송비 무료 교환 1회, 사용감 있는 단순변심은 30% 부분환불">불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불</textarea>
-                <div class="presets" id="policyPresets">
-                  <button class="mini" type="button" data-policy="불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불">불량 무료교환 + 30% 부분환불</button>
-                  <button class="mini" type="button" data-policy="단순변심은 왕복 배송비 구매자 부담, 교환 1회 무료, 부분환불 없음">교환 1회 무료</button>
-                  <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 반품 불가">엄격 기준(반품 제한)</button>
-                </div>
-              </div>
-            </div>
-          </section>
+            </details>
+          </div>
         </div>
 
         <!-- right : 결과 -->
@@ -1394,7 +1482,7 @@ body.call-lock{overflow:hidden}
           <div class="empty" id="outEmpty">
             <div class="big" aria-hidden="true">💚</div>
             <strong>아직 대응 문장이 없어요</strong>
-            <p>주문 정보와 문의를 확인하고 <b>3단 클레임 대응 생성</b>을 누르면 안 A·안 B·케어 가이드와 <b>다음 할 일</b>까지 한 번에 나옵니다.</p>
+            <p>문의를 붙여넣고 <b>답변 2안 + 규정 근거 받기</b>를 누르면 안 A·안 B·규정 근거와 <b>다음 할 일</b>이 한 번에 나옵니다.</p>
           </div>
 
           <div class="loading-box" id="outLoading" hidden>
@@ -1406,6 +1494,55 @@ body.call-lock{overflow:hidden}
 
           <div class="result" id="outResult" hidden></div>
         </section>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= 3초 비교 / 안전 약속 ================= -->
+  <section class="section" id="compare" style="padding:40px 0 26px">
+    <div class="wrap">
+      <div class="sec-head slim" style="margin-bottom:18px">
+        <span class="eyebrow">WHY 답싹</span>
+        <h2>타사와 3초 비교</h2>
+      </div>
+      <div class="cmp3">
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
+            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
+          </div>
+          <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
+          <div class="c3-row">
+            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
+            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
+          </div>
+          <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
+        </article>
+
+        <article class="c3">
+          <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
+          <ul class="c3-safe">
+            <li><i aria-hidden="true">1</i><span><b>판매자센터 로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함(답싹 계정은 이메일만)</span></li>
+            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
+            <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- 홈 화면 앱 설치 -->
+      <p class="store-note">🔐 <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다.</p>
+      <div class="pwa-card" id="pwaCard">
+        <span class="pwa-ico" aria-hidden="true">📱</span>
+        <div class="pwa-t">
+          <b>홈 화면에 앱으로 설치</b>
+          <span>아이폰 Safari·안드로이드 Chrome에서 앱처럼 전체화면으로 열립니다 · 한 손 2터치</span>
+        </div>
+        <button class="btn" type="button" id="pwaBtn">홈 화면에 추가</button>
       </div>
     </div>
   </section>
@@ -1455,7 +1592,10 @@ body.call-lock{overflow:hidden}
     </div>
   </section>
 
-  <!-- ================= PLATFORMS ================= -->
+  </div>
+
+<div class="vpanel" id="panel-rules" role="tabpanel" aria-label="플랫폼 규정">
+<!-- ================= PLATFORMS ================= -->
   <section class="section" id="platforms" style="padding-top:44px;padding-bottom:44px">
     <div class="wrap">
       <div class="sec-head">
@@ -1467,14 +1607,204 @@ body.call-lock{overflow:hidden}
     </div>
   </section>
 
-  <!-- ================= MORE ================= -->
+  <!-- ================= FAQ ================= -->
+  <section class="section section-soft" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>규정·연동·저장, 많이 묻는 것들</h2>
+      </div>
+
+      <div class="faq">
+        <details class="qa">
+          <summary>플랫폼 연동(API)이 필요한가요?</summary>
+          <p>무료 체험·스타터의 <b>복붙 모드</b>는 연동이 전혀 필요 없습니다. 판매자센터에서 문의·리뷰를 복사해 붙여넣고, 나온 문장을 다시 붙여넣으면 끝입니다. API 키도, 사업자 서류도, 택배 계약 정보도 필요 없습니다. 프로의 원클릭 모드도 계정 비밀번호를 받지 않고, 크롬 확장이 화면 내용만 읽어 답변을 넣는 방식입니다.</p>
+        </details>
+        <details class="qa">
+          <summary>플랫폼 규정은 정확한가요?</summary>
+          <p>스마트스토어 판매관리 페널티, 쿠팡 판매자점수·반품 기준, 지그재그 검수·반품비, 에이블리 불량 판정 기준, 오늘의집 조립·반품배송비 정책, 네이버 톡톡 응답률 산정 기준을 각 사 공개 안내 기준으로 반영했습니다. <b>2026년 최신 전자상거래법 제17조·제18조 및 플랫폼별 판매자 정책 기준</b>이며, 정책은 수시로 바뀌므로 실제 처리 전 판매자센터 공지를 한 번 더 확인해 주세요. 답싹은 법률 자문 서비스가 아닙니다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener"><b>국가법령정보센터에서 법령 원문 보기 →</b></a></p>
+        </details>
+        <details class="qa">
+          <summary>고객 정보나 문의 내용이 저장되나요?</summary>
+          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(기기)에만 남습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 저장된 내용은 ‘전체 삭제’로 언제든 지울 수 있고, 다른 기기에서 로그인하면 내 가게 설정은 그대로 이어집니다.</p>
+        </details>
+        <details class="qa">
+          <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
+          <p>프로 플랜의 원클릭 모드는 <b>완전 자동 등록 ON/OFF</b>를 선택할 수 있습니다. ON으로 두면 일반·긍정 리뷰는 24시간 안에 자동 등록되고, 악성 클레임도 사장님이 미리 정해둔 반품·규정 선(예: 왕복 배송비 6,000원, 부분환불 30%까지) 안에서는 자동 발송됩니다. 그 선을 넘는 요구는 나가지 않고 <b>1클릭 확인</b> 대기로 남습니다.</p>
+        </details>
+        <details class="qa">
+          <summary>리뷰 삭제를 조건으로 보상을 제안하는 문구도 만들어 주나요?</summary>
+          <p>만들지 않습니다. 리뷰 삭제를 대가로 금품·쿠폰을 주는 방식은 표시·광고법과 플랫폼 정책 위반 소지가 있어, 답싹은 <b>문제 해결과 공개 답글</b> 중심으로 문장을 만듭니다. 허위·비방 리뷰는 플랫폼 신고 절차를 안내해 드립니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+<div class="vpanel" id="panel-pricing" role="tabpanel" aria-label="요금제">
+  <!-- ================= PRICING (무료 / 3,900 / 7,900 / 19,900 차이를 한눈에) ================= -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">PRICING</span>
+        <h2>무료로 시작하고, 필요할 때만 올리세요</h2>
+        <p>같은 문의를 붙여넣어도 요금제에 따라 <b>처리량 · 자동화 · 전화 응대</b>가 달라집니다. 카드 등록 없이 무료 10건부터.</p>
+      </div>
+
+      <div class="px-keys">
+        <span>🔌 API 키·계정 연결 0</span>
+        <span>📚 플랫폼 규정 + 전자상거래법 근거</span>
+        <span>💸 월 3,900원부터</span>
+      </div>
+
+      <div class="plans plans4">
+        <div class="plan">
+          <h3>무료</h3>
+          <p class="desc">일단 내 클레임으로 써보기</p>
+          <div class="price">0<small>원</small></div>
+          <ul>
+            <li>월 <b>10건</b> 답변 생성</li>
+            <li><b>복붙 모드</b> (설치·연동 없음)</li>
+            <li>6개 플랫폼 규정 · 법령 근거</li>
+            <li>케어 기록 10건</li>
+          </ul>
+          <a class="btn btn-ghost" href="#lab">무료로 체험</a>
+        </div>
+
+        <div class="plan">
+          <h3>스타터 <small class="pn">1인 셀러</small></h3>
+          <p class="desc">매일 클레임을 혼자 막는 셀러</p>
+          <div class="price">3,900<small>원 / 월</small></div>
+          <ul>
+            <li>무료의 모든 기능 <b>+</b></li>
+            <li><b>무제한</b> 답변 생성</li>
+            <li><b>내 스토어 정책 저장</b> (배송비·수거지·교환)</li>
+            <li>케어 기록 · 지킨 금액 <b>무제한</b></li>
+          </ul>
+          <a class="btn btn-primary" href="#lab">스타터로 시작</a>
+        </div>
+
+        <div class="plan pop">
+          <h3>프로 <small class="pn">자동화</small></h3>
+          <p class="desc">반복 클레임·여러 마켓을 자동으로</p>
+          <div class="price">7,900<small>원 / 월</small></div>
+          <ul>
+            <li>스타터의 모든 기능 <b>+</b></li>
+            <li><b>크롬 확장 원클릭</b> 입력 (6개 마켓)</li>
+            <li><b>완전 자동 등록</b> ON/OFF</li>
+            <li>악성 클레임 방어 템플릿 · 이의제기</li>
+            <li>팀 공유 3명</li>
+          </ul>
+          <a class="btn btn-dark" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">프로 신청 · 알림 받기</a>
+        </div>
+
+        <div class="plan call">
+          <h3>AI 전화 CS <small class="pn">전화까지</small></h3>
+          <p class="desc">감정 싸움은 전화로 끝내기</p>
+          <div class="price">19,900<small>원 / 월</small></div>
+          <ul>
+            <li>프로의 모든 기능 <b>+</b></li>
+            <li><b>AI 전화 응대 15콜</b> 포함 (초과 1콜 1,500원)</li>
+            <li><b>통화 녹취 요약 리포트</b> 자동 전달</li>
+            <li>악성 클레임 <b>전담 방어</b> 스크립트</li>
+          </ul>
+          <button class="btn btn-primary" type="button" data-call="1">📞 시범 통화 해보기</button>
+        </div>
+      </div>
+
+      <div class="ptable-wrap">
+        <table class="ptable">
+          <caption class="sr">답싹 요금제별 기능 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="f">기능</th>
+              <th scope="col">무료</th>
+              <th scope="col">스타터<br><small>3,900원</small></th>
+              <th scope="col" class="hl">프로<br><small>7,900원</small></th>
+              <th scope="col">AI 전화<br><small>19,900원</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">월 답변 생성</th><td>10건</td><td><b>무제한</b></td><td class="hl"><b>무제한</b></td><td><b>무제한</b></td></tr>
+            <tr><th scope="row">복붙 모드 (설치·API 없음)</th><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">6개 플랫폼 규정 + 법령 근거</th><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">내 스토어 정책 저장</th><td class="no">–</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">케어 기록 · 지킨 금액</th><td>10건</td><td>무제한</td><td class="hl">무제한</td><td>무제한</td></tr>
+            <tr><th scope="row">크롬 확장 원클릭 입력</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">완전 자동 등록 ON/OFF</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">동시 관리 마켓</th><td>1개</td><td>2개</td><td class="hl"><b>6개 전체</b></td><td><b>6개 전체</b></td></tr>
+            <tr><th scope="row">악성 클레임 방어</th><td>기본 문구</td><td>방어 템플릿</td><td class="hl">템플릿 + 이의제기</td><td><b>전담 방어</b></td></tr>
+            <tr><th scope="row">AI 전화 응대</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>15콜 포함</b></td></tr>
+            <tr><th scope="row">통화 요약 리포트</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">팀 공유</th><td class="no">–</td><td class="no">–</td><td class="hl">3명</td><td>3명</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ptable-hint">📱 좁은 화면에서는 표를 옆으로 넘겨 보세요 · 모든 금액 부가세 포함</p>
+
+      <div class="px-cmp">
+        <b>경쟁 서비스와 비교</b>
+        <div class="px-row"><span>자동 연동형 CS AI</span><em>월 9,900~59,000원 · API 키·계정 연동 세팅 필요</em></div>
+        <div class="px-row"><span>사람 전화 CS 외주</span><em>월 25~39만 원대</em></div>
+        <div class="px-row ours"><span>답싹</span><em>월 3,900원부터 · API 연결 없이 1초 · 규정·법령 근거 포함</em></div>
+      </div>
+
+      <p class="plan-note">부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
+    </div>
+  </section>
+
+<!-- ================= CTA ================= -->
+  <section class="section" id="launch">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cb-txt">
+          <h2>정식 출시 알림 신청 · 초기 혜택 받기</h2>
+          <p>스타터·프로 결제, 크롬 확장(<b>완전 자동 등록 ON/OFF</b>), AI 전화 CS가 열리는 날 신청하신 이메일로 먼저 알려드립니다. 초기 할인과 우선 초대도 함께 보내드리고, 카드 정보는 받지 않습니다.</p>
+        </div>
+        <div class="cb-act">
+          <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">알림 신청하기 →</a>
+          <a class="btn btn-ghost" href="#lab">먼저 무료로 써보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="vpanel" id="panel-ext" role="tabpanel" aria-label="크롬 확장">
+<!-- ================= MORE ================= -->
   <section class="section section-soft" id="more">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow">MORE</span>
-        <h2>조금 더 알고 싶다면</h2>
-        <p>필요할 때만 펼쳐보세요.</p>
+        <span class="eyebrow">CHROME EXTENSION</span>
+        <h2>판매자센터 옆에서 바로 쓰는 확장</h2>
+        <p>설치 3초 · 비밀번호·API 수집 0 · 자동 등록도 규정 선 안에서만</p>
       </div>
+
+      <!-- 크롬 확장 베타 -->
+      <div class="ext-card" id="extension">
+        <div class="ext-head">
+          <span class="ext-ico" aria-hidden="true">🧩</span>
+          <div class="ext-h-t">
+            <b>크롬 확장 베타 · 3초 설치</b>
+            <span>판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼 — 비번·API 수집 0</span>
+          </div>
+          <span class="ext-badge">베타 · 스토어 심사 전</span>
+        </div>
+        <ol class="ext-steps">
+          <li><b>1. ZIP 내려받기</b><span>dapssak-chrome-extension.zip (약 17KB)</span></li>
+          <li><b>2. 압축 풀고 chrome://extensions</b><span>주소창에 입력 후 오른쪽 위 ‘개발자 모드’ 켜기</span></li>
+          <li><b>3. ‘압축해제된 확장 프로그램을 로드’</b><span>풀어둔 extension 폴더를 선택하면 끝</span></li>
+        </ol>
+        <div class="ext-act">
+          <a class="btn btn-primary" href="dapssak-chrome-extension.zip" download>⬇ 베타 ZIP 다운로드</a>
+          <a class="btn btn-ghost" href="mock-seller.html" target="_blank" rel="noopener">🧪 모의 판매자센터에서 확장 써보기</a>
+          <a class="btn btn-ghost" href="https://github.com/kjoo95/dapssak/tree/main/extension" target="_blank" rel="noopener">소스 보기 (GitHub)</a>
+        </div>
+        <p class="ext-note">⚠️ 크롬 웹 스토어 공식 심사 전 시제품입니다. 서명되지 않은 확장이라 설치할 때 경고 문구가 뜰 수 있고, 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있습니다. 로그인 정보·비밀번호·API 키는 읽지도 저장하지도 않으며, 초안 문장을 입력칸에 넣는 일만 합니다. 자동 모드도 위험 신호가 보이면 먼저 멈추고 ‘사장님 확인’을 기다립니다.</p>
+        <p class="ext-note" style="border:0;padding-top:0;margin-top:6px">지원 화면: 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·네이버 톡톡<br>판매자 계정이 없어도 <a href="mock-seller.html">🧪 모의 판매자센터</a>에서 실제 화면 구조로 먼저 시험해 볼 수 있습니다(전부 가짜 데이터).</p>
+      </div>
+      <p class="more-lead">더 알아보기</p>
 
       <div class="more-grid">
         <details class="mcard">
@@ -1590,152 +1920,17 @@ body.call-lock{overflow:hidden}
         </details>
       </div>
 
-      <!-- 크롬 확장 베타 -->
-      <div class="ext-card" id="extension">
-        <div class="ext-head">
-          <span class="ext-ico" aria-hidden="true">🧩</span>
-          <div class="ext-h-t">
-            <b>크롬 확장 베타 · 3초 설치</b>
-            <span>판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼 — 비번·API 수집 0</span>
-          </div>
-          <span class="ext-badge">베타 · 스토어 심사 전</span>
-        </div>
-        <ol class="ext-steps">
-          <li><b>1. ZIP 내려받기</b><span>dapssak-chrome-extension.zip (약 17KB)</span></li>
-          <li><b>2. 압축 풀고 chrome://extensions</b><span>주소창에 입력 후 오른쪽 위 ‘개발자 모드’ 켜기</span></li>
-          <li><b>3. ‘압축해제된 확장 프로그램을 로드’</b><span>풀어둔 extension 폴더를 선택하면 끝</span></li>
-        </ol>
-        <div class="ext-act">
-          <a class="btn btn-primary" href="dapssak-chrome-extension.zip" download>⬇ 베타 ZIP 다운로드</a>
-          <a class="btn btn-ghost" href="mock-seller.html" target="_blank" rel="noopener">🧪 모의 판매자센터에서 확장 써보기</a>
-          <a class="btn btn-ghost" href="https://github.com/kjoo95/dapssak/tree/main/extension" target="_blank" rel="noopener">소스 보기 (GitHub)</a>
-        </div>
-        <p class="ext-note">⚠️ 크롬 웹 스토어 공식 심사 전 시제품입니다. 서명되지 않은 확장이라 설치할 때 경고 문구가 뜰 수 있고, 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있습니다. 로그인 정보·비밀번호·API 키는 읽지도 저장하지도 않으며, 초안 문장을 입력칸에 넣는 일만 합니다. 자동 모드도 위험 신호가 보이면 먼저 멈추고 ‘사장님 확인’을 기다립니다.</p>
-        <p class="ext-note" style="border:0;padding-top:0;margin-top:6px">지원 화면: 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·네이버 톡톡<br>판매자 계정이 없어도 <a href="mock-seller.html">🧪 모의 판매자센터</a>에서 실제 화면 구조로 먼저 시험해 볼 수 있습니다(전부 가짜 데이터).</p>
-      </div>
     </div>
   </section>
 
-  <!-- ================= PRICING ================= -->
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">PRICING</span>
-        <h2>커피 한 잔 값으로</h2>
-        <p>카드 등록 없이 무료로 시작하고 언제든 해지하세요.</p>
-      </div>
-
-      <div class="plans">
-        <div class="plan">
-          <h3>무료 체험</h3>
-          <p class="desc">일단 내 클레임으로 써보고 싶은 셀러님께</p>
-          <div class="price">0<small>원 / 월</small></div>
-          <ul>
-            <li>월 <b>10건</b> 3단 대응 생성</li>
-            <li>6개 플랫폼 모두 사용</li>
-            <li><b>복붙 모드</b> (설치·연동 없음)</li>
-            <li>고객 케어 기록 10건까지</li>
-          </ul>
-          <a class="btn btn-ghost" href="#lab">무료로 체험하기</a>
-        </div>
-
-        <div class="plan pop">
-          <h3>스타터</h3>
-          <p class="desc">매일 클레임을 혼자 막는 1인 셀러</p>
-          <div class="price">3,900<small>원 / 월</small></div>
-          <ul>
-            <li><b>무제한</b> 클레임 케어</li>
-            <li><b>복붙 모드</b> — API 키·설치 없이 3초</li>
-            <li><b>내 스토어 정책 저장</b> (배송비·수거지·교환 정책)</li>
-            <li>케어 기록·지킨 금액 대시보드</li>
-            <li>셀러 행동 가이드 전체</li>
-          </ul>
-          <a class="btn btn-primary" href="#lab">스타터로 시작하기</a>
-        </div>
-
-        <div class="plan">
-          <h3>프로</h3>
-          <p class="desc">반복 클레임이 많고 팀으로 운영하는 셀러</p>
-          <div class="price">7,900<small>원 / 월</small></div>
-          <ul>
-            <li>스타터의 모든 기능</li>
-            <li><b>원클릭 크롬 확장</b> (베타)</li>
-            <li><b>완전 자동 등록 ON/OFF</b> — 규정 선 안에서 자동, 넘으면 1클릭 확인</li>
-            <li>팀 공유 3명 · 정책 프리셋 3개</li>
-            <li>정책 변경 알림 · 이의제기 템플릿</li>
-          </ul>
-          <a class="btn btn-dark" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">프로 플랜 신청 · 알림 받기</a>
-        </div>
-      </div>
-
-      <div class="callplan" style="margin-top:16px">
-        <div class="cp-txt">
-          <strong>AI 전화 CS · 콜 플랜</strong>
-          <p>사람 전화 CS 외주(월 25~39만 원대) 대신, AI가 먼저 전화해 안내하고 요약을 보냅니다. 프로 플랜에 애드온으로 붙일 수 있습니다.</p>
-        </div>
-        <div class="cp-price">19,900원<small>월 15콜 포함 · 연동 예정</small></div>
-        <button class="btn btn-primary" type="button" data-call="1" style="padding:12px 16px;font-size:13px;border-radius:11px">📞 시범 통화 해보기</button>
-      </div>
-
-      <p class="plan-note">부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
-    </div>
-  </section>
-
-  <!-- ================= FAQ ================= -->
-  <section class="section section-soft" id="faq">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">FAQ</span>
-        <h2>시작하기 전에 많이 묻는 것들</h2>
-      </div>
-
-      <div class="faq">
-        <details class="qa">
-          <summary>플랫폼 연동(API)이 필요한가요?</summary>
-          <p>무료 체험·스타터의 <b>복붙 모드</b>는 연동이 전혀 필요 없습니다. 판매자센터에서 문의·리뷰를 복사해 붙여넣고, 나온 문장을 다시 붙여넣으면 끝입니다. API 키도, 사업자 서류도, 택배 계약 정보도 필요 없습니다. 프로의 원클릭 모드도 계정 비밀번호를 받지 않고, 크롬 확장이 화면 내용만 읽어 답변을 넣는 방식입니다.</p>
-        </details>
-        <details class="qa">
-          <summary>플랫폼 규정은 정확한가요?</summary>
-          <p>스마트스토어 판매관리 페널티, 쿠팡 판매자점수·반품 기준, 지그재그 검수·반품비, 에이블리 불량 판정 기준, 오늘의집 조립·반품배송비 정책, 네이버 톡톡 응답률 산정 기준을 각 사 공개 안내 기준으로 반영했습니다. <b>2026년 최신 전자상거래법 제17조·제18조 및 플랫폼별 판매자 정책 기준</b>이며, 정책은 수시로 바뀌므로 실제 처리 전 판매자센터 공지를 한 번 더 확인해 주세요. 답싹은 법률 자문 서비스가 아닙니다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener"><b>국가법령정보센터에서 법령 원문 보기 →</b></a></p>
-        </details>
-        <details class="qa">
-          <summary>고객 정보나 문의 내용이 저장되나요?</summary>
-          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(기기)에만 남습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 저장된 내용은 ‘전체 삭제’로 언제든 지울 수 있고, 다른 기기에서 로그인하면 내 가게 설정은 그대로 이어집니다.</p>
-        </details>
-        <details class="qa">
-          <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
-          <p>프로 플랜의 원클릭 모드는 <b>완전 자동 등록 ON/OFF</b>를 선택할 수 있습니다. ON으로 두면 일반·긍정 리뷰는 24시간 안에 자동 등록되고, 악성 클레임도 사장님이 미리 정해둔 반품·규정 선(예: 왕복 배송비 6,000원, 부분환불 30%까지) 안에서는 자동 발송됩니다. 그 선을 넘는 요구는 나가지 않고 <b>1클릭 확인</b> 대기로 남습니다.</p>
-        </details>
-        <details class="qa">
-          <summary>리뷰 삭제를 조건으로 보상을 제안하는 문구도 만들어 주나요?</summary>
-          <p>만들지 않습니다. 리뷰 삭제를 대가로 금품·쿠폰을 주는 방식은 표시·광고법과 플랫폼 정책 위반 소지가 있어, 답싹은 <b>문제 해결과 공개 답글</b> 중심으로 문장을 만듭니다. 허위·비방 리뷰는 플랫폼 신고 절차를 안내해 드립니다.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CTA ================= -->
-  <section class="section" id="launch">
-    <div class="wrap">
-      <div class="cta-band">
-        <div class="cb-txt">
-          <h2>정식 출시 알림 신청 · 초기 혜택 받기</h2>
-          <p>스타터·프로 결제, 크롬 확장(<b>완전 자동 등록 ON/OFF</b>), AI 전화 CS가 열리는 날 신청하신 이메일로 먼저 알려드립니다. 초기 할인과 우선 초대도 함께 보내드리고, 카드 정보는 받지 않습니다.</p>
-        </div>
-        <div class="cb-act">
-          <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">알림 신청하기 →</a>
-          <a class="btn btn-ghost" href="#lab">먼저 무료로 써보기</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <footer>
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span> 답싹</a>
-      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.3 (상품 성향 14종) · © 2026 Dapssak<br>
+      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.5 (탭 첫 화면 · 요금제 비교) · © 2026 Dapssak<br>
       본 서비스는 법률 자문이 아닙니다. 인용한 플랫폼 정책은 2026년 12월 공개 자료 기준이며, 실제 처리 전 각 판매자센터 공지를 확인하세요.</p>
     </div>
     <div class="links">
@@ -4880,6 +5075,49 @@ body.call-lock{overflow:hidden}
     }
   }
 
+
+  /* ---------- v11: 첫 화면 탭 (체험 / 규정 / 요금제 / 확장 / 기록) ---------- */
+  var TABS = { try: 'panel-try', rules: 'panel-rules', pricing: 'panel-pricing', ext: 'panel-ext' };
+  var HASH_TAB = { '': 'try', top: 'try', lab: 'try', compare: 'try', record: 'try', platforms: 'rules', faq: 'rules', pricing: 'pricing', extension: 'ext', more: 'ext' };
+  var TAB_HASH = { try: '', rules: '#platforms', pricing: '#pricing', ext: '#extension' };
+
+  function setTab(name, opts) {
+    opts = opts || {};
+    if (name === 'records') { openRecords(); return; }
+    if (!TABS[name]) name = 'try';
+    Object.keys(TABS).forEach(function (k) {
+      var p = document.getElementById(TABS[k]);
+      if (p) p.classList.toggle('on', k === name);
+    });
+    $$('#tabbar .tb').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    state.tab = name;
+    if (opts.silent !== true) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function onTabClick(e) {
+    var b = e.target.closest('[data-tab]');
+    if (!b) return;
+    var name = b.getAttribute('data-tab');
+    if (name === 'records') { openRecords(); return; }
+    setTab(name);
+    try { history.replaceState(null, '', location.pathname + location.search + (TAB_HASH[name] || '')); } catch (err) { }
+  }
+
+  function routeTabs() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h === 'records') return;
+    var t = HASH_TAB[h] || 'try';
+    setTab(t, { silent: true });
+    if (h && h !== 'top') {
+      var el = document.getElementById(h);
+      if (el) setTimeout(function () { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }, 60);
+    }
+  }
+
   function goLab() {
     var lab = document.getElementById('lab');
     if (lab) lab.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -7443,12 +7681,14 @@ body.call-lock{overflow:hidden}
     $('#platGrid').addEventListener('click', function (e) {
       var b = e.target.closest('[data-p]');
       if (!b) return;
-      /* 위쪽 내용(예시·칩) 높이가 바뀌어도 누른 카드는 그 자리에 있도록 스크롤을 보정한다 */
-      var before = b.getBoundingClientRect().top;
-      var y = window.scrollY;
       selectPlatform(b.getAttribute('data-p'), true);
-      var after = b.getBoundingClientRect().top;
-      if (Math.abs(after - before) > 0.5) window.scrollTo(0, Math.max(0, y + (after - before)));
+      /* 규정 카드는 체험 탭으로 이어지게 — 누르면 그 규정으로 체험 화면이 열린다 */
+      setTab('try', { silent: true });
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { }
+      setTimeout(function () {
+        var lab = document.getElementById('lab');
+        if (lab) { try { lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { } }
+      }, 40);
     });
 
     // 상품 성향
@@ -7623,8 +7863,8 @@ body.call-lock{overflow:hidden}
       renderRecords();
       toast('고객 케어 기록을 모두 지웠어요');
     });
-    window.addEventListener('hashchange', routeRecords);
-    window.addEventListener('popstate', routeRecords);
+    window.addEventListener('hashchange', function () { routeRecords(); routeTabs(); });
+    window.addEventListener('popstate', function () { routeRecords(); routeTabs(); });
 
     // clear all (two-step)
     $('#clearAll').addEventListener('click', function () {
@@ -7771,7 +8011,10 @@ body.call-lock{overflow:hidden}
     initAuth();
     /* 상단 📅 기록 배지 + #records 로 바로 열기(새로고침·공유 링크) */
     updateNavRec();
+    var tabbarEl = $('#tabbar');
+    if (tabbarEl) tabbarEl.addEventListener('click', onTabClick);
     routeRecords();
+    routeTabs();
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
     }
