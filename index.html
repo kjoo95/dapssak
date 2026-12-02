@@ -1071,6 +1071,10 @@ body.call-lock{overflow:hidden}
 .beta-bar{margin:0;padding:11px 24px;text-align:center;font-size:12.2px;font-weight:700;color:var(--green);background:linear-gradient(180deg,#eef8f2,#e6f4ec);border-bottom:1px solid var(--mint-line);letter-spacing:-.015em}
 .beta-bar b{font-weight:900}
 .soon{display:inline-block;vertical-align:middle;margin-left:6px;font-size:9.6px;font-weight:900;letter-spacing:-.02em;color:#8a6a12;background:#fff7e3;border:1px solid #f2e3b8;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.tb-soon{font-size:8.8px;font-weight:900;letter-spacing:-.02em;color:#8a6a12;background:#fff7e3;border:1px solid #f2e3b8;border-radius:999px;padding:1px 5px;line-height:1.35}
+.tb.on .tb-soon{color:#fff;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38)}
+.soonbox{margin:10px 0 8px;border:1px dashed #cfe0d6;background:#f6faf8;border-radius:11px;padding:10px 11px;font-size:11px;line-height:1.55;color:var(--body)}
+.soonbox b{color:var(--green)}
 .soon.demo{color:var(--green-3);background:var(--mint);border-color:var(--mint-line)}
 @media (max-width:640px){
   .howto{display:flex;font-size:11px;gap:5px}
@@ -1313,7 +1317,7 @@ body.rv-on .tabbar{display:none}
     <button class="tb on" type="button" data-tab="try" role="tab" aria-selected="true">⚡ 1초 답변</button>
     <button class="tb" type="button" data-tab="rules" role="tab" aria-selected="false">📋 규정</button>
     <button class="tb" type="button" data-tab="pricing" role="tab" aria-selected="false">💎 요금제</button>
-    <button class="tb" type="button" data-tab="ext" role="tab" aria-selected="false">🧩 크롬 확장</button>
+    <button class="tb" type="button" data-tab="ext" role="tab" aria-selected="false">🧩 크롬 확장 <span class="tb-soon">연구 중</span></button>
     <button class="tb" type="button" data-tab="records" role="tab" aria-selected="false">📅 기록</button>
   </div>
 </div>
@@ -1356,7 +1360,7 @@ body.rv-on .tabbar{display:none}
     <div class="wrap">
       <p class="hero-badge nokey-badge">🟢 <b>현재 무료 베타</b> · 회원가입·로그인 없이 바로 체험 · API 키·카드 등록 없이 <b>1초</b></p>
       <h1>까다로운 클레임,<br><b>규정 근거로 당당하게</b> 답하세요.</h1>
-      <p class="hero-sub">붙여넣기 → <b>2026 최신 법령·마켓 규정 근거</b> 확인 → 복사해서 바로 전송. 일반 AI와 다른 점은 <b>법령 원문 링크</b>와 <b>금칙어 자동 차단</b>입니다.</p>
+      <p class="hero-sub">붙여넣기 → <b>2026 최신 법령·마켓 규정 근거</b> 확인 → 복사해서 바로 전송. 고객 문의는 <b>외부 AI 서버로 보내지 않고</b>, 내 기기 브라우저 안의 <b>2026 법령·플랫폼 규정 엔진</b>이 1초 만에 답변 2안과 근거를 조합합니다. 일반 AI와 다른 점은 <b>법령 원문 링크</b>와 <b>금칙어 자동 차단</b>입니다.</p>
       <p class="howto"><span>① 문의 붙여넣기</span><i aria-hidden="true">→</i><span>② 2026 법령·규정 근거</span><i aria-hidden="true">→</i><span>③ 복사해 전송</span></p>
     </div>
   </section>
@@ -1421,7 +1425,7 @@ body.rv-on .tabbar{display:none}
               <span class="spin" aria-hidden="true"></span>
               <span id="genLabel">답변 2안 + 규정 근거 받기</span>
             </button>
-            <p class="hintline" style="text-align:center">입력한 문의는 서버로 전송되지 않고 브라우저(기기)에서만 처리·보관됩니다 · 무료 10건</p>
+            <p class="hintline" style="text-align:center">고객 문의는 외부 AI 서버로 보내지 않습니다 · 내 기기 브라우저 안의 <b>2026 법령·플랫폼 규정 엔진</b>이 답변 2안과 근거를 조합 · 무료 10건</p>
 
             <details class="adv" id="advBox">
               <summary>주문 정보 · 상품 성향 · 답변 톤 · 내 스토어 설정 <span class="adv-opt">선택 · 더 정확한 답변</span></summary>
@@ -1705,7 +1709,7 @@ body.rv-on .tabbar{display:none}
       <div class="faq">
         <details class="qa">
           <summary>플랫폼 연동(API)이 필요한가요?</summary>
-          <p>무료 체험·스타터의 <b>복붙 모드</b>는 연동이 전혀 필요 없습니다. 판매자센터에서 문의·리뷰를 복사해 붙여넣고, 나온 문장을 다시 붙여넣으면 끝입니다. API 키도, 사업자 서류도, 택배 계약 정보도 필요 없습니다. 프로의 원클릭 모드도 계정 비밀번호를 받지 않고, 크롬 확장이 화면 내용만 읽어 답변을 넣는 방식입니다.</p>
+          <p>무료 체험·스타터의 <b>복붙 모드</b>는 연동이 전혀 필요 없습니다. 판매자센터에서 문의·리뷰를 복사해 붙여넣고, 나온 문장을 다시 붙여넣으면 끝입니다. API 키도, 사업자 서류도, 택배 계약 정보도 필요 없습니다. 크롬 확장(베타)도 계정 비밀번호를 받지 않고 화면 내용만 읽어 <b>초안을 입력칸에 넣는 데까지만</b> 합니다. 등록 버튼은 사장님이 직접 누르며, 자동 등록은 아직 <b>연구 중 · 출시 예정</b>입니다.</p>
         </details>
         <details class="qa">
           <summary>플랫폼 규정은 정확한가요?</summary>
@@ -1713,11 +1717,11 @@ body.rv-on .tabbar{display:none}
         </details>
         <details class="qa">
           <summary>고객 정보나 문의 내용이 저장되나요?</summary>
-          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(기기)에만 남습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 저장된 내용은 ‘전체 삭제’로 언제든 지울 수 있고, 다른 기기에서 로그인하면 내 가게 설정은 그대로 이어집니다.</p>
+          <p>아니요. 입력한 문의와 생성된 답변은 <b>외부 AI 서버로 전송되지 않고</b> 이 브라우저(기기) 안에서만 처리·보관됩니다. 답변은 브라우저에 내장된 <b>2026 법령·플랫폼 규정 엔진</b>이 규정·법령 조문을 조합해 만들며, 외부 AI에 문의를 보내 생성하지 않습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 저장된 내용은 ‘전체 삭제’로 언제든 지울 수 있고, 다른 기기에서 로그인하면 내 가게 설정은 그대로 이어집니다.</p>
         </details>
         <details class="qa">
-          <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
-          <p>프로 플랜의 원클릭 모드는 <b>완전 자동 등록 ON/OFF</b>를 선택할 수 있습니다. ON으로 두면 일반·긍정 리뷰는 24시간 안에 자동 등록되고, 악성 클레임도 사장님이 미리 정해둔 반품·규정 선(예: 왕복 배송비 6,000원, 부분환불 30%까지) 안에서는 자동 발송됩니다. 그 선을 넘는 요구는 나가지 않고 <b>1클릭 확인</b> 대기로 남습니다.</p>
+          <summary>답변 등록까지 자동으로 해주나요? (자동 등록은 연구 중)</summary>
+          <p>아직 아닙니다. <b>완전 자동 등록은 연구 중 · 출시 예정</b>이고, 지금 실제로 동작하는 것은 복사해서 판매자센터에 직접 붙여넣는 <b>복붙 모드</b>와 크롬 확장의 <b>초안 입력(베타)</b>까지입니다. 자동 등록을 도입하더라도 별점 1~2점·반품·판매자 귀책·막무가내 클레임처럼 위험한 건은 자동 발송하지 않고 <b>1클릭 확인</b> 대기로 남기는 방식만 검토하고 있습니다.</p>
         </details>
         <details class="qa">
           <summary>리뷰 삭제를 조건으로 보상을 제안하는 문구도 만들어 주나요?</summary>
@@ -1736,23 +1740,24 @@ body.rv-on .tabbar{display:none}
     <div class="wrap">
       <div class="sec-head slim" style="margin-bottom:18px">
         <span class="eyebrow">WHY 답싹</span>
-        <h2>타사와 3초 비교</h2>
+        <h2>일반 ChatGPT와 3초 비교</h2>
+        <p style="margin:7px 0 0;font-size:13px;color:var(--muted)">쇼핑몰 클레임은 문장만으로는 부족합니다. 규정 근거·금칙어·가게 정책이 함께 있어야 합니다.</p>
       </div>
       <div class="cmp3">
         <article class="c3">
           <div class="c3-t"><span class="ce" aria-hidden="true">🔌</span> 연동 간편</div>
           <div class="c3-row">
-            <p class="c3-them"><b>타사</b>API 키 발급 · 복잡한 설정 10분</p>
-            <p class="c3-ours"><b>답싹</b>크롬 1클릭 <strong>3초</strong> · 비번/API 수집 <strong>0</strong></p>
+            <p class="c3-them"><b>일반 ChatGPT</b>플랫폼 규정·법령을 매번 찾아 프롬프트에 붙여야</p>
+            <p class="c3-ours"><b>답싹</b>6개 플랫폼 2026 규정·법령 원문 내장 · API 키 없이 <strong>3초</strong></p>
           </div>
           <p class="cmp-note">복붙 모드는 설치조차 없습니다</p>
         </article>
 
         <article class="c3">
-          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 가격 &amp; 말투 이식</div>
+          <div class="c3-t"><span class="ce" aria-hidden="true">💸</span> 지금 쓰는 비용</div>
           <div class="c3-row">
-            <p class="c3-them"><b>타사</b>월 2~5만 원 · 세팅은 대행사 몫</p>
-            <p class="c3-ours"><b>답싹</b>월 <strong>3,900</strong>/<strong>7,900</strong>원 · 기존 답변 예시 <strong>3개</strong>만 넣으면 내 가게 말투 <strong>1분</strong> 이식</p>
+            <p class="c3-them"><b>일반 ChatGPT</b>무료로 문장은 만들지만 가게 정책 저장·금칙어 차단은 없음</p>
+            <p class="c3-ours"><b>답싹</b>지금 <strong>무료 베타</strong> · 출시 후 <strong>3,900</strong>/<strong>7,900</strong>원 예정</p>
           </div>
           <p class="cmp-note">카드 등록 없이 무료 10건부터</p>
         </article>
@@ -1761,7 +1766,7 @@ body.rv-on .tabbar{display:none}
           <div class="c3-t"><span class="ce" aria-hidden="true">🛡️</span> 3가지 안전 약속</div>
           <ul class="c3-safe">
             <li><i aria-hidden="true">1</i><span><b>판매자센터 로그인·비번은 서버로 가지 않습니다</b> — 화면 읽기만, 저장 안 함(답싹 계정은 이메일만)</span></li>
-            <li><i aria-hidden="true">2</i><span><b>위험한 건은 절대 자동 발송 안 함</b> — 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
+            <li><i aria-hidden="true">2</i><span><b>위험한 건은 자동 발송하지 않습니다</b> — 자동 등록은 연구 중이며, 도입하더라도 별점 1~2점·반품·판매자 귀책·막무가내 클레임은 멈추고 확인 대기</span></li>
             <li><i aria-hidden="true">3</i><span><b>매크로 금지 · 사람 속도 도우미</b> — 정해진 주기 대량 발송 없이 한 건씩</span></li>
           </ul>
         </article>
@@ -1775,13 +1780,13 @@ body.rv-on .tabbar{display:none}
       <div class="sec-head">
         <span class="eyebrow">PRICING</span>
         <h2>무료로 시작하고, 필요할 때만 올리세요</h2>
-        <p>같은 문의를 붙여넣어도 요금제에 따라 <b>처리량 · 자동화 · 전화 응대</b>가 달라집니다. <b>베타 기간에는 무료로 체험</b>하고, 유료 플랜·AI 전화·자동 등록은 정식 출시 때 열립니다.</p>
+        <p>지금 실제로 동작하는 핵심은 <b>복붙 답변 + 2026 법령·규정 원문 근거</b>입니다. <b>베타 기간에는 무료로 체험</b>하고, 유료 플랜·자동 등록·AI 전화는 정식 출시 때 열립니다.</p>
       </div>
 
       <div class="px-keys">
         <span>🔌 API 키·계정 연결 0</span>
         <span>📚 플랫폼 규정 + 전자상거래법 근거</span>
-        <span>💸 월 3,900원부터</span>
+        <span>💸 지금 무료 베타 · 출시 후 3,900원부터</span>
       </div>
 
       <div class="plans plans4">
@@ -1817,8 +1822,8 @@ body.rv-on .tabbar{display:none}
           <div class="price">7,900<small>원 / 월</small></div>
           <ul>
             <li>스타터의 모든 기능 <b>+</b></li>
-            <li><b>크롬 확장 원클릭</b> 입력 (6개 마켓)</li>
-            <li><b>완전 자동 등록</b> ON/OFF</li>
+            <li><b>크롬 확장 초안 입력</b> (6개 마켓 · 베타)</li>
+            <li><b>자동 등록</b> ON/OFF <span class="soon" style="margin-left:2px">연구 중</span></li>
             <li>악성 클레임 방어 템플릿 · 이의제기</li>
             <li>팀 공유 3명</li>
           </ul>
@@ -1826,15 +1831,16 @@ body.rv-on .tabbar{display:none}
         </div>
 
         <div class="plan call">
-          <h3>AI 전화 CS <small class="pn">전화까지</small><span class="soon demo">시범 체험</span></h3>
-          <p class="desc">감정 싸움은 전화로 끝내기</p>
-          <div class="price">19,900<small>원 / 월</small></div>
+          <h3>AI 전화 CS <small class="pn">전화까지</small><span class="soon">출시 예정</span></h3>
+          <p class="desc">감정 싸움은 전화로 끝내기 · 연구 중</p>
+          <div class="price">19,900<small>원 / 월 (예정)</small></div>
           <ul>
             <li>프로의 모든 기능 <b>+</b></li>
-            <li><b>AI 전화 응대 15콜</b> 포함 (초과 1콜 1,500원 · 1통화 2~3분)</li>
-            <li><b>통화 녹취 요약 리포트</b> 자동 전달</li>
+            <li><b>AI 전화 응대 15콜</b> 예정 (초과 1콜 1,500원 · 1통화 2~3분)</li>
+            <li><b>통화 녹취 요약 리포트</b> 자동 전달 예정</li>
             <li>악성 클레임 <b>전담 방어</b> 스크립트</li>
           </ul>
+          <div class="soonbox">🧪 <b>출시 예정(연구 중)</b> — 정식 오픈 시 어설픈 기계음 대신 <b>자연스러운 AI 음성</b>으로 지원할 예정입니다. 지금은 시범 재생 없이 역할 분담 기준과 알림 신청만 안내합니다.</div>
           <div class="rolesplit">
             <b>AI 전화 역할 분담 기준</b>
             <dl>
@@ -1843,7 +1849,7 @@ body.rv-on .tabbar{display:none}
               <div class="r3"><dt>정중 종료</dt><dd>욕설·협박 — 종료 안내 후 시각·녹취 기록 보관</dd></div>
             </dl>
           </div>
-          <button class="btn btn-primary" type="button" data-call="1">📞 시범 통화 해보기</button>
+          <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">🔔 AI 전화 출시 알림 신청</a>
         </div>
       </div>
 
@@ -1856,7 +1862,7 @@ body.rv-on .tabbar{display:none}
               <th scope="col">무료</th>
               <th scope="col">스타터<br><small>3,900원</small></th>
               <th scope="col" class="hl">프로<br><small>7,900원</small></th>
-              <th scope="col">AI 전화<br><small>19,900원</small></th>
+              <th scope="col">AI 전화<br><small>19,900원</small><br><small>출시 예정</small></th>
             </tr>
           </thead>
           <tbody>
@@ -1865,13 +1871,13 @@ body.rv-on .tabbar{display:none}
             <tr><th scope="row">6개 플랫폼 규정 + 법령 근거</th><td class="yes">✓</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">내 스토어 정책 저장</th><td class="no">–</td><td class="yes">✓</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">케어 기록 · 지킨 금액</th><td>10건</td><td>무제한</td><td class="hl">무제한</td><td>무제한</td></tr>
-            <tr><th scope="row">크롬 확장 원클릭 입력</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">완전 자동 등록 ON/OFF</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">크롬 확장 초안 입력 (베타)</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">자동 등록 ON/OFF (연구 중)</th><td class="no">–</td><td class="no">–</td><td class="hl yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">동시 관리 마켓</th><td>1개</td><td>2개</td><td class="hl"><b>6개 전체</b></td><td><b>6개 전체</b></td></tr>
             <tr><th scope="row">악성 클레임 방어</th><td>기본 문구</td><td>방어 템플릿</td><td class="hl">템플릿 + 이의제기</td><td><b>전담 방어</b></td></tr>
-            <tr><th scope="row">AI 전화 역할 분담</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>AI 쉬운 문의 · 화난 고객 이관 · 욕설 정중 종료</b></td></tr>
-            <tr><th scope="row">AI 전화 응대</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>15콜 포함</b></td></tr>
-            <tr><th scope="row">통화 요약 리포트</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">AI 전화 역할 분담 (예정)</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>AI 쉬운 문의 · 화난 고객 이관 · 욕설 정중 종료</b></td></tr>
+            <tr><th scope="row">AI 전화 응대 (예정)</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td><b>15콜 포함</b></td></tr>
+            <tr><th scope="row">통화 요약 리포트 (예정)</th><td class="no">–</td><td class="no">–</td><td class="hl">애드온</td><td class="yes">✓</td></tr>
             <tr><th scope="row">팀 공유</th><td class="no">–</td><td class="no">–</td><td class="hl">3명</td><td>3명</td></tr>
           </tbody>
         </table>
@@ -1879,13 +1885,12 @@ body.rv-on .tabbar{display:none}
       <p class="ptable-hint">📱 좁은 화면에서는 표를 옆으로 넘겨 보세요 · 모든 금액 부가세 포함</p>
 
       <div class="px-cmp">
-        <b>경쟁 서비스와 비교</b>
-        <div class="px-row"><span>자동 연동형 CS AI</span><em>월 9,900~59,000원 · API 키·계정 연동 세팅 필요</em></div>
-        <div class="px-row"><span>사람 전화 CS 외주</span><em>월 25~39만 원대</em></div>
-        <div class="px-row ours"><span>답싹</span><em>월 3,900원부터 · API 연결 없이 1초 · 규정·법령 근거 포함</em></div>
+        <b>일반 ChatGPT(무료) vs 답싹(무료 베타)</b>
+        <div class="px-row"><span>일반 ChatGPT (무료)</span><em>문장은 만들어 주지만 쇼핑몰 2026 규정·법령 <b>원문 링크</b>, <b>금칙어 차단</b>, <b>가게 정책 저장</b>은 없음 · 매번 프롬프트 입력</em></div>
+        <div class="px-row ours"><span>답싹 (무료 베타)</span><em>6개 플랫폼 2026 규정·전자상거래법 원문 근거 + 금칙어 11종 자동 차단 + 가게 정책 저장 + 1클릭 상황별 세팅</em></div>
       </div>
 
-      <p class="plan-note"><b>[출시 예정]</b> 표시된 유료 플랜·자동 등록과 <b>[시범 체험]</b> AI 전화는 개발 중입니다. 베타 기간에는 무료로 지금 기능을 모두 써보실 수 있습니다. 부가세 포함 금액이며 언제든 해지할 수 있습니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
+      <p class="plan-note"><b>[출시 예정]</b> 표시된 유료 플랜·자동 등록·AI 전화는 <b>연구·개발 중</b>입니다. 지금 실제로 동작하는 것은 <b>복붙 답변 + 2026 법령·규정 원문 근거</b>와 <b>크롬 확장 초안 입력(베타)</b>입니다. 베타 기간에는 무료로 써보실 수 있고, 부가세 포함 예정 금액은 출시 때 확정해 다시 안내합니다. 무료 10건은 매월 1일 초기화됩니다.<br>지금은 <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">정식 출시 알림 신청</a>으로 초기 할인·우선 초대를 받아보세요.</p>
     </div>
   </section>
 
@@ -1895,7 +1900,7 @@ body.rv-on .tabbar{display:none}
       <div class="cta-band">
         <div class="cb-txt">
           <h2>정식 출시 알림 신청 · 초기 혜택 받기</h2>
-          <p>스타터·프로 결제, 크롬 확장(<b>완전 자동 등록 ON/OFF</b>), AI 전화 CS가 열리는 날 신청하신 이메일로 먼저 알려드립니다. 초기 할인과 우선 초대도 함께 보내드리고, 카드 정보는 받지 않습니다.</p>
+          <p>스타터·프로 결제, <b>자동 등록</b>, <b>AI 전화 CS</b>가 열리는 날 신청하신 이메일로 먼저 알려드립니다. 초기 할인과 우선 초대도 함께 보내드리고, 카드 정보는 받지 않습니다.</p>
         </div>
         <div class="cb-act">
           <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">알림 신청하기 →</a>
@@ -1913,7 +1918,7 @@ body.rv-on .tabbar{display:none}
       <div class="sec-head">
         <span class="eyebrow">CHROME EXTENSION</span>
         <h2>판매자센터 옆에서 바로 쓰는 확장</h2>
-        <p>설치 3초 · 비밀번호·API 수집 0 · 자동 등록도 규정 선 안에서만</p>
+        <p>지금 100% 동작하는 핵심은 <b>복붙 답변 + 2026 법령·규정 원문 근거</b>입니다 · 확장은 <b>초안 입력(베타)</b>까지 · <b>자동 등록은 연구 중 · 출시 예정(도우미 방식 검토)</b></p>
       </div>
 
       <!-- 크롬 확장 베타 -->
@@ -1922,7 +1927,7 @@ body.rv-on .tabbar{display:none}
           <span class="ext-ico" aria-hidden="true">🧩</span>
           <div class="ext-h-t">
             <b>크롬 확장 베타 · 3초 설치</b>
-            <span>판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼 — 비번·API 수집 0</span>
+            <span>판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼 — 비번·API 수집 0 · 등록 버튼은 사장님이 직접</span>
           </div>
           <span class="ext-badge">베타 · 스토어 심사 전</span>
         </div>
@@ -1936,7 +1941,7 @@ body.rv-on .tabbar{display:none}
           <a class="btn btn-ghost" href="mock-seller.html" target="_blank" rel="noopener">🧪 모의 판매자센터에서 확장 써보기</a>
           <a class="btn btn-ghost" href="https://github.com/kjoo95/dapssak/tree/main/extension" target="_blank" rel="noopener">소스 보기 (GitHub)</a>
         </div>
-        <p class="ext-note">⚠️ 크롬 웹 스토어 공식 심사 전 시제품입니다. 서명되지 않은 확장이라 설치할 때 경고 문구가 뜰 수 있고, 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있습니다. 로그인 정보·비밀번호·API 키는 읽지도 저장하지도 않으며, 초안 문장을 입력칸에 넣는 일만 합니다. 자동 모드도 위험 신호가 보이면 먼저 멈추고 ‘사장님 확인’을 기다립니다.</p>
+        <p class="ext-note">⚠️ 크롬 웹 스토어 공식 심사 전 시제품입니다. 서명되지 않은 확장이라 설치할 때 경고 문구가 뜰 수 있고, 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있습니다. 로그인 정보·비밀번호·API 키는 읽지도 저장하지도 않으며, <b>초안 문장을 입력칸에 넣는 일만</b> 합니다. <b>등록(전송) 버튼은 답싹이 누르지 않습니다.</b> 자동 등록은 <b>연구 중 · 출시 예정</b>이며, 도입하더라도 위험 신호가 보이면 먼저 멈추고 ‘사장님 확인’을 기다리는 방식만 검토합니다.</p>
         <p class="ext-note" style="border:0;padding-top:0;margin-top:6px">지원 화면: 스마트스토어·쿠팡 WING·지그재그·에이블리·오늘의집·네이버 톡톡<br>판매자 계정이 없어도 <a href="mock-seller.html">🧪 모의 판매자센터</a>에서 실제 화면 구조로 먼저 시험해 볼 수 있습니다(전부 가짜 데이터).</p>
       </div>
       <p class="more-lead">더 알아보기</p>
@@ -1946,7 +1951,7 @@ body.rv-on .tabbar{display:none}
           <summary>
             <span class="mc-ico" aria-hidden="true">🔁</span>
             <b class="mc-t">2단계 이용 방식</b>
-            <span class="mc-sub">급하면 복붙, 반복되면 원클릭<br>설치 없이 3초 시작</span>
+            <span class="mc-sub">지금은 복붙, 확장은 초안 입력까지<br>자동 등록은 연구 중 · 출시 예정</span>
             <span class="mc-more">자세히</span>
           </summary>
           <div class="mc-body">
@@ -1963,17 +1968,17 @@ body.rv-on .tabbar{display:none}
                 </ul>
               </article>
               <article class="mode pro">
-                <div class="mode-top"><span class="mode-step">MODE 2 · 원클릭</span><span class="mode-badge beta">프로 · 크롬 확장 베타</span></div>
-                <h6>판매자센터 옆에 답싹 버튼, 등록까지 자동</h6>
-                <p class="mdesc">리뷰·문의 화면 옆 ⚡ 답싹 버튼이 떠서 A/B 답변을 입력창에 넣고, 원하면 완전 자동 등록까지 켜둘 수 있습니다.</p>
+                <div class="mode-top"><span class="mode-step">MODE 2 · 크롬 확장</span><span class="mode-badge beta">연구 중 · 출시 예정(도우미 방식 검토)</span></div>
+                <h6>판매자센터 옆에 답싹 버튼, 초안 입력까지</h6>
+                <p class="mdesc">리뷰·문의 화면 옆 ⚡ 답싹 버튼이 A/B 초안을 입력칸에 넣습니다. <b>등록 버튼은 사장님이 직접 누릅니다.</b> 자동 등록은 아직 연구 중입니다.</p>
                 <ul>
-                  <li><b>완전 자동 등록 ON/OFF</b> — 일반·긍정 리뷰는 24시간 내 자동</li>
-                  <li>악성 클레임은 미리 정한 규정 선 안에서만 자동, 넘으면 <b>1클릭 확인</b></li>
+                  <li><b>초안 입력</b> — 리뷰·문의 옆에서 A/B 초안을 바로 (베타)</li>
+                  <li><b>자동 등록은 연구 중</b> — 도입하더라도 규정 선을 넘으면 <b>1클릭 확인</b></li>
                   <li>스마트스토어·쿠팡·지그재그 판매자센터부터 순차 지원</li>
                 </ul>
               </article>
             </div>
-            <p class="extnote">지금 이 페이지의 데모는 복붙 모드로 바로 동작합니다. 원클릭·자동 등록은 프로 플랜 신청 후 베타 순서에 따라 제공됩니다.</p>
+            <p class="extnote">지금 이 페이지의 데모는 복붙 모드로 바로 동작합니다. 확장은 초안 입력까지 베타로 쓸 수 있고, <b>자동 등록·AI 전화는 출시 예정</b>입니다.</p>
           </div>
         </details>
 
@@ -1981,29 +1986,26 @@ body.rv-on .tabbar{display:none}
           <summary>
             <span class="mc-ico" aria-hidden="true">📊</span>
             <b class="mc-t">왜 답싹인가</b>
-            <span class="mc-sub">월 3,900원부터<br>클레임 케어에 필요한 것만</span>
+            <span class="mc-sub">일반 ChatGPT와 무엇이 다른가<br>규정 근거·금칙어·정책 저장</span>
             <span class="mc-more">비교표 보기</span>
           </summary>
           <div class="mc-body">
             <div class="cmp">
               <table>
-                <caption class="sr">리뷰 AI·CS SaaS와 답싹 비교</caption>
-                <thead><tr><th scope="col">비교</th><th scope="col" class="them">기존 SaaS</th><th scope="col" class="ours">답싹</th></tr></thead>
+                <caption class="sr">일반 ChatGPT(무료)와 답싹(무료 베타) 비교</caption>
+                <thead><tr><th scope="col">비교</th><th scope="col" class="them">일반 ChatGPT (무료)</th><th scope="col" class="ours">답싹 (무료 베타)</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">요금</th><td class="them">월 19,900~59,000원대</td><td class="ours"><b>월 3,900~7,900원</b></td></tr>
-                  <tr><th scope="row">시작 준비</th><td class="them">API 키 · 사업자 서류 · 택배 계약</td><td class="ours"><b>없음.</b> 스토어명만 넣고 3초</td></tr>
-                  <tr><th scope="row">설치</th><td class="them">별도 프로그램·계정 연동</td><td class="ours">무료·스타터 <b>무설치</b>, 프로는 크롬 확장 1회</td></tr>
-                  <tr><th scope="row">등록 방식</th><td class="them">사람이 확인하고 직접 등록</td><td class="ours"><b>완전 자동 ON/OFF</b> · 규정 선 안에서만 자동</td></tr>
-                  <tr><th scope="row">플랫폼 범위</th><td class="them">주로 스마트스토어·쿠팡</td><td class="ours"><b>6개 플랫폼</b> 전체</td></tr>
-                  <tr><th scope="row">규정 근거</th><td class="them">일반 CS 가이드 문구</td><td class="ours"><b>실제 기준 인용</b> — 스마트스토어 3영업일·10점, 쿠팡 90점·24시간</td></tr>
-                  <tr><th scope="row">법령 근거</th><td class="them">답변에 근거 없음</td><td class="ours"><b>전자상거래법 제17조·제18조</b> 인용</td></tr>
-                  <tr><th scope="row">매출 보호</th><td class="them">없음 (답변 생성까지)</td><td class="ours"><b>보호한 매출·케어 이력</b> 누적</td></tr>
-                  <tr><th scope="row">감정 클레임</th><td class="them">사람 전화 CS 외주 월 25~39만 원대</td><td class="ours"><b>AI 전화 CS 월 19,900원·15콜</b></td></tr>
+                  <tr><th scope="row">쇼핑몰 규정</th><td class="them">직접 찾아 프롬프트에 붙여야</td><td class="ours"><b>6개 플랫폼 2026 규정 내장</b></td></tr>
+                  <tr><th scope="row">법령 근거</th><td class="them">설명은 하지만 원문 링크·기준일은 매번 확인</td><td class="ours"><b>전자상거래법 제17·18조 원문 링크</b> + 기준일</td></tr>
+                  <tr><th scope="row">금칙어</th><td class="them">없음</td><td class="ours"><b>11종 자동 차단·교정</b></td></tr>
+                  <tr><th scope="row">가게 정책 저장</th><td class="them">없음 (매번 설명해야)</td><td class="ours"><b>배송비·수거지·교환 정책 저장</b></td></tr>
+                  <tr><th scope="row">상황 세팅</th><td class="them">매번 프롬프트 작성</td><td class="ours"><b>1클릭 상황·성향·톤</b></td></tr>
                   <tr><th scope="row">결과물</th><td class="them">답변 문장 1종</td><td class="ours"><b>3단</b> — 달래기 A + 규정 B + 행동 가이드</td></tr>
+                  <tr><th scope="row">요금</th><td class="them">무료 (문장 생성까지)</td><td class="ours"><b>지금 무료 베타</b> · 출시 후 3,900~7,900원 예정</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="extnote">경쟁 서비스 요금은 공개된 리뷰 AI·CS SaaS의 월 19,900~59,000원대 구간 기준이며, 각 사 정책·요금은 변경될 수 있습니다.</p>
+            <p class="extnote">비교는 일반 ChatGPT 무료 버전의 기본 대화 기능 기준입니다. 답싹의 플랫폼 규정·금칙어·정책 저장은 이 서비스에 내장된 기능입니다.</p>
           </div>
         </details>
 
@@ -2011,53 +2013,24 @@ body.rv-on .tabbar{display:none}
           <summary>
             <span class="mc-ico" aria-hidden="true">📞</span>
             <b class="mc-t">AI 전화 CS · 콜 플랜</b>
-            <span class="mc-sub">감정 싸움은 전화가 빠릅니다<br>월 19,900원 · 15콜</span>
-            <span class="mc-more">시범 통화 해보기</span>
+            <span class="mc-sub">감정 싸움은 전화가 빠릅니다<br>연구 중 · 출시 예정</span>
+            <span class="mc-more">자세히</span>
           </summary>
           <div class="mc-body">
             <div class="call-card">
-              <span class="call-tag">콜 플랜 · 월 19,900원 / 15콜</span>
-              <div class="call-price">월 19,900원<small>초과 1콜 1,500원 · 프로 애드온 가능</small></div>
-              <button class="btn btn-primary" type="button" data-call="1" style="width:100%;margin:10px 0 4px;padding:12px;font-size:13px;border-radius:10px">📞 AI 전화 응대 시범 통화 해보기</button>
-              <p class="hintline" style="text-align:center;margin:0 0 6px">시나리오 3종 · 브라우저 한국어 음성 + 자막 · 통화 요약 리포트 자동 생성</p>
-              <ul class="call-list">
-                <li>무료반품·파손·환불 협박 시 AI가 <b>먼저 전화</b>해 사실 확인</li>
-                <li>교환·회수 일정, 반품 배송비, 플랫폼 규정을 스크립트대로 안내</li>
-                <li><b>통화 요약 리포트</b>(유형·반응·결과·다음 할 일) 전달</li>
-                <li>고객 동의 후 진행, 거절하면 문자·톡톡 대응으로 자동 전환</li>
-              </ul>
-              <div class="call-steps">
-                <div class="call-step"><b>1. 클레임 감지</b><span>리뷰·톡톡·문의에서 위험 신호</span></div>
-                <div class="call-step"><b>2. AI 전화</b><span>2~3분, 교환·배송·규정 안내</span></div>
-                <div class="call-step"><b>3. 리포트</b><span>요약과 다음 할 일 전달</span></div>
-              </div>
-              <div class="call-note">실제 전화 발신은 통화 API 연동 예정입니다. 지금은 브라우저 안에서 재생되는 <b>시범 통화 + 요약 리포트</b>로 흐름을 확인할 수 있습니다.</div>
+              <span class="call-tag">연구 중 · 출시 예정</span>
+              <div class="call-price">월 19,900원<small>정식 오픈 예정 가격 · 15콜 · 초과 1콜 1,500원</small></div>
+              <p class="soonbox" style="margin:10px 0 9px">🧪 <b>출시 예정(연구 중)</b> — 정식 오픈 시 어설픈 기계음 대신 <b>자연스러운 AI 음성</b>으로 전화 응대를 지원할 예정입니다. 지금은 시범 재생 없이 역할 분담 기준과 알림 신청만 안내합니다.</p>
               <div class="rolesplit">
                 <b>역할 분담 기준 — AI가 전부 처리하지 않습니다</b>
                 <dl>
-                  <div class="r1"><dt>AI 처리</dt><dd>배송 조회·출고 전 취소 절차·재입고 안내 같은 쉬운 반복 문의</dd></div>
+                  <div class="r1"><dt>AI 처리</dt><dd>쉬운 문의만 — 배송 조회·출고 전 취소 절차·재입고 안내 같은 반복 문의</dd></div>
                   <div class="r2"><dt>사장님 이관</dt><dd>화난 고객·분쟁 소지 — 공감 + 핵심 요약 후 즉시 전달</dd></div>
                   <div class="r3"><dt>정중 종료</dt><dd>욕설·협박 — 종료 안내 후 시각·녹취 기록 보관</dd></div>
                 </dl>
               </div>
-            </div>
-            <div class="report">
-              <div class="report-head">
-                <strong>통화 요약 리포트</strong>
-                <span class="demo">DEMO</span>
-                <span class="time">2026-12-01 18:42 · 2분 14초</span>
-              </div>
-              <div class="report-meta">
-                <span>발신 · AI 답싹</span><span>구매자 김*님</span><span>주문 2026-11-28</span><span>단순변심 반품</span>
-              </div>
-              <div class="report-rows">
-                <div class="report-row"><b>AI 안내</b><span>수령 후 7일 이내 반품 가능 · 왕복 배송비 6,000원 · 불량은 무료 교환 1회</span></div>
-                <div class="report-row"><b>고객 반응</b><span>“그럼 배송비 내고 교환으로 할게요”</span></div>
-                <div class="report-row"><b>결과</b><span>교환 접수 · 수거 예약 12/02 오전</span></div>
-                <div class="report-row"><b>다음 할 일</b><span>수거 후 검수 → 재발송(3영업일 내)</span></div>
-              </div>
-              <div class="bubble"><b>통화 요약</b>“주문하신 니트 사이즈가 크셨군요. 교환으로 접수해 드리면 왕복 배송비는 없고, 내일 오전에 수거 방문합니다.”</div>
-              <div class="report-foot"><span aria-hidden="true">⏱</span> 고객 동의 후 녹취 · 리포트 30일 보관(예정) · 주문 정보는 마스킹 저장</div>
+              <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener" style="width:100%;margin:10px 0 4px;padding:12px;font-size:13px;border-radius:10px">🔔 AI 전화 출시 알림 신청</a>
+              <div class="call-note">실제 전화 발신·녹취·요약 리포트는 통화 사업자 연동과 검증을 거친 뒤 제공합니다. 그 전에는 전화 관련 기능이 동작하지 않습니다.</div>
             </div>
           </div>
         </details>
@@ -2073,7 +2046,7 @@ body.rv-on .tabbar{display:none}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="bolt" aria-hidden="true">⚡</span> 답싹</a>
-      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 모드 + 프로 원클릭(크롬 확장 베타) · 프로토타입 v0.6 (규정 원문·기준일 · 금칙어 안전장치 · 진상 3단계) · © 2026 Dapssak<br>
+      <p>6개 플랫폼 셀러를 위한 클레임·규정 케어 매니저 · 복붙 답변 + 2026 법령·규정 원문 근거 · 크롬 확장 초안 입력(베타) · 원클릭 자동 등록·AI 전화는 연구 중 · 프로토타입 v0.7 (규정 원문·기준일 · 금칙어 11종 · 진상 3단계) · © 2026 Dapssak<br>
       본 서비스는 법률 자문이 아닙니다. 인용한 플랫폼 정책은 2026년 12월 공개 자료 기준이며, 실제 처리 전 각 판매자센터 공지를 확인하세요.</p>
     </div>
     <div class="links">
@@ -2081,6 +2054,7 @@ body.rv-on .tabbar{display:none}
       <a href="#pricing">요금제</a>
       <a href="#faq">FAQ</a>
       <a href="mailto:thswlsvy1021@naver.com" data-cs-mail="1">고객센터</a>
+      <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </div>
   </div>
@@ -2300,20 +2274,7 @@ body.rv-on .tabbar{display:none}
   <button class="btn btn-ghost" type="button" id="dockApprove">✅ 확인 대기</button>
 </div>
 
-<!-- ================= AI 전화 시범 통화 ================= -->
-<div class="call-scrim" id="callScrim" hidden>
-  <div class="call-modal" role="dialog" aria-modal="true" aria-labelledby="callTitle" id="callModal">
-    <div class="call-mhead">
-      <span aria-hidden="true" style="font-size:16px">📞</span>
-      <div class="call-mh-t">
-        <strong id="callTitle">AI 전화 응대 · 시범 통화</strong>
-        <span>콜 플랜 월 19,900원 / 15콜 · 시뮬레이션</span>
-      </div>
-      <button class="cs-close" id="callClose" type="button" aria-label="통화 창 닫기">✕</button>
-    </div>
-    <div class="call-mbody" id="callBody"></div>
-  </div>
-</div>
+<!-- AI 전화는 연구 중 · 출시 예정 — 시범 재생 UI를 두지 않습니다 -->
 
 <!-- ================= 홈 화면에 추가 안내 모달 ================= -->
 <div class="pwa-scrim" id="pwaScrim" hidden>
@@ -5976,18 +5937,18 @@ body.rv-on .tabbar{display:none}
         '프로 원클릭(크롬 확장 베타)은 판매자센터 탭에서 권한을 다시 허용해야 버튼이 나타납니다.',
         '그래도 오류가 계속되면 접수할 때 브라우저·기기·발생 시각을 함께 적어주세요.'
       ],
-      tip: '입력한 문의 내용은 서버로 전송되지 않고 브라우저에서만 처리됩니다. 저장된 기록은 고객 케어 기록의 전체 삭제로 초기화됩니다.'
+      tip: '입력한 문의 내용은 외부 AI 서버로 전송되지 않고 브라우저 안의 2026 법령·규정 엔진에서만 처리됩니다. 저장된 기록은 고객 케어 기록의 전체 삭제로 초기화됩니다.'
     },
     call: {
-      id: 'call', emoji: '📞', name: 'AI 전화 CS 클레임',
-      title: '통화 오작동은 즉시 중단하고 콜 차감을 복구합니다',
+      id: 'call', emoji: '📞', name: 'AI 전화 CS (출시 예정)',
+      title: 'AI 전화 CS는 아직 연구 중입니다 — 출시 알림을 신청해 주세요',
       steps: [
-        'AI 전화 CS는 고객 동의 후에만 발신하고, 통화 2~3분 안에 사실 확인과 처리 안내를 마칩니다.',
-        '통화 중 스크립트와 다른 안내나 잘못된 금액이 나가면 바로 중단하고, 해당 콜은 차감 복구됩니다.',
-        '녹취와 통화 요약은 30일 보관하고, 요약 리포트는 문자·메일로 다시 보내드립니다.',
-        '원치 않는 발신은 설정에서 자동 발신을 끄면 문자·톡톡 대응으로 전환됩니다.'
+        'AI 전화 CS는 연구 중이며, 정식 오픈 때 자연스러운 AI 음성으로 제공할 예정입니다.',
+        '지금은 전화 발신·녹취·통화 요약 리포트가 동작하지 않습니다.',
+        '정식 오픈 전 알림을 신청해 두시면 초기 혜택과 함께 안내드립니다.',
+        '전화 대신 지금은 복붙 답변과 크롬 확장 초안 입력(베타)을 쓸 수 있습니다.'
       ],
-      tip: '오작동이 확인되면 해당 통화 녹취와 스크립트를 함께 점검해 1영업일 안에 회신합니다.'
+      tip: '출시 일정과 요금은 확정되면 이 페이지와 알림 메일로 먼저 안내드립니다.'
     }
   };
   var CS_TOPIC_ORDER = ['billing', 'quality', 'tech', 'call'];
@@ -7482,345 +7443,6 @@ body.rv-on .tabbar{display:none}
   }
 
   /* =========================================================
-     13. AI 전화 CS — 시범 통화 (브라우저 한국어 음성 + 실시간 자막)
-     ========================================================= */
-  var call = { open: false, scen: '', i: 0, t0: 0, tick: null, step: null, muted: false, ended: false, seq: 0 };
-
-  /* 브라우저에 등록된 한국어 음성 중 '여성·자연스러운' 목소리를 골라 쓴다 */
-  var CALL_VF = /(yuna|sora|jimin|jiwoo|jihyun|sujin|sunhi|heami|hana|hanna|nayeon|seoyeon|eunji|yujin|yuri|hyeryun|dayoung|female|woman|girl|여성|여자)/i;
-  var CALL_VM = /(minsu|min-su|jinho|gildong|junwoo|seojun|\bmale\b|\bman\b|남성|남자)/i;
-  var callVoices = [];
-
-  function callLoadVoices() {
-    if (!('speechSynthesis' in window)) return;
-    try { callVoices = window.speechSynthesis.getVoices() || []; } catch (e) { callVoices = []; }
-  }
-
-  function callVoiceRank(v) {
-    var n = ((v.name || '') + ' ' + (v.voiceURI || '')).toLowerCase();
-    var s = 0;
-    if (/^ko\b|^ko[-_]/i.test(v.lang || '')) s += 120;
-    if (/natural|neural/.test(n)) s += 36;
-    if (/premium|enhanced|siri/.test(n)) s += 22;
-    if (/google/.test(n)) s += 16;
-    if (CALL_VF.test(n)) s += 26;
-    if (CALL_VM.test(n)) s -= 60;
-    if (/yuna|sora|sunhi|heami/.test(n)) s += 8;
-    if (/compact|robot|espeak|festival/.test(n)) s -= 30;
-    if (v.localService === false) s += 6;
-    return s;
-  }
-
-  function koreanVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    if (!callVoices.length) callLoadVoices();
-    var best = null, bestScore = -9999;
-    for (var i = 0; i < callVoices.length; i++) {
-      var v = callVoices[i];
-      if (!/^ko\b|^ko[-_]/i.test(v.lang || '')) continue;
-      var sc = callVoiceRank(v);
-      if (sc > bestScore) { bestScore = sc; best = v; }
-    }
-    return best;
-  }
-
-  function callVoiceLabel() {
-    var v = koreanVoice();
-    if (!v) return '';
-    var n = (v.name || '').replace(/\s*[\(（].*$/, '').trim();
-    return n.length > 26 ? n.slice(0, 26) + '…' : n;
-  }
-
-  function callSetSound(on) {
-    call.muted = !on;
-    try { localStorage.setItem(KEY_CALL_SOUND, on ? '1' : '0'); } catch (e) {}
-    if (!on && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    document.querySelectorAll('.cap.speaking').forEach(function (el) { el.classList.remove('speaking'); });
-    var b = $('#callSoundBtn');
-    if (b) b.textContent = call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기';
-  }
-
-  /* 한 대사 읽기 — 음성이 '완전히 끝난 뒤' onDone을 부른다 */
-  function callSpeak(text, onDone, onBound) {
-    if (call.muted || !('speechSynthesis' in window)) return false;
-    var u;
-    try { u = new SpeechSynthesisUtterance(text); } catch (e) { return false; }
-    u.lang = 'ko-KR';
-    /* 밝고 상냥한 여성 안내원 톤 */
-    u.pitch = 1.18;
-    u.rate = 0.98;
-    u.volume = 1;
-    var v = koreanVoice();
-    if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
-    var fired = false;
-    function fin() { if (fired) return; fired = true; if (typeof onDone === 'function') onDone(); }
-    u.onend = fin;
-    u.onerror = fin;
-    u.onboundary = function (ev) { if (typeof onBound === 'function') { try { onBound(ev.charIndex || 0); } catch (e) {} } };
-    try { window.speechSynthesis.speak(u); return true; } catch (e) { return false; }
-  }
-
-  /* 음성이 없을 때 자막이 넘어갈 속도 (한국어 낭독 기준) */
-  function callLineMs(text) {
-    var n = (text || '').length;
-    return Math.max(2400, Math.min(12000, Math.round(n * 168 + 700)));
-  }
-
-  function callScen() {
-    var fee = won(getSettings().returnFee);
-    return {
-      damage: {
-        emoji: '💔', name: '파손·오배송 항의',
-        desc: '깨져서 왔는데 교환 요구 · 사진 확인 후 0원 교환',
-        lines: [
-          ['c', '여보세요? 주문한 니트가 박스가 찌그러진 채로 왔고 목 부분에 구멍이 나 있어요. 이거 교환해 주셔야겠는데요.'],
-          ['a', '네, 고객님. 불편 드린 점 확인했습니다. 주문번호와 문제 부위 사진을 문자로 보내주시면 바로 접수해 드리겠습니다.'],
-          ['c', '사진은 방금 찍어뒀어요. 근데 교환하면 배송비는 누가 내요?'],
-          ['a', '파손은 저희 쪽 귀책이라 회수·교환 배송비는 전액 저희가 부담합니다. 고객님 추가 비용은 0원입니다.'],
-          ['c', '그럼 교환으로 해주세요. 수거는 언제 와요?'],
-          ['a', '오늘 오후에 수거 접수하고 기사님이 1~3영업일 안에 방문합니다. 새 상품은 검수 후 1~2영업일 안에 발송됩니다.'],
-          ['c', '네, 그렇게 해주세요. 감사합니다.'],
-          ['a', '접수 번호는 문자로 보내드리겠습니다. 전화 주셔서 감사합니다.']
-        ],
-        report: {
-          meta: ['파손·오배송', '판매자 귀책'],
-          rows: [
-            ['고객 요청', '파손된 상품 교환 · 배송비 부담 여부 확인'],
-            ['귀책 판정', '판매자 귀책(파손) — 사진 확인 후 확정 · 고객 배송비 0원'],
-            ['처리 결과', '교환 접수 · 수거 1~3영업일 · 재발송 1~2영업일 · 추가 비용 0원'],
-            ['다음 할 일', '사진 확인 → 회수 → 검수 후 재발송, 단계마다 문자 안내']
-          ],
-          sum: '파손으로 확인되어 교환 접수했습니다. 회수·교환 배송비는 전액 판매자 부담이라 고객님 추가 비용은 없습니다.'
-        }
-      },
-      return: {
-        emoji: '📦', name: '단순변심 무료반품 억지',
-        desc: '택 제거·착용 후 무료 반품 요구 · 기준 안내와 부분환불',
-        lines: [
-          ['c', '한 번 입어봤는데 핏이 별로예요. 무료 반품 된다고 해서 그냥 반품할게요.'],
-          ['a', '확인했습니다. 수령 후 7일 이내면 단순변심 반품이 가능합니다. 다만 왕복 배송비 ' + fee + '원은 고객님 부담입니다.'],
-          ['c', '택은 뗐고 한 번 입어봤는데 무료로 해줘야죠. 다른 데는 다 무료던데요.'],
-          ['a', '착용 흔적이 있으면 재판매가 어려워 단순변심 반품이 제한될 수 있습니다. 대신 부분환불이나 교환으로 조정해 드릴 수 있습니다.'],
-          ['c', '그럼 부분환불은 얼마나 돼요?'],
-          ['a', '검수 후 상태에 따라 결제금액의 30%까지 부분환불로 안내드립니다. 상태 사진 한 장만 보내주시면 바로 확인해 드리겠습니다.'],
-          ['c', '알겠어요. 사진 보내볼게요.'],
-          ['a', '확인 후 문자로 정리해 보내드리겠습니다. 감사합니다.']
-        ],
-        report: {
-          meta: ['단순변심 반품', '구매자 귀책'],
-          rows: [
-            ['고객 요청', '착용·택 제거 상태에서 무료 반품 요구'],
-            ['귀책 판정', '구매자 귀책(단순변심·착용 흔적) · 택 제거로 재판매 제한 가능'],
-            ['처리 결과', '부분환불(최대 30%) 또는 교환 안내 · 단순변심 반품 시 왕복 ' + fee + '원 구매자 부담'],
-            ['다음 할 일', '상태 사진 확인 → 부분환불/교환 확정 후 문자 발송']
-          ],
-          sum: '무료 반품은 규정상 어렵고, 착용 흔적이 있어 부분환불로 조정 안내했습니다. 배송비 ' + fee + '원은 구매자 부담입니다.'
-        }
-      },
-      abuse: {
-        emoji: '🚨', name: '막무가내 고성·욕설',
-        desc: '신고·폭로 협박 · 선 긋고 분쟁 조정으로 이관',
-        lines: [
-          ['c', '야, 너희 뭐하는 거야? 환불 안 해주면 소비자원이고 뭐고 다 신고할 테니까 당장 처리해!'],
-          ['a', '고객님, 문의는 접수했습니다. 다만 욕설과 협박성 표현은 통화를 이어가기 어렵게 만듭니다.'],
-          ['c', '협박? 내가 돈 달라는 것도 아니고 환불해 달라는 거잖아! 책임자 바꿔!'],
-          ['a', '환불은 전자상거래법과 플랫폼 규정 범위 안에서 바로 접수해 드릴 수 있습니다. 규정에 없는 금액 요구는 안내드릴 수 없습니다.'],
-          ['c', '그럼 규정대로 해. 근데 늦으면 커뮤니티에 다 올릴 거야.'],
-          ['a', '그 부분은 캡처해 두고 분쟁 조정 절차로 넘기겠습니다. 처리 결과는 문자로 정리해 보내드립니다.'],
-          ['c', '…알겠어. 빨리 해.'],
-          ['a', '본 건은 플랫폼 고객센터 분쟁 조정 절차로만 진행하겠습니다. 통화 종료하겠습니다.']
-        ],
-        report: {
-          meta: ['악성 클레임', '응대 중단'],
-          rows: [
-            ['고객 요청', '환불 요구 + 신고·커뮤니티 폭로 협박, 고성'],
-            ['귀책 판정', '욕설·협박으로 정상 협의 불가 · 규정 밖 요구는 수용하지 않음'],
-            ['처리 결과', '응대 1회로 종료 · 플랫폼 고객센터 분쟁 조정으로 이관'],
-            ['다음 할 일', '통화·메시지 캡처 → 플랫폼 신고 문구 복사 → 같은 구매자 이력 확인']
-          ],
-          sum: '감정적 대응 없이 기준만 안내하고 통화를 마무리했습니다. 이후 논의는 플랫폼 분쟁 조정 절차로만 진행합니다.'
-        }
-      }
-    };
-  }
-
-  function openCall() {
-    call.open = true;
-    $('#callScrim').hidden = false;
-    document.body.classList.add('call-lock');
-    renderCallPick();
-    setTimeout(function () { var b = $('#callClose'); if (b) b.focus({ preventScroll: true }); }, 60);
-  }
-
-  function closeCall() {
-    call.open = false;
-    call.ended = true;
-    call.seq++;
-    if (call.step) { clearTimeout(call.step); call.step = null; }
-    if (call.tick) { clearInterval(call.tick); call.tick = null; }
-    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    $('#callScrim').hidden = true;
-    document.body.classList.remove('call-lock');
-    $('#callBody').innerHTML = '';
-  }
-
-  function renderCallPick() {
-    var S = callScen();
-    var html = '<p class="call-lead">시나리오를 고르면 AI 상담원이 실제 통화처럼 응대합니다. 소리가 나지 않으면 <b>자막</b>으로 그대로 확인할 수 있어요.</p>' +
-      '<div class="call-scens">' + ['damage', 'return', 'abuse'].map(function (k) {
-        var s = S[k];
-        return '<button class="scen" type="button" data-scen="' + k + '"><span class="se" aria-hidden="true">' + s.emoji + '</span><span>' + esc(s.name) + '<small>' + esc(s.desc) + '</small></span></button>';
-      }).join('') + '</div>' +
-      '<label class="call-sound"><input type="checkbox" id="callSound"' + (call.muted ? '' : ' checked') + '> 음성으로 듣기 (한국어 여성 음성' + (callVoiceLabel() ? ' · ' + esc(callVoiceLabel()) : '') + ' · 끄면 자막만)</label>' +
-      '<p class="call-tip">시범 통화는 브라우저 안에서만 재생되는 시뮬레이션입니다. 실제 전화 발신·녹취는 통화 API 연동 후 제공됩니다.</p>';
-    $('#callBody').innerHTML = html;
-    $('#callBody').setAttribute('data-phase', 'pick');
-  }
-
-  function startCall(key) {
-    var S = callScen();
-    if (!S[key]) return;
-    call.seq++;
-    if (call.step) { clearTimeout(call.step); call.step = null; }
-    if (call.tick) { clearInterval(call.tick); call.tick = null; }
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } catch (e) {}
-    }
-    callLoadVoices();
-    call.scen = key;
-    call.i = 0;
-    call.ended = false;
-    call.t0 = Date.now();
-    var s = S[key];
-    $('#callBody').innerHTML =
-      '<div class="call-live">' +
-        '<div class="call-top"><span class="rec-dot" aria-hidden="true"></span><span>통화 중 · AI 답싹</span><b id="callTimer">00:00</b></div>' +
-        '<div class="call-cap" id="callCap" aria-live="polite"></div>' +
-      '</div>' +
-      '<div class="call-ctrl">' +
-        '<button class="btn btn-ghost" type="button" id="callSoundBtn">' + (call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기') + '</button>' +
-        '<button class="btn btn-ghost" type="button" id="callSkip">⏩ 건너뛰고 리포트</button>' +
-        '<button class="btn btn-danger" type="button" id="callEnd">통화 종료</button>' +
-      '</div>' +
-      '<p class="call-tip">' + esc(s.emoji + ' ' + s.name) + ' · 자막과 음성이 한 대사씩 차례로 흐릅니다.</p>';
-    $('#callBody').setAttribute('data-phase', 'live');
-    call.tick = setInterval(function () {
-      var el = $('#callTimer');
-      if (!el) return;
-      var sec = Math.floor((Date.now() - call.t0) / 1000);
-      el.textContent = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
-    }, 500);
-    playCallLine();
-  }
-
-  /* 한 대사씩 — 음성이 끝나면 숨고르기 후 다음 대사, 자막도 음성에 맞춰 함께 흐름 */
-  function playCallLine() {
-    var s = callScen()[call.scen];
-    if (!s || call.ended) return;
-    var cap = $('#callCap');
-    if (!cap) return;
-    if (call.i >= s.lines.length) { endCall(false); return; }
-
-    var seq = ++call.seq;
-    var line = s.lines[call.i];
-    var isCust = line[0] === 'c';
-    var text = line[1];
-
-    /* 지난 대사는 살짝 눌러 두고, 지금 하는 말만 밝게 */
-    Array.prototype.forEach.call(cap.querySelectorAll('.cap'), function (el) {
-      el.classList.remove('speaking');
-      el.classList.add('done');
-    });
-
-    var div = document.createElement('div');
-    div.className = 'cap ' + (isCust ? 'cust' : 'ai') + ' speaking';
-    div.innerHTML = '<span class="who">' + (isCust ? '고객' : 'AI 답싹') + '</span>' +
-      '<p><span class="said"></span><span class="rest"></span><i class="cap-wave" aria-hidden="true"><b></b><b></b><b></b></i></p>';
-    var p = div.querySelector('p');
-    var said = div.querySelector('.said');
-    var rest = div.querySelector('.rest');
-    rest.textContent = text;
-    cap.appendChild(div);
-    cap.scrollTop = cap.scrollHeight;
-
-    call.i++;
-
-    var moved = false;
-    var lastBound = 0;
-
-    function advance(cut) {
-      if (moved || call.ended || seq !== call.seq) return;
-      moved = true;
-      if (call.step) { clearTimeout(call.step); call.step = null; }
-      if (cut && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-      div.classList.remove('speaking');
-      div.classList.add('done');
-      p.classList.remove('syncing');
-      said.textContent = text;
-      rest.textContent = '';
-      /* 말이 끝난 뒤 약 0.8초 숨을 고르고 다음 대사 */
-      call.step = setTimeout(function () { call.step = null; playCallLine(); }, 820);
-    }
-
-    function onBound(ci) {
-      if (seq !== call.seq || call.ended) return;
-      var n = Math.max(0, Math.min(text.length, ci | 0));
-      if (n <= lastBound) return;
-      lastBound = n;
-      if (!p.classList.contains('syncing')) p.classList.add('syncing');
-      said.textContent = text.slice(0, n);
-      rest.textContent = text.slice(n);
-      cap.scrollTop = cap.scrollHeight;
-    }
-
-    var spoken = callSpeak(text, function () { advance(false); }, onBound);
-    var ms = callLineMs(text);
-    /* 음성이 끝났다는 신호가 오지 않아도 대화가 멈추지 않게 하는 안전장치 */
-    call.step = setTimeout(function () {
-      if (!spoken) { advance(false); return; }
-      advance(true);
-    }, spoken ? Math.min(24000, Math.round(ms * 1.7) + 2800) : ms);
-  }
-
-  function endCall(early) {
-    if (call.ended) return;
-    call.ended = true;
-    call.seq++;
-    if (call.step) { clearTimeout(call.step); call.step = null; }
-    if (call.tick) { clearInterval(call.tick); call.tick = null; }
-    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    var sec = Math.max(1, Math.round((Date.now() - call.t0) / 1000));
-    var s = callScen()[call.scen];
-    var st = getSettings();
-    var rows = s.report.rows.map(function (r) {
-      return '<div class="report-row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>';
-    }).join('');
-    var now = new Date();
-    var stamp = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
-    var html = '<div class="call-report"><div class="report">' +
-      '<div class="report-head"><strong>📋 통화 요약 리포트</strong><span class="demo">DEMO</span><span class="time">' + stamp + ' · ' + Math.floor(sec / 60) + '분 ' + pad(sec % 60) + '초</span></div>' +
-      '<div class="report-meta"><span>발신 · AI 답싹</span><span>구매자 김*님</span><span>' + esc(st.store) + '</span>' + s.report.meta.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
-      '<div class="report-rows">' + rows + '</div>' +
-      '<div class="bubble"><b>통화 요약</b>' + esc(s.report.sum) + '</div>' +
-      '</div>' +
-      '<div class="call-foot"><button class="btn btn-primary" type="button" id="callCopyReport">📋 리포트 복사</button><button class="btn btn-ghost" type="button" id="callAgain">다른 시나리오 해보기</button></div>' +
-      '<p class="call-tip">' + (early ? '통화를 중간에 마무리하고 리포트를 만들었습니다. ' : '') + '실제 콜 플랜에서는 이 리포트가 문자·메일로 사장님께 전달되고, 고객 동의 후에만 녹취됩니다.</p></div>';
-    $('#callBody').innerHTML = html;
-    $('#callBody').setAttribute('data-phase', 'report');
-  }
-
-  function callReportText() {
-    var s = callScen()[call.scen];
-    if (!s) return '';
-    var st = getSettings();
-    return '[AI 전화 상담 리포트 · 시범 통화]\n' +
-      '· 매장: ' + st.store + '\n' +
-      '· 유형: ' + s.name + ' (' + s.report.meta.join(' · ') + ')\n' +
-      s.report.rows.map(function (r) { return '· ' + r[0] + ': ' + r[1]; }).join('\n') + '\n' +
-      '· 요약: ' + s.report.sum;
-  }
-
-  /* =========================================================
      14. 홈 화면 앱(PWA) 설치
      ========================================================= */
   var deferredPrompt = null;
@@ -8425,33 +8047,6 @@ body.rv-on .tabbar{display:none}
     scheduleDayRoll();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) checkDayRoll(); });
     window.addEventListener('focus', checkDayRoll);
-
-    // AI 전화 시범 통화
-    try { call.muted = localStorage.getItem(KEY_CALL_SOUND) === '0'; } catch (e) {}
-    callLoadVoices();
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.addEventListener('voiceschanged', callLoadVoices); } catch (e) { window.speechSynthesis.onvoiceschanged = callLoadVoices; }
-    }
-    $$('[data-call]').forEach(function (b) {
-      b.addEventListener('click', function (e) { e.preventDefault(); openCall(); });
-    });
-    $('#callClose').addEventListener('click', closeCall);
-    $('#callScrim').addEventListener('click', function (e) { if (e.target === this) closeCall(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && call.open) closeCall();
-    });
-    $('#callBody').addEventListener('click', function (e) {
-      var sc = e.target.closest('[data-scen]');
-      if (sc) { startCall(sc.getAttribute('data-scen')); return; }
-      if (e.target.closest('#callSkip')) { endCall(true); return; }
-      if (e.target.closest('#callEnd')) { endCall(false); return; }
-      if (e.target.closest('#callSoundBtn')) { callSetSound(call.muted); return; }
-      if (e.target.closest('#callCopyReport')) { copyText(callReportText(), e.target.closest('#callCopyReport')); return; }
-      if (e.target.closest('#callAgain')) { renderCallPick(); return; }
-    });
-    $('#callBody').addEventListener('change', function (e) {
-      if (e.target.id === 'callSound') callSetSound(e.target.checked);
-    });
 
     initPwa();
     initAuth();
