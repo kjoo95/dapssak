@@ -855,12 +855,24 @@ html.pwa-lock,html.pwa-lock body{overflow:hidden}
 .rec-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 1.2s infinite;flex:none}
 .call-top b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.02em}
 .call-cap{max-height:min(46vh,320px);overflow:auto;padding:12px 14px;display:grid;gap:9px;background:#f7f9f8;align-content:start}
-.cap{display:flex;gap:7px;align-items:flex-start;animation:csfade .2s ease}
+.cap{display:flex;gap:7px;align-items:flex-start;animation:capIn .26s cubic-bezier(.2,.7,.3,1);transition:opacity .2s ease}
+.cap.done{opacity:.6}
+.cap.speaking{opacity:1}
 .cap .who{flex:none;font-size:9px;font-weight:800;border-radius:999px;padding:2px 7px;margin-top:2px;white-space:nowrap}
 .cap.cust .who{color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line)}
 .cap.ai .who{color:#fff;background:var(--green-3)}
 .cap p{font-size:12.3px;line-height:1.65;color:var(--body);margin:0}
 .cap.ai p{font-weight:600;color:var(--ink)}
+.cap p .rest{transition:opacity .12s ease}
+.cap p.syncing .rest{opacity:.48}
+.cap-wave{display:none;gap:2px;margin-left:5px;vertical-align:middle}
+.cap.speaking .cap-wave{display:inline-flex}
+.cap-wave b{width:2.5px;height:9px;border-radius:2px;background:var(--green-3);animation:capWave .9s ease-in-out infinite}
+.cap.cust .cap-wave b{background:#d99a2b}
+.cap-wave b:nth-child(2){animation-delay:.14s;opacity:.75}
+.cap-wave b:nth-child(3){animation-delay:.28s;opacity:.5}
+@keyframes capIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes capWave{0%,100%{transform:scaleY(.38)}50%{transform:scaleY(1)}}
 .call-ctrl{display:flex;gap:7px;padding:11px 14px;border-top:1px solid var(--line);flex:none;flex-wrap:wrap}
 .call-ctrl .btn{flex:1 1 120px;padding:12px;font-size:12.5px;border-radius:11px}
 .btn-danger{background:#b42318;color:#fff}
@@ -1679,6 +1691,7 @@ body.call-lock{overflow:hidden}
       <a href="#pricing">요금제</a>
       <a href="#faq">FAQ</a>
       <a href="#" data-cs-open="1">고객센터</a>
+      <a href="privacy.html">개인정보처리방침</a>
     </div>
   </div>
 </footer>
@@ -6718,7 +6731,87 @@ body.call-lock{overflow:hidden}
   /* =========================================================
      13. AI 전화 CS — 시범 통화 (브라우저 한국어 음성 + 실시간 자막)
      ========================================================= */
-  var call = { open: false, scen: '', i: 0, t0: 0, tick: null, step: null, muted: false, ended: false };
+  var call = { open: false, scen: '', i: 0, t0: 0, tick: null, step: null, muted: false, ended: false, seq: 0 };
+
+  /* 브라우저에 등록된 한국어 음성 중 '여성·자연스러운' 목소리를 골라 쓴다 */
+  var CALL_VF = /(yuna|sora|jimin|jiwoo|jihyun|sujin|sunhi|heami|hana|hanna|nayeon|seoyeon|eunji|yujin|yuri|hyeryun|dayoung|female|woman|girl|여성|여자)/i;
+  var CALL_VM = /(minsu|min-su|jinho|gildong|junwoo|seojun|\bmale\b|\bman\b|남성|남자)/i;
+  var callVoices = [];
+
+  function callLoadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    try { callVoices = window.speechSynthesis.getVoices() || []; } catch (e) { callVoices = []; }
+  }
+
+  function callVoiceRank(v) {
+    var n = ((v.name || '') + ' ' + (v.voiceURI || '')).toLowerCase();
+    var s = 0;
+    if (/^ko\b|^ko[-_]/i.test(v.lang || '')) s += 120;
+    if (/natural|neural/.test(n)) s += 36;
+    if (/premium|enhanced|siri/.test(n)) s += 22;
+    if (/google/.test(n)) s += 16;
+    if (CALL_VF.test(n)) s += 26;
+    if (CALL_VM.test(n)) s -= 60;
+    if (/yuna|sora|sunhi|heami/.test(n)) s += 8;
+    if (/compact|robot|espeak|festival/.test(n)) s -= 30;
+    if (v.localService === false) s += 6;
+    return s;
+  }
+
+  function koreanVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    if (!callVoices.length) callLoadVoices();
+    var best = null, bestScore = -9999;
+    for (var i = 0; i < callVoices.length; i++) {
+      var v = callVoices[i];
+      if (!/^ko\b|^ko[-_]/i.test(v.lang || '')) continue;
+      var sc = callVoiceRank(v);
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    }
+    return best;
+  }
+
+  function callVoiceLabel() {
+    var v = koreanVoice();
+    if (!v) return '';
+    var n = (v.name || '').replace(/\s*[\(（].*$/, '').trim();
+    return n.length > 26 ? n.slice(0, 26) + '…' : n;
+  }
+
+  function callSetSound(on) {
+    call.muted = !on;
+    try { localStorage.setItem(KEY_CALL_SOUND, on ? '1' : '0'); } catch (e) {}
+    if (!on && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    document.querySelectorAll('.cap.speaking').forEach(function (el) { el.classList.remove('speaking'); });
+    var b = $('#callSoundBtn');
+    if (b) b.textContent = call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기';
+  }
+
+  /* 한 대사 읽기 — 음성이 '완전히 끝난 뒤' onDone을 부른다 */
+  function callSpeak(text, onDone, onBound) {
+    if (call.muted || !('speechSynthesis' in window)) return false;
+    var u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { return false; }
+    u.lang = 'ko-KR';
+    /* 밝고 상냥한 여성 안내원 톤 */
+    u.pitch = 1.18;
+    u.rate = 0.98;
+    u.volume = 1;
+    var v = koreanVoice();
+    if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+    var fired = false;
+    function fin() { if (fired) return; fired = true; if (typeof onDone === 'function') onDone(); }
+    u.onend = fin;
+    u.onerror = fin;
+    u.onboundary = function (ev) { if (typeof onBound === 'function') { try { onBound(ev.charIndex || 0); } catch (e) {} } };
+    try { window.speechSynthesis.speak(u); return true; } catch (e) { return false; }
+  }
+
+  /* 음성이 없을 때 자막이 넘어갈 속도 (한국어 낭독 기준) */
+  function callLineMs(text) {
+    var n = (text || '').length;
+    return Math.max(2400, Math.min(12000, Math.round(n * 168 + 700)));
+  }
 
   function callScen() {
     var fee = won(getSettings().returnFee);
@@ -6798,36 +6891,6 @@ body.call-lock{overflow:hidden}
     };
   }
 
-  function callSetSound(on) {
-    call.muted = !on;
-    try { localStorage.setItem(KEY_CALL_SOUND, on ? '1' : '0'); } catch (e) {}
-    if (!on && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-    var b = $('#callSoundBtn');
-    if (b) b.textContent = call.muted ? '🔇 소리 켜기' : '🔊 소리 끄기';
-  }
-
-  function koreanVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    var vs = [];
-    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
-    for (var i = 0; i < vs.length; i++) { if (/^ko(-|_)?/i.test(vs[i].lang || '')) return vs[i]; }
-    return null;
-  }
-
-  function callSpeak(text) {
-    if (call.muted) return;
-    if (!('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR';
-      u.rate = 1.02;
-      var v = koreanVoice();
-      if (v) u.voice = v;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* 음성 미지원 시 자막만 */ }
-  }
-
   function openCall() {
     call.open = true;
     $('#callScrim').hidden = false;
@@ -6839,6 +6902,7 @@ body.call-lock{overflow:hidden}
   function closeCall() {
     call.open = false;
     call.ended = true;
+    call.seq++;
     if (call.step) { clearTimeout(call.step); call.step = null; }
     if (call.tick) { clearInterval(call.tick); call.tick = null; }
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -6854,7 +6918,7 @@ body.call-lock{overflow:hidden}
         var s = S[k];
         return '<button class="scen" type="button" data-scen="' + k + '"><span class="se" aria-hidden="true">' + s.emoji + '</span><span>' + esc(s.name) + '<small>' + esc(s.desc) + '</small></span></button>';
       }).join('') + '</div>' +
-      '<label class="call-sound"><input type="checkbox" id="callSound"' + (call.muted ? '' : ' checked') + '> 음성으로 듣기 (한국어 음성 · 끄면 자막만)</label>' +
+      '<label class="call-sound"><input type="checkbox" id="callSound"' + (call.muted ? '' : ' checked') + '> 음성으로 듣기 (한국어 여성 음성' + (callVoiceLabel() ? ' · ' + esc(callVoiceLabel()) : '') + ' · 끄면 자막만)</label>' +
       '<p class="call-tip">시범 통화는 브라우저 안에서만 재생되는 시뮬레이션입니다. 실제 전화 발신·녹취는 통화 API 연동 후 제공됩니다.</p>';
     $('#callBody').innerHTML = html;
     $('#callBody').setAttribute('data-phase', 'pick');
@@ -6863,6 +6927,13 @@ body.call-lock{overflow:hidden}
   function startCall(key) {
     var S = callScen();
     if (!S[key]) return;
+    call.seq++;
+    if (call.step) { clearTimeout(call.step); call.step = null; }
+    if (call.tick) { clearInterval(call.tick); call.tick = null; }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); } catch (e) {}
+    }
+    callLoadVoices();
     call.scen = key;
     call.i = 0;
     call.ended = false;
@@ -6878,7 +6949,7 @@ body.call-lock{overflow:hidden}
         '<button class="btn btn-ghost" type="button" id="callSkip">⏩ 건너뛰고 리포트</button>' +
         '<button class="btn btn-danger" type="button" id="callEnd">통화 종료</button>' +
       '</div>' +
-      '<p class="call-tip">' + esc(s.emoji + ' ' + s.name) + ' · 자막과 음성이 함께 흘러갑니다.</p>';
+      '<p class="call-tip">' + esc(s.emoji + ' ' + s.name) + ' · 자막과 음성이 한 대사씩 차례로 흐릅니다.</p>';
     $('#callBody').setAttribute('data-phase', 'live');
     call.tick = setInterval(function () {
       var el = $('#callTimer');
@@ -6889,26 +6960,79 @@ body.call-lock{overflow:hidden}
     playCallLine();
   }
 
+  /* 한 대사씩 — 음성이 끝나면 숨고르기 후 다음 대사, 자막도 음성에 맞춰 함께 흐름 */
   function playCallLine() {
     var s = callScen()[call.scen];
     if (!s || call.ended) return;
     var cap = $('#callCap');
+    if (!cap) return;
     if (call.i >= s.lines.length) { endCall(false); return; }
+
+    var seq = ++call.seq;
     var line = s.lines[call.i];
+    var isCust = line[0] === 'c';
+    var text = line[1];
+
+    /* 지난 대사는 살짝 눌러 두고, 지금 하는 말만 밝게 */
+    Array.prototype.forEach.call(cap.querySelectorAll('.cap'), function (el) {
+      el.classList.remove('speaking');
+      el.classList.add('done');
+    });
+
     var div = document.createElement('div');
-    div.className = 'cap ' + (line[0] === 'c' ? 'cust' : 'ai');
-    div.innerHTML = '<span class="who">' + (line[0] === 'c' ? '고객' : 'AI 답싹') + '</span><p>' + esc(line[1]) + '</p>';
+    div.className = 'cap ' + (isCust ? 'cust' : 'ai') + ' speaking';
+    div.innerHTML = '<span class="who">' + (isCust ? '고객' : 'AI 답싹') + '</span>' +
+      '<p><span class="said"></span><span class="rest"></span><i class="cap-wave" aria-hidden="true"><b></b><b></b><b></b></i></p>';
+    var p = div.querySelector('p');
+    var said = div.querySelector('.said');
+    var rest = div.querySelector('.rest');
+    rest.textContent = text;
     cap.appendChild(div);
     cap.scrollTop = cap.scrollHeight;
-    callSpeak(line[1]);
-    var dur = Math.max(2000, Math.min(6200, line[1].length * 92));
+
     call.i++;
-    call.step = setTimeout(playCallLine, dur);
+
+    var moved = false;
+    var lastBound = 0;
+
+    function advance(cut) {
+      if (moved || call.ended || seq !== call.seq) return;
+      moved = true;
+      if (call.step) { clearTimeout(call.step); call.step = null; }
+      if (cut && 'speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      div.classList.remove('speaking');
+      div.classList.add('done');
+      p.classList.remove('syncing');
+      said.textContent = text;
+      rest.textContent = '';
+      /* 말이 끝난 뒤 약 0.8초 숨을 고르고 다음 대사 */
+      call.step = setTimeout(function () { call.step = null; playCallLine(); }, 820);
+    }
+
+    function onBound(ci) {
+      if (seq !== call.seq || call.ended) return;
+      var n = Math.max(0, Math.min(text.length, ci | 0));
+      if (n <= lastBound) return;
+      lastBound = n;
+      if (!p.classList.contains('syncing')) p.classList.add('syncing');
+      said.textContent = text.slice(0, n);
+      rest.textContent = text.slice(n);
+      cap.scrollTop = cap.scrollHeight;
+    }
+
+    var spoken = callSpeak(text, function () { advance(false); }, onBound);
+    var ms = callLineMs(text);
+    /* 음성이 끝났다는 신호가 오지 않아도 대화가 멈추지 않게 하는 안전장치 */
+    call.step = setTimeout(function () {
+      if (!spoken) { advance(false); return; }
+      advance(true);
+    }, spoken ? Math.min(24000, Math.round(ms * 1.7) + 2800) : ms);
   }
 
   function endCall(early) {
     if (call.ended) return;
     call.ended = true;
+    call.seq++;
     if (call.step) { clearTimeout(call.step); call.step = null; }
     if (call.tick) { clearInterval(call.tick); call.tick = null; }
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -7482,6 +7606,10 @@ body.call-lock{overflow:hidden}
 
     // AI 전화 시범 통화
     try { call.muted = localStorage.getItem(KEY_CALL_SOUND) === '0'; } catch (e) {}
+    callLoadVoices();
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.addEventListener('voiceschanged', callLoadVoices); } catch (e) { window.speechSynthesis.onvoiceschanged = callLoadVoices; }
+    }
     $$('[data-call]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); openCall(); });
     });
