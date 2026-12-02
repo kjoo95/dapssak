@@ -325,6 +325,71 @@ select.input{appearance:none;background-image:url("data:image/svg+xml;charset=ut
 .rec-detail .ans-text{font-size:12px;line-height:1.7;max-height:150px;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
 .rec-detail .who{font-size:10.5px;font-weight:800;color:var(--muted)}
 
+/* ---------- 상단 📅 기록 버튼 + 기록 전용 페이지 ---------- */
+.nav-links .nav-rec{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--mint-line);background:var(--mint);color:var(--green);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.2}
+.nav-links .nav-rec:hover{background:#dff3e9;color:var(--green);border-color:var(--mint-line)}
+.nav-links .nav-rec.on{background:var(--green);border-color:var(--green);color:#fff}
+.nav-rec-n{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--green);color:#fff;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.nav-links .nav-rec.on .nav-rec-n{background:#fff;color:var(--green)}
+body.rv-on .cs-fab{display:none}
+body.rv-on{background:var(--soft)}
+.rv{padding:22px 0 64px;min-height:calc(100vh - 60px)}
+.rv-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rv-back{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 13px;font-size:12.5px;font-weight:800;color:var(--body);cursor:pointer;white-space:nowrap;font-family:inherit}
+.rv-back:hover{border-color:var(--mint-line);color:var(--green);background:var(--mint)}
+.rv-title{min-width:0}
+.rv-title h1{font-size:clamp(21px,3vw,27px);font-weight:800}
+.rv-title p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.rv-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.rv-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 16px;min-width:0}
+.rv-card small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.rv-card b{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;margin:3px 0 2px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rv-card span{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.5}
+.rv-filter{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px}
+.rv-fl-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.rv-fl-head b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.rv-fl-head span{font-size:11px;color:var(--muted);font-weight:600}
+.rv-months{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rv-months::-webkit-scrollbar{display:none}
+.rv-m{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:800;color:var(--body);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:inherit}
+.rv-m small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.rv-m:hover{border-color:var(--mint-line);background:var(--mint)}
+.rv-m.on{background:var(--green);border-color:var(--green);color:#fff}
+.rv-m.on small{color:rgba(255,255,255,.82)}
+.rv-list{display:grid;gap:8px}
+.rv-ym{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--green-3);margin:6px 0 -2px}
+.rv-ym b{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.rv-day{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rv-day.open{border-color:var(--mint-line);box-shadow:var(--shadow)}
+.rv-day-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:13px 14px;text-align:left;cursor:pointer;font-family:inherit;flex-wrap:wrap}
+.rv-day-h:hover{background:var(--soft)}
+.rv-d{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.rv-tag{font-size:10.5px;font-weight:800;color:var(--green-3);background:var(--mint);border:1px solid var(--mint-line);border-radius:999px;padding:1px 7px}
+.rv-m-amt{margin-left:auto;font-size:12px;font-weight:800;color:var(--green-3);font-variant-numeric:tabular-nums}
+.rv-m-amt i{font-style:normal;color:var(--muted);font-weight:700}
+.rv-x{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft-2);color:var(--muted);display:grid;place-items:center;font-weight:800;font-size:13px;line-height:1}
+.rv-day.open .rv-x{background:var(--mint);color:var(--green)}
+.rv-day-b{border-top:1px solid var(--line);padding:10px 12px 12px;display:grid;gap:8px;background:var(--soft)}
+.rv-rec{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.rv-rec.open{border-color:var(--mint-line)}
+.rv-rec-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px}
+.rv-rec-top .rv-time{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:10.5px}
+.rv-rec-top .rplat{font-weight:800;color:var(--green);background:var(--mint);border-radius:5px;padding:2px 7px}
+.rv-rec-top .rsit{font-weight:800;color:var(--body);background:var(--soft-2);border-radius:5px;padding:2px 7px}
+.rv-rec-top .rcat{font-weight:800;color:var(--green-3);background:var(--mint);border-radius:5px;padding:2px 7px}
+.rv-amt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--green-3);font-variant-numeric:tabular-nums}
+.rv-amt.zero{color:var(--muted)}
+.rv-done{font-size:10px;font-weight:800;color:var(--green-3);background:var(--mint);border:1px solid var(--mint-line);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.rv-todo{font-size:10px;font-weight:800;color:var(--muted);background:var(--soft-2);border:1px solid var(--line);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.rv-snip{font-size:12px;color:var(--body);margin:7px 0 8px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.rv-acts{display:flex;gap:6px;flex-wrap:wrap}
+.rv-ans{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px;display:grid;gap:7px}
+.rv-ans .who{font-size:10.5px;font-weight:800;color:var(--muted)}
+.rv-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rv-note{font-size:11px;color:var(--muted);line-height:1.65;max-width:640px;margin:0}
+.rv-foot .mini-btn{margin-left:auto}
+.rv-go{margin-top:12px}
+
 /* ---------- more (3 summary cards + accordion) ---------- */
 .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
 .mcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
@@ -853,6 +918,30 @@ body.call-lock{overflow:hidden}
   .nav-links .nav-who{max-width:78px;padding:6px 7px;font-size:11px}
   .nav-links .nav-signin{padding:7px 9px;font-size:11.5px}
   .nav-links .nav-out{padding:6px 7px;font-size:10.5px}
+  .nav-links .nav-rec{padding:6px 8px;font-size:11.5px;gap:4px}
+  .nav-rec-n{min-width:15px;height:15px;font-size:9.5px}
+  .rv{padding:16px 0 48px}
+  .rv-top{gap:9px;margin-bottom:11px}
+  .rv-back{padding:8px 11px;font-size:12px}
+  .rv-title h1{font-size:21px}
+  .rv-title p{font-size:11.5px}
+  .rv-sum{grid-template-columns:1fr;gap:7px}
+  .rv-card{display:flex;align-items:baseline;gap:8px;padding:11px 13px;flex-wrap:wrap}
+  .rv-card small{font-size:11px;flex:0 0 auto}
+  .rv-card b{font-size:18px;margin:0;flex:0 0 auto}
+  .rv-card span{font-size:10.5px;margin-left:auto}
+  .rv-filter{padding:11px 12px}
+  .rv-months{flex-wrap:wrap;overflow-x:visible;gap:6px}
+  .rv-m{padding:6px 10px;font-size:11px}
+  .rv-m small{font-size:10px}
+  .rv-day-h{padding:11px 12px;gap:6px}
+  .rv-d{font-size:12.5px}
+  .rv-x{margin-left:auto;order:1}
+  .rv-m-amt{order:2;flex:1 1 100%;margin-left:0;font-size:11.5px}
+  .rv-day-b{padding:8px}
+  .rv-rec{padding:9px 10px}
+  .rv-snip{font-size:11.5px;margin:6px 0 7px}
+  .rv-foot .mini-btn{margin-left:0}
   .auth-tabs{padding:10px 14px 0}
   .hero{padding:38px 0 32px}
   .hero h1{font-size:27px}
@@ -918,6 +1007,15 @@ body.call-lock{overflow:hidden}
   .ext-card{padding:16px}
   .ext-act .btn{flex:1 1 100%}
 }
+/* 좁은 폰(360px 이하): 상단 기록 버튼까지 한 줄에 들어가게 압축 */
+@media (max-width:380px){
+  .nav-in{padding:0 10px;gap:3px}
+  .nav-links{gap:2px}
+  .nav-links a{padding:7px 5px;font-size:12px}
+  .nav-links .nav-rec{padding:6px 7px;font-size:11px;gap:3px}
+  .nav-links .nav-signin{padding:6px 7px;font-size:10.5px}
+  .nav-links .nav-auth{gap:3px}
+}
 /* 아주 좁은 화면: 로그아웃은 계정 창 안에서 */
 @media (max-width:345px){
   .nav-links .nav-out{display:none}
@@ -938,6 +1036,7 @@ body.call-lock{overflow:hidden}
       <a href="#lab">체험</a>
       <a href="#pricing">요금제</a>
       <button type="button" id="navStore">내 업체</button>
+      <button type="button" class="nav-rec" id="navRec" aria-controls="recordsView" aria-expanded="false">📅 기록<span class="nav-rec-n" id="navRecN" hidden>0</span></button>
       <div class="nav-auth" id="navAuth">
         <button type="button" class="nav-signin" id="authOpen">로그인 / 회원가입</button>
         <button type="button" class="nav-who" id="authWho" hidden aria-haspopup="dialog" aria-controls="authModal">내 매장</button>
@@ -946,6 +1045,37 @@ body.call-lock{overflow:hidden}
     </nav>
   </div>
 </header>
+
+<!-- ================= 기록 전용 페이지 (#records) — 상단 📅 기록 버튼으로 전환 ================= -->
+<section class="rv" id="recordsView" hidden aria-labelledby="rvTitle">
+  <div class="wrap">
+    <div class="rv-top">
+      <button class="rv-back" type="button" id="rvBack">← 답싹으로 돌아가기</button>
+      <div class="rv-title">
+        <h1 id="rvTitle">고객 케어 기록</h1>
+        <p>몇 년 몇 월 몇 일에 몇 건을 케어했고 얼마를 지켰는지 날짜별로 한눈에 봅니다 · 이 기기에만 저장</p>
+      </div>
+    </div>
+
+    <div class="rv-sum" id="rvSum">
+      <div class="rv-card"><small>오늘 케어</small><b id="rvToday">0건</b><span id="rvTodaySub">0원 지킴 · 자정에 새로 시작</span></div>
+      <div class="rv-card"><small>이번 달</small><b id="rvMonth">0건</b><span id="rvMonthSub">0원 지킴</span></div>
+      <div class="rv-card"><small>전체 누적</small><b id="rvAll">0건</b><span id="rvAllSub">0원 지킴</span></div>
+    </div>
+
+    <div class="rv-filter">
+      <div class="rv-fl-head"><b>📅 연·월별로 보기</b><span>월을 고르면 그 달 기록만 모아 봅니다 · 날짜를 누르면 상세 내역이 펼쳐집니다</span></div>
+      <div class="rv-months" id="rvMonths" role="tablist" aria-label="연·월별 케어 기록"></div>
+    </div>
+
+    <div class="rv-list" id="rvList"></div>
+
+    <div class="rv-foot">
+      <p class="rv-note">케어 기록은 로그인한 계정(아이디)별로 이 기기에만 저장되고 서버로 전송되지 않습니다. 자정(00:00)이 지나면 ‘오늘’ 수치는 0건·0원에서 새로 시작합니다.</p>
+      <button class="mini-btn danger" type="button" id="rvClearAll">전체 삭제</button>
+    </div>
+  </div>
+</section>
 
 <main id="top">
 
@@ -1221,6 +1351,7 @@ body.call-lock{overflow:hidden}
     <div class="wrap">
       <div class="rec-head">
         <h2>고객 케어 기록</h2>
+        <button class="mini-btn" type="button" id="recOpenPage">📅 기록 전용 페이지</button>
         <button class="mini-btn danger" type="button" id="clearAll">전체 삭제</button>
         <span class="rh-sub">계정별로 이 기기에만 저장됩니다</span>
       </div>
@@ -2770,8 +2901,13 @@ body.call-lock{overflow:hidden}
     current: null,      // current record id
     openDetail: null,
     recDate: 'all',     // 날짜별 보기: 'all' 또는 'YYYY-MM-DD'
+    recView: false,     // 기록 전용 페이지(#records) 표시 중
+    rvMonth: 'all',     // 기록 페이지 연·월 필터: 'all' 또는 'YYYY-MM'
+    rvDay: null,        // 기록 페이지에서 펼친 날짜
+    rvOpen: null,       // 기록 페이지에서 펼친 답변 원문 id
     dayStamp: '',
     clearArmed: false,
+    rvArmed: false,
     orderAuto: false,
     order: { name: '', item: '', opt: '', date: '' }
   };
@@ -4446,6 +4582,23 @@ body.call-lock{overflow:hidden}
   }
 
   function renderRecords() {
+    renderRecordSection();
+    updateNavRec();
+    if (state.recView) renderRecordsPage();
+  }
+
+  /* 상단 📅 기록 버튼의 오늘 건수 배지 */
+  function updateNavRec() {
+    var big = $('#navRecN');
+    if (!big) return;
+    var recs = readRecords();
+    var today = dayKey(new Date());
+    var n = recs.filter(function (r) { return dayKey(new Date(r.ts)) === today; }).length;
+    big.textContent = n > 99 ? '99+' : String(n);
+    big.hidden = n <= 0;
+  }
+
+  function renderRecordSection() {
     var recs = readRecords();
     var now = new Date();
     var today = dayKey(now);
@@ -4562,6 +4715,262 @@ body.call-lock{overflow:hidden}
   }
   function checkDayRoll() {
     if (state.dayStamp && state.dayStamp !== dayKey(new Date())) renderRecords();
+  }
+
+  /* =========================================================
+     7-2. 기록 전용 페이지 (#records)
+     상단 📅 기록 → 메인 화면을 숨기고 전용 페이지로 전환(뒤로가기 지원)
+     ========================================================= */
+  var BASE_TITLE = document.title;
+
+  function ymOf(key) { return String(key).slice(0, 7); }
+  function ymNice(ym) { var p = String(ym).split('-'); return p[0] + '년 ' + Number(p[1]) + '월'; }
+  function dayLong(key) {
+    var p = String(key).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + ')';
+  }
+  function dayTag(key) {
+    var today = dayKey(new Date());
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    return key === today ? '오늘' : key === dayKey(y) ? '어제' : '';
+  }
+
+  function setRecordsView(on) {
+    on = !!on;
+    state.recView = on;
+    var view = $('#recordsView');
+    if (view) view.hidden = !on;
+    var mainEl = document.getElementById('top');
+    if (mainEl) mainEl.hidden = on;
+    var foot = $('footer');
+    if (foot) foot.hidden = on;
+    document.body.classList.toggle('rv-on', on);
+    var nb = $('#navRec');
+    if (nb) {
+      nb.classList.toggle('on', on);
+      nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    if (on) {
+      document.title = '고객 케어 기록 — 답싹';
+      renderRecordsPage();
+      window.scrollTo(0, 0);
+    } else {
+      document.title = BASE_TITLE;
+    }
+  }
+
+  function openRecords() {
+    if (state.recView) { renderRecordsPage(); return; }
+    state.rvFrom = location.hash && location.hash !== '#records' ? location.hash : '';
+    setRecordsView(true);
+    var bk = $('#rvBack');
+    if (bk) { try { bk.focus({ preventScroll: true }); } catch (e) { } }
+    try { history.pushState({ rv: 1 }, '', '#records'); } catch (e) { }
+  }
+
+  function closeRecords(viaBack) {
+    if (!state.recView) return;
+    if (viaBack && history.state && history.state.rv) { history.back(); return; }
+    setRecordsView(false);
+    try { history.replaceState(null, '', location.pathname + location.search + (state.rvFrom || '')); } catch (e) { }
+    var nb = $('#navRec');
+    if (nb) { try { nb.focus({ preventScroll: true }); } catch (e) { } }
+  }
+
+  /* #records 면 전용 페이지, 아니면 메인 화면 (뒤로가기·해시 이동 모두 처리) */
+  function routeRecords() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h === 'records') {
+      if (!state.recView) setRecordsView(true);
+      return;
+    }
+    if (!state.recView) return;
+    setRecordsView(false);
+    if (h) {
+      var el = document.getElementById(h);
+      if (el) setTimeout(function () { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }, 60);
+    }
+  }
+
+  function goLab() {
+    var lab = document.getElementById('lab');
+    if (lab) lab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function rvDayBlock(g) {
+    var open = state.rvDay === g.key;
+    var tag = dayTag(g.key);
+    return '<article class="rv-day' + (open ? ' open' : '') + '" data-day="' + esc(g.key) + '">' +
+      '<button class="rv-day-h" type="button" data-rvday="' + esc(g.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="rv-d">' + esc(dayLong(g.key)) + '</span>' +
+        (tag ? '<span class="rv-tag">' + tag + '</span>' : '') +
+        '<span class="rv-m-amt">케어 ' + g.d + '건 · ' + won(g.amt) + '원' + (g.n > g.d ? ' <i>대응 ' + g.n + '건</i>' : '') + '</span>' +
+        '<span class="rv-x" aria-hidden="true">' + (open ? '−' : '+') + '</span>' +
+      '</button>' +
+      (open ? '<div class="rv-day-b">' + g.recs.map(rvRecRow).join('') + '</div>' : '') +
+    '</article>';
+  }
+
+  function rvRecRow(r) {
+    var P = PLATFORMS[r.platform] || { short: r.platform };
+    var S = SITUATIONS[r.situation] || { name: r.situation, emoji: '•' };
+    var C = CATS[r.cat] || null;
+    var open = state.rvOpen === r.id;
+    var d = new Date(r.ts);
+    return '<div class="rv-rec' + (open ? ' open' : '') + '" data-id="' + esc(r.id) + '">' +
+      '<div class="rv-rec-top">' +
+        '<span class="rv-time">' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</span>' +
+        '<span class="rplat">' + esc(P.short) + '</span>' +
+        '<span class="rsit">' + esc(S.emoji + ' ' + S.name) + '</span>' +
+        (C ? '<span class="rcat">' + C.emoji + ' ' + esc(C.name) + '</span>' : '') +
+        '<span class="rv-amt' + (r.amount ? '' : ' zero') + '">' + (r.amount ? (r.defended ? '지킴 ' : '예상 ') + won(r.amount) + '원' : (r.defended ? '건수 +1' : '0원')) + '</span>' +
+        (r.defended ? '<span class="rv-done">✓ 케어 완료</span>' : '<span class="rv-todo">대응 기록</span>') +
+      '</div>' +
+      '<p class="rv-snip">' + esc(r.snippet || '입력 내용 없음') + '</p>' +
+      '<div class="rv-acts">' +
+        '<button class="mini-btn" type="button" data-act="rvtoggle">' + (open ? '답변 접기' : '답변 원문 보기') + '</button>' +
+        '<button class="mini-btn" type="button" data-act="copy" data-which="a">A 복사</button>' +
+        '<button class="mini-btn" type="button" data-act="copy" data-which="b">B 복사</button>' +
+        (r.defended ? '' : '<button class="mini-btn solid" type="button" data-act="win">케어 완료</button>') +
+        '<button class="mini-btn" type="button" data-act="reuse">다시 쓰기</button>' +
+        '<button class="mini-btn danger" type="button" data-act="del">삭제</button>' +
+      '</div>' +
+      (open ? '<div class="rv-ans">' +
+        '<div class="who">A · 고객 달래기 &amp; 전환형</div><div class="ans-text">' + esc(r.a || '') + '</div>' +
+        '<div class="who">B · 규정 근거 &amp; 규정 안내형</div><div class="ans-text">' + esc(r.b || '') + '</div>' +
+      '</div>' : '') +
+    '</div>';
+  }
+
+  function renderRecordsPage() {
+    var recs = readRecords();
+    var now = new Date();
+    var groups = dayGroups(recs);
+    var todayK = dayKey(now);
+    var todayG = null;
+    groups.forEach(function (g) { if (g.key === todayK) todayG = g; });
+
+    var defended = recs.filter(function (r) { return r.defended; });
+    var totalAmt = defended.reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+    var thisYm = now.getFullYear() + '-' + pad(now.getMonth() + 1);
+    var mN = 0, mD = 0, mAmt = 0;
+    groups.forEach(function (g) {
+      if (ymOf(g.key) !== thisYm) return;
+      mN += g.n; mD += g.d; mAmt += g.amt;
+    });
+    var tN = todayG ? todayG.n : 0, tD = todayG ? todayG.d : 0, tAmt = todayG ? todayG.amt : 0;
+    var el;
+    el = $('#rvToday'); if (el) el.textContent = tN + '건';
+    el = $('#rvTodaySub'); if (el) el.textContent = won(tAmt) + '원 지킴 · 케어 완료 ' + tD + '건';
+    el = $('#rvMonth'); if (el) el.textContent = mD + '건';
+    el = $('#rvMonthSub'); if (el) el.textContent = won(mAmt) + '원 지킴 · 대응 ' + mN + '건';
+    el = $('#rvAll'); if (el) el.textContent = defended.length + '건';
+    el = $('#rvAllSub'); if (el) el.textContent = won(totalAmt) + '원 지킴 · 대응 ' + recs.length + '건';
+
+    var months = [], seen = {};
+    groups.forEach(function (g) {
+      var y = ymOf(g.key);
+      if (!seen[y]) { seen[y] = { ym: y, n: 0, d: 0, amt: 0 }; months.push(seen[y]); }
+      seen[y].n += g.n; seen[y].d += g.d; seen[y].amt += g.amt;
+    });
+    if (state.rvMonth !== 'all' && !seen[state.rvMonth]) state.rvMonth = 'all';
+
+    var chipEl = $('#rvMonths');
+    if (chipEl) {
+      var chips = [{ ym: 'all', label: '전체', d: defended.length, amt: totalAmt }].concat(months.map(function (m) {
+        return { ym: m.ym, label: ymNice(m.ym), d: m.d, amt: m.amt };
+      }));
+      chipEl.innerHTML = chips.map(function (m) {
+        var on = state.rvMonth === m.ym;
+        return '<button type="button" class="rv-m' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ym="' + esc(m.ym) + '">' +
+          esc(m.label) + ' <small>케어 ' + m.d + '건 · ' + won(m.amt) + '원</small></button>';
+      }).join('');
+    }
+
+    var listEl = $('#rvList');
+    if (!listEl) return;
+    if (!recs.length) {
+      listEl.innerHTML = '<div class="rv-day"><div class="rec-empty"><div class="big" aria-hidden="true">🗂️</div><strong>아직 케어 기록이 없습니다</strong><p>데모에서 대응을 만들고 ‘케어 완료로 기록’을 누르면 날짜별로 쌓입니다.</p><button class="btn btn-primary btn-sm rv-go" type="button" data-act="golab">⚡ 데모에서 첫 대응 만들기</button></div></div>';
+      return;
+    }
+
+    var days = groups.filter(function (g) { return state.rvMonth === 'all' || ymOf(g.key) === state.rvMonth; });
+    if (!days.length) {
+      listEl.innerHTML = '<div class="rv-day"><div class="rec-empty"><div class="big" aria-hidden="true">📅</div><strong>' + esc(ymNice(state.rvMonth)) + '에는 기록이 없습니다</strong><p>다른 연·월을 고르거나 <b>전체</b>로 보면 지난 기록을 모두 볼 수 있습니다.</p></div></div>';
+      return;
+    }
+
+    var html = '', lastYm = '';
+    days.forEach(function (g) {
+      if (state.rvMonth === 'all' && ymOf(g.key) !== lastYm) {
+        lastYm = ymOf(g.key);
+        var mm = seen[lastYm];
+        html += '<div class="rv-ym"><span>' + esc(ymNice(lastYm)) + '</span><b>케어 ' + mm.d + '건 · ' + won(mm.amt) + '원</b></div>';
+      }
+      html += rvDayBlock(g);
+    });
+    listEl.innerHTML = html;
+  }
+
+  /* 기록 카드(메인 섹션·기록 전용 페이지)에서 같이 쓰는 동작 */
+  function onRecAction(e) {
+    var btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'golab') {
+      closeRecords(false);
+      setTimeout(goLab, 60);
+      return;
+    }
+    var card = e.target.closest('.rec, .rv-rec');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var recs = readRecords();
+    var idx = -1, i;
+    for (i = 0; i < recs.length; i++) { if (recs[i].id === id) { idx = i; break; } }
+
+    if (act === 'rvtoggle') {
+      state.rvOpen = state.rvOpen === id ? null : id;
+      renderRecordsPage();
+    } else if (act === 'toggle') {
+      state.openDetail = state.openDetail === id ? null : id;
+      renderRecords();
+    } else if (act === 'win') {
+      if (idx < 0) return;
+      recs[idx].defended = true;
+      writeRecords(recs);
+      renderRecords();
+      if (state.current === id) updateDefendBtn();
+      toast('💚 케어 완료 · ' + won(recs[idx].amount) + '원 누적');
+    } else if (act === 'copy') {
+      if (idx < 0) return;
+      var which = btn.getAttribute('data-which');
+      copyText(which === 'b' ? recs[idx].b : recs[idx].a, btn);
+    } else if (act === 'del') {
+      if (idx < 0) return;
+      recs.splice(idx, 1);
+      writeRecords(recs);
+      if (state.current === id) state.current = null;
+      if (state.rvOpen === id) state.rvOpen = null;
+      renderRecords();
+      toast('기록을 삭제했어요');
+    } else if (act === 'reuse') {
+      if (idx < 0) return;
+      var r = recs[idx];
+      state.platform = r.platform; state.situation = r.situation; state.tone = r.tone;
+      state.cat = (r.cat && catsOf(r.platform).indexOf(r.cat) >= 0) ? r.cat : catsOf(r.platform)[0];
+      state.catManual = false;
+      if (state.recView) closeRecords(false);
+      $('#inquiry').value = r.snippet;
+      $('#counter').textContent = r.snippet.length + ' / 700';
+      state.orderAuto = false;
+      setOrder(r.order || {}, { noRefresh: true });
+      renderPlatforms(); renderCats(); renderSituation(); renderExamples();
+      $('#inquiry').focus({ preventScroll: true });
+      setTimeout(goLab, 40);
+      toast('같은 조건을 데모에 불러왔어요');
+    }
   }
 
   /* =========================================================
@@ -6945,54 +7354,56 @@ body.call-lock{overflow:hidden}
       renderRecords();
     });
 
-    $('#recBody').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-act]');
-      var card = e.target.closest('.rec');
-      if (!card) return;
-      var id = card.getAttribute('data-id');
-      var recs = readRecords();
-      var idx = -1, i;
-      for (i = 0; i < recs.length; i++) { if (recs[i].id === id) { idx = i; break; } }
-      if (!btn) return;
-      var act = btn.getAttribute('data-act');
-
-      if (act === 'toggle') {
-        state.openDetail = state.openDetail === id ? null : id;
-        renderRecords();
-      } else if (act === 'win') {
-        if (idx < 0) return;
-        recs[idx].defended = true;
-        writeRecords(recs);
-        renderRecords();
-        if (state.current === id) updateDefendBtn();
-        toast('💚 케어 완료 · ' + won(recs[idx].amount) + '원 누적');
-      } else if (act === 'copy') {
-        if (idx < 0) return;
-        var which = btn.getAttribute('data-which');
-        copyText(which === 'b' ? recs[idx].b : recs[idx].a, btn);
-      } else if (act === 'del') {
-        if (idx < 0) return;
-        recs.splice(idx, 1);
-        writeRecords(recs);
-        if (state.current === id) state.current = null;
-        renderRecords();
-        toast('기록을 삭제했어요');
-      } else if (act === 'reuse') {
-        if (idx < 0) return;
-        var r = recs[idx];
-        state.platform = r.platform; state.situation = r.situation; state.tone = r.tone;
-        state.cat = (r.cat && catsOf(r.platform).indexOf(r.cat) >= 0) ? r.cat : catsOf(r.platform)[0];
-        state.catManual = false;
-        $('#inquiry').value = r.snippet;
-        $('#counter').textContent = r.snippet.length + ' / 700';
-        state.orderAuto = false;
-        setOrder(r.order || {}, { noRefresh: true });
-        renderPlatforms(); renderCats(); renderSituation(); renderExamples();
-        $('#inquiry').focus();
-        document.getElementById('lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        toast('같은 조건을 데모에 불러왔어요');
+    $('#recBody').addEventListener('click', onRecAction);
+    $('#rvList').addEventListener('click', function (e) {
+      var dh = e.target.closest('[data-rvday]');
+      if (dh) {
+        var k = dh.getAttribute('data-rvday');
+        state.rvDay = state.rvDay === k ? null : k;
+        state.rvOpen = null;
+        renderRecordsPage();
+        return;
       }
+      onRecAction(e);
     });
+
+    /* 상단 📅 기록 ↔ 전용 페이지 전환 */
+    $('#navRec').addEventListener('click', openRecords);
+    $('#recOpenPage').addEventListener('click', openRecords);
+    $('#rvBack').addEventListener('click', function () { closeRecords(true); });
+    $('#rvMonths').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ym]');
+      if (!b) return;
+      state.rvMonth = b.getAttribute('data-ym');
+      state.rvDay = null;
+      state.rvOpen = null;
+      renderRecordsPage();
+    });
+    $('#rvClearAll').addEventListener('click', function () {
+      var btn = this;
+      if (!state.rvArmed) {
+        state.rvArmed = true;
+        btn.textContent = '한 번 더 누르면 삭제';
+        setTimeout(function () {
+          state.rvArmed = false;
+          if (btn) btn.textContent = '전체 삭제';
+        }, 3000);
+        return;
+      }
+      writeRecords([]);
+      state.current = null;
+      state.openDetail = null;
+      state.recDate = 'all';
+      state.rvMonth = 'all';
+      state.rvDay = null;
+      state.rvOpen = null;
+      state.rvArmed = false;
+      btn.textContent = '전체 삭제';
+      renderRecords();
+      toast('고객 케어 기록을 모두 지웠어요');
+    });
+    window.addEventListener('hashchange', routeRecords);
+    window.addEventListener('popstate', routeRecords);
 
     // clear all (two-step)
     $('#clearAll').addEventListener('click', function () {
@@ -7094,6 +7505,9 @@ body.call-lock{overflow:hidden}
 
     initPwa();
     initAuth();
+    /* 상단 📅 기록 배지 + #records 로 바로 열기(새로고침·공유 링크) */
+    updateNavRec();
+    routeRecords();
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
     }
