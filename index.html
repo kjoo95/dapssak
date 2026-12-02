@@ -1033,6 +1033,44 @@ body.call-lock{overflow:hidden}
   .nav-links .nav-out{display:none}
   .nav-links .nav-who{max-width:96px}
 }
+/* ---------- 저장 위치 안내 ---------- */
+.store-note{max-width:760px;margin:14px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center;font-size:11.6px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
+.store-note b{color:var(--green);font-weight:800}
+
+/* ---------- API 키 불필요 뱃지 ---------- */
+.hero-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 auto 16px;padding:8px 16px;border:1px solid var(--mint-line);background:linear-gradient(180deg,#f4fbf7,#e9f4ee);color:var(--green);border-radius:999px;font-size:12.5px;font-weight:800;letter-spacing:-.015em;line-height:1.45;box-shadow:0 8px 20px -16px rgba(15,61,46,.6)}
+.hero-badge b{font-weight:900;color:var(--green)}
+.nokey-badge{display:inline-flex;align-items:center;gap:6px;margin-bottom:11px;padding:6px 12px;border-radius:999px;background:var(--mint);border:1px solid var(--mint-line);color:var(--green);font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+
+/* ---------- 원클릭 예시 문의 칩 ---------- */
+.quickfill{margin:14px 0 0;padding:11px 12px 12px;border:1px dashed var(--mint-line);border-radius:14px;background:linear-gradient(180deg,#f7fcfa,#fff)}
+.qf-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--green);letter-spacing:-.01em;margin-bottom:8px}
+.qf-head small{font-weight:600;color:var(--muted);font-size:10.8px}
+.qf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.qf-chip{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--body);cursor:pointer;line-height:1.3;transition:border-color .14s,background .14s,color .14s,transform .14s;text-align:left}
+.qf-chip:hover{border-color:var(--green);background:var(--mint);color:var(--green);transform:translateY(-1px)}
+.qf-chip:focus-visible{outline:3px solid var(--mint-line);outline-offset:2px}
+
+/* ---------- 규정 출처 ---------- */
+.cite-foot{margin:13px 0 0;padding:10px 12px;border-radius:11px;background:var(--soft);border:1px solid var(--line);font-size:11.4px;line-height:1.65;color:var(--muted);letter-spacing:-.01em}
+.cite-foot b{color:var(--green)}
+.cite-foot a{color:var(--green-3);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- 고객센터 1:1 문의 모달 ---------- */
+.mail-lead{font-size:12.6px;line-height:1.68;color:var(--body);margin:2px 0 12px}
+.mail-addr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.mail-addr b{font-size:13px;letter-spacing:-.01em;color:var(--ink);word-break:break-all}
+.mail-addr .mini{flex:none;background:#fff}
+.mail-send{width:100%;margin-top:10px;padding:12px 16px;font-size:14px}
+.mail-ai{width:100%;margin-top:8px;padding:11px 16px;font-size:13px}
+.mail-note{margin:10px 0 2px;font-size:10.8px;color:var(--muted);line-height:1.6}
+
+@media (max-width:640px){
+  .hero-badge{font-size:11.3px;padding:7px 12px;border-radius:14px}
+  .hero-badge .hb-long{display:none}
+  .qf-chip{flex:1 1 calc(50% - 6px);font-size:11.4px;padding:7px 9px}
+  .nav-links .nav-help{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -1047,6 +1085,7 @@ body.call-lock{overflow:hidden}
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#lab">체험</a>
       <a href="#pricing">요금제</a>
+      <a href="mailto:thswlsvy1021@naver.com" class="nav-help" data-cs-mail="1">고객센터</a>
       <button type="button" id="navStore">내 업체</button>
       <button type="button" class="nav-rec" id="navRec" aria-controls="recordsView" aria-expanded="false">📅 기록<span class="nav-rec-n" id="navRecN" hidden>0</span></button>
       <div class="nav-auth" id="navAuth">
@@ -1094,13 +1133,14 @@ body.call-lock{overflow:hidden}
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="wrap">
+      <p class="hero-badge">🔌 타사처럼 복잡한 API 키·아이디 연결 <b>불필요</b><span class="hb-long"> · </span><b>1초 만에 무료 시작</b></p>
       <h1>까다로운 클레임,<br>이제 감정 소모하지 말고<br><b>3초 만에</b> 넘기세요.</h1>
       <p class="hero-sub">고객 문의를 붙여넣으면 달래는 답변과 규정 근거, 셀러 행동 가이드가 한 번에 나옵니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#lab">⚡ 바로 써보기</a>
         <button class="btn btn-ghost" type="button" id="heroOnbBtn">🏪 내 업체 등록</button>
       </div>
-      <p class="hero-note">6개 플랫폼 실제 규정 · 상품 성향 14종 · 무료 10건 · 카드 등록 없음</p>
+      <p class="hero-note">6개 플랫폼 실제 규정 · 상품 성향 14종 · 무료 10건 · 카드 등록 없음 · API 키 없음<br>로그인·업체 설정은 암호화 서버에 안전하게 · 오늘의 고객 케어 기록은 브라우저(기기)에만</p>
     </div>
   </section>
 
@@ -1137,6 +1177,7 @@ body.call-lock{overflow:hidden}
       </div>
 
       <!-- 홈 화면 앱 설치 -->
+      <p class="store-note">🔐 <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다.</p>
       <div class="pwa-card" id="pwaCard">
         <span class="pwa-ico" aria-hidden="true">📱</span>
         <div class="pwa-t">
@@ -1152,6 +1193,7 @@ body.call-lock{overflow:hidden}
   <section class="section" id="lab" style="padding-top:12px">
     <div class="wrap">
       <div class="lab-head">
+        <span class="nokey-badge">🔌 API 키·계정 연결 없이 1초 만에 시작</span>
         <h2>지금 받은 클레임으로 바로 테스트</h2>
         <p>문의를 붙여넣으면 안 A·안 B·행동 가이드와 다음 할 일까지 한 번에. 답변 강약은 문의에 맞춰 자동으로 달라집니다.</p>
       </div>
@@ -1268,6 +1310,16 @@ body.call-lock{overflow:hidden}
             <div class="examples" id="examples" role="group" aria-labelledby="exLabel"></div>
             <button class="mini extoggle" type="button" id="exToggle" aria-expanded="false">예시 더보기</button>
 
+            <div class="quickfill" id="quickFill">
+              <div class="qf-head">⚡ 원클릭 예시 문의 <small>누르면 입력창에 바로 채워져요 · 생성 버튼만 누르면 끝</small></div>
+              <div class="qf-chips" role="group" aria-label="원클릭 예시 문의">
+                <button class="qf-chip" type="button" data-qf="0">📦 단순변심 반품 (착용 흔적)</button>
+                <button class="qf-chip" type="button" data-qf="1">🚚 배송 지연 문의</button>
+                <button class="qf-chip" type="button" data-qf="2">⚠️ 상품 파손·불량 접수</button>
+                <button class="qf-chip" type="button" data-qf="3">📏 사이즈 교환 요청</button>
+              </div>
+            </div>
+
             <div class="textarea-wrap" style="margin-top:16px">
               <label class="label" for="inquiry">받은 문의 <span class="opt">(위 주문 정보와 함께 확인)</span></label>
               <textarea class="textarea" id="inquiry" maxlength="700" placeholder="받은 문의를 그대로 붙여넣으세요. 예) 한 번 입어봤는데 핏이 별로예요. 택은 뗐고 세탁은 안 했어요. 반품할게요."></textarea>
@@ -1279,7 +1331,7 @@ body.call-lock{overflow:hidden}
               <span class="spin" aria-hidden="true"></span>
               <span id="genLabel">3단 클레임 대응 생성</span>
             </button>
-            <p class="hintline" style="text-align:center">입력한 내용은 서버로 전송되지 않습니다 · 브라우저 안에서만 생성·저장</p>
+            <p class="hintline" style="text-align:center">입력한 문의는 서버로 전송되지 않고 브라우저(기기)에서만 처리·보관됩니다</p>
           </section>
 
           <!-- 내 스토어 기본 설정 (접이식) -->
@@ -1644,11 +1696,11 @@ body.call-lock{overflow:hidden}
         </details>
         <details class="qa">
           <summary>플랫폼 규정은 정확한가요?</summary>
-          <p>스마트스토어 판매관리 페널티, 쿠팡 판매자점수·반품 기준, 지그재그 검수·반품비, 에이블리 불량 판정 기준, 오늘의집 조립·반품배송비 정책, 네이버 톡톡 응답률 산정 기준을 각 사 공개 안내 기준으로 반영했습니다. <b>2026년 12월 기준</b>이며, 정책은 수시로 바뀌므로 실제 처리 전 판매자센터 공지를 한 번 더 확인해 주세요. 답싹은 법률 자문 서비스가 아닙니다.</p>
+          <p>스마트스토어 판매관리 페널티, 쿠팡 판매자점수·반품 기준, 지그재그 검수·반품비, 에이블리 불량 판정 기준, 오늘의집 조립·반품배송비 정책, 네이버 톡톡 응답률 산정 기준을 각 사 공개 안내 기준으로 반영했습니다. <b>2026년 최신 전자상거래법 제17조·제18조 및 플랫폼별 판매자 정책 기준</b>이며, 정책은 수시로 바뀌므로 실제 처리 전 판매자센터 공지를 한 번 더 확인해 주세요. 답싹은 법률 자문 서비스가 아닙니다. <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener"><b>국가법령정보센터에서 법령 원문 보기 →</b></a></p>
         </details>
         <details class="qa">
           <summary>고객 정보나 문의 내용이 저장되나요?</summary>
-          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(localStorage)에만 남습니다. 스토어 설정과 고객 케어 기록도 이 기기에 저장되며, ‘전체 삭제’로 언제든 지울 수 있습니다. 다만 <b>로그인한 경우</b>에는 내 가게 설정(가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드)만 서버에 저장되어 다른 기기에서도 이어집니다 — 문의·답변·케어 기록은 로그인해도 서버로 보내지 않습니다.</p>
+          <p>아니요. 입력한 문의와 생성된 답변은 <b>서버로 전송되지 않고</b> 이 브라우저(기기)에만 남습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 저장된 내용은 ‘전체 삭제’로 언제든 지울 수 있고, 다른 기기에서 로그인하면 내 가게 설정은 그대로 이어집니다.</p>
         </details>
         <details class="qa">
           <summary>답변 등록까지 자동으로 해주나요? (완전 자동 등록 ON/OFF)</summary>
@@ -1690,7 +1742,7 @@ body.call-lock{overflow:hidden}
       <a href="#lab">체험하기</a>
       <a href="#pricing">요금제</a>
       <a href="#faq">FAQ</a>
-      <a href="#" data-cs-open="1">고객센터</a>
+      <a href="mailto:thswlsvy1021@naver.com" data-cs-mail="1">고객센터</a>
       <a href="privacy.html">개인정보처리방침</a>
     </div>
   </div>
@@ -1748,7 +1800,7 @@ body.call-lock{overflow:hidden}
       </div>
 
       <p class="onb-err" id="onbErr" hidden></p>
-      <p class="onb-note">실제 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다. 입력한 업체 정보는 이 브라우저(localStorage)에 저장되며, 언제든 ‘체험 종료’로 지울 수 있습니다. 로그인(회원가입)하면 같은 가게 설정이 서버에도 저장되어 다른 기기에서 이어집니다.</p>
+      <p class="onb-note">실제 판매자센터 실시간 연동 전, 등록부터 자동응답 흐름을 체험해 보는 시뮬레이션입니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 언제든 ‘체험 종료’로 지울 수 있습니다.</p>
     </div>
     <div class="onb-foot">
       <button class="btn btn-primary" type="button" id="onbSubmit">업체 등록하고 체험 시작</button>
@@ -1764,7 +1816,7 @@ body.call-lock{overflow:hidden}
       <span class="oh-ico" aria-hidden="true">🔐</span>
       <div class="onb-htxt">
         <strong id="authTitle">답싹 로그인 · 회원가입</strong>
-        <span>로그인하면 내 가게 설정이 서버에 저장되어 다른 폰·PC에서도 그대로 이어집니다</span>
+        <span>로그인 및 업체 설정은 암호화 서버에 안전하게 저장됩니다 · 다른 폰·PC에서도 그대로</span>
       </div>
       <button class="cs-close" id="authClose" type="button" aria-label="계정 창 닫기">✕</button>
     </div>
@@ -1790,7 +1842,7 @@ body.call-lock{overflow:hidden}
         <button type="button" id="authGoJoin">처음이면 회원가입</button>
       </p>
       <p class="onb-note" id="authNote" hidden></p>
-      <p class="onb-note">로그인하지 않아도 무료 체험과 사장님 ON 데모는 그대로 쓸 수 있습니다. 로그인하면 <b>가게명·플랫폼·상품 성향·가동 ON/모드</b>가 서버에 저장되어 다른 기기에서도 유지되며, 문의·답변 내용은 서버로 보내지 않습니다.</p>
+      <p class="onb-note">로그인하지 않아도 무료 체험과 사장님 ON 데모는 그대로 쓸 수 있습니다. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 문의·답변 내용은 서버로 보내지 않습니다.</p>
     </div>
 
     <div class="onb-body" id="authJoin" role="tabpanel" aria-labelledby="authTabJoin" hidden>
@@ -1815,7 +1867,7 @@ body.call-lock{overflow:hidden}
         <div class="onb-cats" id="authCats" role="radiogroup" aria-labelledby="authCatLabel"></div>
       </div>
       <p class="onb-err" id="authJoinErr" hidden></p>
-      <p class="onb-note">가입 즉시 로그인됩니다(이메일 인증 없이 베타 운영). 비밀번호는 6자 이상, 다른 사이트와 다른 것으로 정해 주세요. 문의·답변 내용은 서버로 보내지 않고 가게 설정만 저장합니다.</p>
+      <p class="onb-note">가입 즉시 로그인됩니다(이메일 인증 없이 베타 운영). 비밀번호는 6자 이상, 다른 사이트와 다른 것으로 정해 주세요. <b>로그인 및 업체 설정은 암호화 서버에 안전하게 저장</b>되고, 고객 케어 기록은 브라우저(기기)에만 보관됩니다.</p>
     </div>
 
     <div class="onb-body" id="authReset" role="tabpanel" hidden>
@@ -1836,7 +1888,7 @@ body.call-lock{overflow:hidden}
       <div class="auth-row"><span class="k">내 매장</span><span class="v" id="authAccStore">-</span></div>
       <div class="auth-row"><span class="k">설정</span><span class="v" id="authAccMeta">-</span></div>
       <p class="auth-sync" id="authAccSync">☁️ 서버 저장 준비됨</p>
-      <p class="auth-hint">가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드가 서버에 저장됩니다. 케어 기록은 계정별로 이 기기에만 저장되고 서버로 보내지 않습니다. 다른 기기에서 로그인하면 서버 설정을 불러옵니다.</p>
+      <p class="auth-hint">로그인 및 업체 설정(가게명·플랫폼·상품 성향·말투·배송비·CS 연락처·정책·가동 ON/모드)은 암호화 서버에 안전하게 저장되고, 오늘 작성하신 고객 케어 기록은 브라우저(기기)에만 안전하게 보관됩니다. 다른 기기에서 로그인하면 서버 설정을 불러옵니다.</p>
       <button class="btn btn-ghost" type="button" id="authAccPull" style="padding:10px 14px;font-size:12.5px;border-radius:10px">서버 설정 다시 불러오기</button>
     </div>
 
@@ -1948,6 +2000,27 @@ body.call-lock{overflow:hidden}
     </div>
     <div class="pwa-mfoot">
       <button class="btn" id="pwaDone" type="button">알겠어요</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 고객센터 1:1 문의 안내 ================= -->
+<div class="pwa-scrim" id="mailScrim" hidden>
+  <div class="pwa-modal mail-modal" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+    <div class="pwa-mhead">
+      <span class="pwa-mico" aria-hidden="true">✉️</span>
+      <div class="pwa-mhtxt">
+        <strong id="mailTitle">답싹 고객센터 · 1:1 문의</strong>
+        <span>결제·해지·오류·기능 제안까지, 영업일 1일 안에 답장드립니다</span>
+      </div>
+      <button class="pwa-x" id="mailClose" type="button" aria-label="문의 안내 닫기">✕</button>
+    </div>
+    <div class="pwa-mbody">
+      <p class="mail-lead">아래 메일 주소로 문의를 보내주시면 확인 후 답장드립니다. 가입하신 이메일과 상황을 함께 적어주시면 더 빠르게 도와드릴 수 있어요.</p>
+      <div class="mail-addr"><b>thswlsvy1021@naver.com</b><button class="mini" id="mailCopy" type="button">📋 주소 복사</button></div>
+      <a class="btn btn-primary mail-send" id="mailSend" href="mailto:thswlsvy1021@naver.com?subject=%5B%EB%8B%B5%EC%8B%B9%5D%20%EB%AC%B8%EC%9D%98">✍️ 바로 메일 쓰기</a>
+      <button class="btn btn-ghost mail-ai" id="mailAi" type="button">💬 AI 고객센터에서 먼저 찾아보기</button>
+      <p class="mail-note">메일 앱이 열리지 않으면 주소를 복사해 보내주세요. 사이트 오류는 브라우저·기기 정보를 함께 알려주시면 도움이 됩니다.</p>
     </div>
   </div>
 </div>
@@ -4432,6 +4505,7 @@ body.call-lock{overflow:hidden}
       '<div class="pane" data-pane="b" role="tabpanel">' +
         '<div class="pane-head"><span class="tag b">' + headB + '</span><small>' + subB + '</small></div>' +
         '<p class="ans-text" data-t="b"></p>' +
+        '<p class="cite-foot">📎 <b>2026년 최신 전자상거래법 제17조·제18조</b> 및 플랫폼별 판매자 정책 기준 · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener">국가법령정보센터 원문 보기</a></p>' +
       '</div>' +
       '<div class="pane" data-pane="g" role="tabpanel">' +
         '<div class="guide"><div class="guide-head"><h4>💚 셀러 행동 가이드</h4><span class="gbadge">' + esc(P.short) + '</span></div>' +
@@ -5338,7 +5412,7 @@ body.call-lock{overflow:hidden}
         '<div><label class="label" for="csMsg">문의 내용</label>' +
         '<textarea class="textarea short" id="csMsg" maxlength="600" required placeholder="상황과 원하는 해결을 적어주세요">' + esc(csPendingMsg) + '</textarea></div>' +
         '<button class="btn btn-primary" type="submit">접수하고 접수번호 받기</button>' +
-        '<p class="cs-demo">정적 데모: 실제 메일 전송은 백엔드 연동 후 제공되며, 지금은 이 브라우저(localStorage)에만 저장됩니다.</p>' +
+        '<p class="cs-demo">정적 데모: 실제 메일 전송은 백엔드 연동 후 제공되며, 지금은 이 브라우저(기기)에만 저장됩니다.</p>' +
       '</form>';
     var f = $('#csForm');
     if (f) f.addEventListener('submit', function (e) { e.preventDefault(); submitTicket(); });
@@ -6319,8 +6393,8 @@ body.call-lock{overflow:hidden}
     var title = $('#authTitle'), sub = $('#authModal') && $('#authModal').querySelector('.onb-htxt span');
     if (title) title.textContent = acc ? '내 계정' : (view === 'reset' ? '새 비밀번호 정하기' : '답싹 로그인 · 회원가입');
     if (sub) sub.textContent = acc
-      ? '가게 설정이 서버에 저장되어 다른 기기에서도 그대로 이어집니다'
-      : '로그인하면 내 가게 설정이 서버에 저장되어 다른 폰·PC에서도 그대로 이어집니다';
+      ? '가게 설정이 암호화 서버에 안전하게 저장되어 다른 기기에서도 그대로 이어집니다'
+      : '로그인하면 내 가게 설정이 암호화 서버에 안전하게 저장되어 다른 폰·PC에서도 그대로 이어집니다';
     renderAuthForm();
     renderAuthPanel();
   }
@@ -7405,23 +7479,46 @@ body.call-lock{overflow:hidden}
     });
 
     // examples
+    function applyExample(text, sit, catId) {
+      $('#inquiry').value = text;
+      $('#counter').textContent = text.length + ' / 700';
+      state.situation = sit;
+      var ssel = $('#sitSelect');
+      if (ssel) ssel.value = sit;
+      var cid = catId || inferCat(text, catsOf(state.platform));
+      if (cid && CATS[cid]) { state.cat = cid; state.catManual = false; renderCats(); }
+      setOrder(orderSample(text, state.cat), { noRefresh: true });
+      state.orderAuto = true;
+      refreshLive();
+    }
+
     $('#examples').addEventListener('click', function (e) {
       var b = e.target.closest('[data-ex]');
       if (!b) return;
       var ex = (EXAMPLES[state.platform] || [])[parseInt(b.getAttribute('data-ex'), 10)];
       if (!ex) return;
-      $('#inquiry').value = ex.t;
-      $('#counter').textContent = ex.t.length + ' / 700';
-      state.situation = ex.s;
-      var ssel = $('#sitSelect');
-      if (ssel) ssel.value = ex.s;
-      var cid = ex.c || inferCat(ex.t, catsOf(state.platform));
-      if (cid && CATS[cid]) { state.cat = cid; state.catManual = false; renderCats(); }
-      setOrder(orderSample(ex.t, state.cat), { noRefresh: true });
-      state.orderAuto = true;
-      refreshLive();
+      applyExample(ex.t, ex.s, ex.c);
       $('#inquiry').focus();
       toast('예시와 주문 정보를 넣었어요 · ' + CATS[state.cat].name + ' 성향');
+    });
+
+    // 원클릭 예시 문의 칩 — 누르면 입력창에 바로 채워진다
+    var QUICK_FILLS = [
+      { s: 'return', t: '한 번 입어봤는데 핏이 별로예요. 택은 뗐지만 세탁은 안 했어요. 반품할게요.', cat: 'fashion' },
+      { s: 'ask', t: '주문한 지 나흘째인데 아직 발송이 안 됐어요. 언제 출고되는지, 늦어지면 어떻게 되는지 알려주세요.' },
+      { s: 'damage', t: '받아보니 박스가 찌그러지고 안에 제품 모서리가 깨져 있어요. 사진 첨부했으니 새 상품으로 교환해 주세요.' },
+      { s: 'return', t: '160인데 M으로 주문했어요. 총장이 짧아서 L로 교환하고 싶어요. 택은 아직 붙어 있고 한 번 입어보기만 했습니다.', cat: 'fashion' }
+    ];
+    var qfBox = $('#quickFill');
+    if (qfBox) qfBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qf]');
+      if (!b) return;
+      var q = QUICK_FILLS[parseInt(b.getAttribute('data-qf'), 10)];
+      if (!q) return;
+      applyExample(q.t, q.s, q.cat);
+      toast('예시 문의가 입력됐어요 · 3단 클레임 대응 생성만 누르면 돼요');
+      if (window.innerWidth < 1000) $('#genBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      else $('#inquiry').focus();
     });
     var exBtn = $('#exToggle');
     if (exBtn) {
@@ -7562,8 +7659,47 @@ body.call-lock{overflow:hidden}
     $('#csFab').addEventListener('click', openCs);
     $('#csClose').addEventListener('click', closeCs);
     $('#csScrim').addEventListener('click', closeCs);
-    $$('[data-cs-open]').forEach(function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); openCs(); });
+    $$('[data-cs-mail]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openMailModal(); });
+    });
+    function openMailModal() {
+      var scrim = $('#mailScrim');
+      if (!scrim) return;
+      scrim.hidden = false;
+      var c = $('#mailClose');
+      if (c) c.focus();
+    }
+    function closeMailModal() {
+      var scrim = $('#mailScrim');
+      if (scrim) scrim.hidden = true;
+    }
+    var mailScrim = $('#mailScrim');
+    if (mailScrim) {
+      mailScrim.addEventListener('click', function (e) { if (e.target === mailScrim) closeMailModal(); });
+    }
+    var mailCloseBtn = $('#mailClose');
+    if (mailCloseBtn) mailCloseBtn.addEventListener('click', closeMailModal);
+    var mailCopyBtn = $('#mailCopy');
+    if (mailCopyBtn) mailCopyBtn.addEventListener('click', function () {
+      var addr = 'thswlsvy1021@naver.com';
+      var done = function () { toast('이메일 주소를 복사했어요 · 메일 앱에 붙여넣어 주세요'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function () { toast('복사가 안 되면 주소를 길게 눌러 선택해 주세요'); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = addr;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) { toast('복사가 안 되면 주소를 길게 눌러 선택해 주세요'); }
+        document.body.removeChild(ta);
+      }
+    });
+    var mailAiBtn = $('#mailAi');
+    if (mailAiBtn) mailAiBtn.addEventListener('click', function () { closeMailModal(); openCs(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var scrim = $('#mailScrim');
+      if (scrim && !scrim.hidden) closeMailModal();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && csOpen) closeCs();
