@@ -5297,7 +5297,12 @@ body.call-lock{overflow:hidden}
     stopBossTimer();
     renderStore();
     renderInbox();
-    toast('업체 체험 등록을 해제했어요 · 수신함을 비웠고 케어 기록은 그대로 남습니다');
+    if (auth.user) {
+      renderAuth();
+      toast('체험 등록을 해제했어요 · 계정에 저장된 가게 설정은 서버에 그대로 있습니다');
+    } else {
+      toast('업체 체험 등록을 해제했어요 · 수신함을 비웠고 케어 기록은 그대로 남습니다');
+    }
   }
 
   function syncProfileFromSettings() {
