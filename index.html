@@ -615,9 +615,50 @@ body.cs-lock,body.onb-lock{overflow:hidden}
 .pwa-t span{display:block;font-size:11.3px;color:#bcd6c9;line-height:1.5;margin-top:2px}
 .pwa-card .btn{background:#fff;color:var(--green);padding:10px 15px;font-size:12.5px;border-radius:10px;white-space:nowrap;flex:none}
 .pwa-card .btn:hover{background:#eaf4ef}
-.pwa-help{margin-top:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--body);line-height:1.7}
-.pwa-help b{color:var(--green)}
-.pwa-help ol{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+html.pwa-lock,html.pwa-lock body{overflow:hidden}
+.pwa-scrim{position:fixed;inset:0;z-index:150;background:rgba(13,27,22,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:14px 12px;display:flex;align-items:center;justify-content:center;animation:csfade .18s ease}
+.pwa-modal{width:min(500px,100%);max-height:calc(100% - 8px);background:#fff;border-radius:22px;box-shadow:0 44px 90px -34px rgba(13,27,22,.65);display:flex;flex-direction:column;overflow:hidden;animation:csrise .2s ease}
+.pwa-mhead{display:flex;align-items:flex-start;gap:11px;padding:15px 15px 14px;background:linear-gradient(135deg,#0f3d2e,#1d6550);color:#fff;flex:none}
+.pwa-mico{flex:none;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:17px;line-height:1}
+.pwa-mhtxt{flex:1;min-width:0}
+.pwa-mhtxt strong{display:block;font-size:14.6px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.pwa-mhtxt span{display:block;margin-top:4px;font-size:11.4px;color:#bfd9ca;line-height:1.5}
+.pwa-x{flex:none;width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.1);color:#fff;font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+.pwa-x:hover{background:rgba(255,255,255,.22)}
+.pwa-mbody{padding:13px 15px 6px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pwa-inapp{border:1px solid #f2ddb8;background:#fffaef;border-radius:14px;padding:11px 12px;display:grid;gap:6px;justify-items:start}
+.pwa-inapp b{font-size:12.2px;color:#8a5a12;line-height:1.45;letter-spacing:-.01em}
+.pwa-inapp span{font-size:11.4px;color:#7d6a4c;line-height:1.55}
+.pwa-inapp .btn{background:var(--green);color:#fff;padding:8px 13px;font-size:12px;border-radius:9px;margin-top:2px}
+.pwa-inapp .btn:hover{background:var(--green-2)}
+.pwa-inapp .btn.ok{background:var(--green-3)}
+.pwa-copy-note{font-size:11.2px;color:var(--green-3);font-weight:700;line-height:1.5}
+.pwa-steps{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:8px}
+.pwa-steps li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--soft-2)}
+.pwa-sn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;margin-right:-4px}
+.pwa-fig{flex:none;width:118px;height:64px;border-radius:9px;overflow:hidden;background:#fff;border:1px solid #e4ece7}
+.pwa-fig svg{display:block;width:100%;height:100%}
+.pwa-stxt{flex:1;min-width:0}
+.pwa-stxt b{display:block;font-size:12.4px;font-weight:800;color:var(--green);line-height:1.4;letter-spacing:-.01em}
+.pwa-stxt span{display:block;margin-top:2px;font-size:11.2px;color:var(--body);line-height:1.5}
+.pwa-done-note{margin:14px 0 6px;background:var(--mint);border:1px solid #cfe4d8;border-radius:12px;padding:12px 13px;font-size:12.2px;color:var(--green);line-height:1.6;font-weight:700}
+.pwa-mfoot{flex:none;padding:10px 15px 14px;border-top:1px solid var(--line);background:#fbfdfc}
+.pwa-mfoot .btn{width:100%;background:var(--green);color:#fff;padding:11px 0;border-radius:11px;font-size:13px}
+.pwa-mfoot .btn:hover{background:var(--green-2)}
+@keyframes pwaring{0%{transform:scale(.5);opacity:.75}70%{transform:scale(1.2);opacity:0}100%{transform:scale(1.2);opacity:0}}
+.pwa-ring{transform-box:fill-box;transform-origin:center;animation:pwaring 1.7s ease-out infinite}
+@media (max-width:420px){
+  .pwa-scrim{padding:10px 8px}
+  .pwa-modal{border-radius:18px}
+  .pwa-mhead{padding:13px 13px 12px}
+  .pwa-mhtxt strong{font-size:13.6px}
+  .pwa-mbody{padding:11px 12px 4px}
+  .pwa-fig{width:96px;height:54px}
+  .pwa-stxt b{font-size:11.8px}
+  .pwa-stxt span{font-size:10.6px}
+  .pwa-steps li{padding:7px 8px;gap:8px}
+  .pwa-mfoot{padding:9px 12px 12px}
+}
 
 /* ---------- 사장님 모드 (가동 스위치·모드·수신함) ---------- */
 .boss{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
@@ -896,7 +937,6 @@ body.call-lock{overflow:hidden}
         </div>
         <button class="btn" type="button" id="pwaBtn">홈 화면에 추가</button>
       </div>
-      <div class="pwa-help" id="pwaHelp" hidden></div>
     </div>
   </section>
 
@@ -1533,6 +1573,33 @@ body.call-lock{overflow:hidden}
       <button class="cs-close" id="callClose" type="button" aria-label="통화 창 닫기">✕</button>
     </div>
     <div class="call-mbody" id="callBody"></div>
+  </div>
+</div>
+
+<!-- ================= 홈 화면에 추가 안내 모달 ================= -->
+<div class="pwa-scrim" id="pwaScrim" hidden>
+  <div class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwaMTitle" aria-describedby="pwaMSub" id="pwaModal">
+    <div class="pwa-mhead">
+      <span class="pwa-mico" aria-hidden="true">⚡</span>
+      <div class="pwa-mhtxt">
+        <strong id="pwaMTitle">아이폰은 3초면 홈 화면에 추가돼요</strong>
+        <span id="pwaMSub">Safari에서 아래 3단계만 따라 하면 끝나요</span>
+      </div>
+      <button class="pwa-x" id="pwaClose" type="button" aria-label="안내 닫기">✕</button>
+    </div>
+    <div class="pwa-mbody">
+      <div class="pwa-inapp" id="pwaInapp">
+        <b id="pwaInappTitle">카톡·앱 안에서 열렸다면 Safari로 열어야 추가돼요!</b>
+        <span id="pwaInappDesc">지금 주소를 복사해서 Safari 주소창에 붙여넣으면 3초 만에 끝납니다.</span>
+        <button class="btn" id="pwaCopy" type="button">📋 답싹 주소 복사하기</button>
+        <span class="pwa-copy-note" id="pwaCopyNote" hidden></span>
+      </div>
+      <p class="pwa-done-note" id="pwaDoneNote" hidden></p>
+      <ol class="pwa-steps" id="pwaSteps"></ol>
+    </div>
+    <div class="pwa-mfoot">
+      <button class="btn" id="pwaDone" type="button">알겠어요</button>
+    </div>
   </div>
 </div>
 
@@ -5508,32 +5575,206 @@ body.call-lock{overflow:hidden}
      14. 홈 화면 앱(PWA) 설치
      ========================================================= */
   var deferredPrompt = null;
+  var PWA_URL = 'https://kjoo95.github.io/dapssak/';
+  var pwaLastFocus = null;
+  var pwaCopyTimer = null;
+  var pwaBrowserName = 'Safari';
+
+  /* 3단계 그림 — 화면 캡처 대신 SVG로 가볍게 */
+  var PWA_FIG = {
+    share: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<rect x="11" y="9" width="96" height="5" rx="2.5" fill="#e9f0ec"/>' +
+      '<rect x="11" y="19" width="68" height="5" rx="2.5" fill="#eef4f0"/>' +
+      '<rect x="11" y="29" width="84" height="5" rx="2.5" fill="#eef4f0"/>' +
+      '<path d="M1.5 45h115v6.5a11 11 0 0 1-11 11h-93a11 11 0 0 1-11-11z" fill="#f1f6f3"/>' +
+      '<g fill="none" stroke="#a9bbb1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M25 52.5l-4.5-2.8 4.5-2.8"/><path d="M33 46.9l4.5 2.8-4.5 2.8"/>' +
+      '<path d="M95 48.5h8v8h-8z"/></g>' +
+      '<circle cx="59" cy="49.7" r="10.5" fill="#23795b" opacity=".13"/>' +
+      '<circle class="pwa-ring" cx="59" cy="49.7" r="10.5" fill="none" stroke="#23795b" stroke-width="1.3"/>' +
+      '<g fill="none" stroke="#0f3d2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M55 48.5v6.5h8v-6.5"/><path d="M59 45.5v-8"/><path d="M55.6 40.6L59 37.2l3.4 3.4"/></g></svg>',
+    addto: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<rect x="9" y="6" width="100" height="52" rx="8" fill="#f8fbf9" stroke="#e3ece7"/>' +
+      '<rect x="16" y="12" width="7" height="7" rx="1.4" fill="none" stroke="#a9bbb1" stroke-width="1.4"/>' +
+      '<path d="M24.5 12.5h30" stroke="#dfe8e3" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="12" y="24" width="94" height="15" rx="6" fill="#eaf4ef" stroke="#23795b" stroke-width="1.2"/>' +
+      '<rect x="17" y="28" width="7" height="7" rx="1.7" fill="#23795b"/>' +
+      '<path d="M20.5 29.2v4.6M18.2 31.5h4.6" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<text x="28" y="34.8" font-size="7.6" font-weight="800" fill="#0f3d2e" font-family="system-ui,sans-serif">홈 화면에 추가</text>' +
+      '<path d="M24.5 47h30" stroke="#dfe8e3" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M24.5 54h22" stroke="#e6eee9" stroke-width="4" stroke-linecap="round"/></svg>',
+    done: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<path d="M1.5 12.5a11 11 0 0 1 11-11h93a11 11 0 0 1 11 11v6.5H1.5z" fill="#f1f6f3"/>' +
+      '<rect x="11" y="5.5" width="46" height="5" rx="2.5" fill="#dfe8e3"/>' +
+      '<rect x="86" y="3.5" width="19" height="10" rx="5" fill="#23795b"/>' +
+      '<text x="95.5" y="10.8" font-size="6.8" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">추가</text>' +
+      '<circle class="pwa-ring" cx="95.5" cy="8.5" r="10" fill="none" stroke="#23795b" stroke-width="1.2"/>' +
+      '<rect x="45" y="22" width="28" height="28" rx="8" fill="#0f3d2e"/>' +
+      '<path d="M61 27.5l-6.5 10h4.6l-1.6 7 8.4-10.6h-4.9l2.5-6.4z" fill="#7ee2b8"/>' +
+      '<text x="59" y="58" font-size="6.6" fill="#96ac9f" text-anchor="middle" font-family="system-ui,sans-serif">답싹 아이콘</text></svg>',
+    menu: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<path d="M1.5 12.5a11 11 0 0 1 11-11h93a11 11 0 0 1 11 11v8H1.5z" fill="#f1f6f3"/>' +
+      '<rect x="10" y="4.5" width="72" height="10" rx="5" fill="#fff" stroke="#dfe8e3"/>' +
+      '<circle cx="17" cy="9.5" r="1.5" fill="#a9bbb1"/>' +
+      '<path d="M22 9.5h28" stroke="#dfe8e3" stroke-width="3" stroke-linecap="round"/>' +
+      '<g fill="#0f3d2e"><circle cx="98" cy="6" r="1.5"/><circle cx="98" cy="9.5" r="1.5"/><circle cx="98" cy="13" r="1.5"/></g>' +
+      '<circle class="pwa-ring" cx="98" cy="9.5" r="10" fill="none" stroke="#23795b" stroke-width="1.2"/>' +
+      '<rect x="12" y="27" width="86" height="5" rx="2.5" fill="#eef4f0"/>' +
+      '<rect x="12" y="37" width="64" height="5" rx="2.5" fill="#f4f8f6"/>' +
+      '<rect x="12" y="47" width="74" height="5" rx="2.5" fill="#f4f8f6"/></svg>',
+    menulist: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<rect x="9" y="6" width="100" height="52" rx="8" fill="#f8fbf9" stroke="#e3ece7"/>' +
+      '<path d="M17 13h26" stroke="#dfe8e3" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="12" y="21" width="94" height="15" rx="6" fill="#eaf4ef" stroke="#23795b" stroke-width="1.2"/>' +
+      '<text x="20" y="31.6" font-size="7.6" font-weight="800" fill="#0f3d2e" font-family="system-ui,sans-serif">앱 설치</text>' +
+      '<path d="M82 25.5l4 4 4-4" stroke="#23795b" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M17 44h26" stroke="#dfe8e3" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M17 51h20" stroke="#e6eee9" stroke-width="4" stroke-linecap="round"/></svg>',
+    install: '<svg viewBox="0 0 118 64" aria-hidden="true" focusable="false">' +
+      '<rect x="1.5" y="1.5" width="115" height="61" rx="11" fill="#fff" stroke="#dbe6e0"/>' +
+      '<rect x="14" y="10" width="90" height="44" rx="9" fill="#fff" stroke="#dfe8e3"/>' +
+      '<text x="59" y="21" font-size="6.4" font-weight="800" fill="#0f3d2e" text-anchor="middle" font-family="system-ui,sans-serif">홈 화면에 추가할까요?</text>' +
+      '<rect x="22" y="26" width="74" height="3.6" rx="1.8" fill="#eef4f0"/>' +
+      '<rect x="22" y="32" width="48" height="3.6" rx="1.8" fill="#eef4f0"/>' +
+      '<rect x="22" y="41" width="36" height="8" rx="4" fill="#f1f6f3" stroke="#dfe8e3"/>' +
+      '<text x="40" y="46.8" font-size="5.8" fill="#7d8f84" text-anchor="middle" font-family="system-ui,sans-serif">취소</text>' +
+      '<rect x="62" y="41" width="34" height="8" rx="4" fill="#23795b"/>' +
+      '<text x="79" y="46.8" font-size="5.8" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">설치</text></svg>'
+  };
+
+  var PWA_STEPS = {
+    ios: [
+      { b: '아래 공유 버튼(□↑)을 눌러요', s: 'Safari 화면 맨 아래 가운데', fig: 'share' },
+      { b: '‘➕ 홈 화면에 추가’를 눌러요', s: '목록을 조금 내리면 보여요', fig: 'addto' },
+      { b: '오른쪽 위 ‘추가’를 누르면 끝', s: '홈 화면에 ⚡ 답싹 아이콘이 생겨요', fig: 'done' }
+    ],
+    and: [
+      { b: '오른쪽 위 ⋮ 메뉴를 눌러요', s: 'Chrome 주소창 오른쪽', fig: 'menu' },
+      { b: '‘앱 설치’ 또는 ‘홈 화면에 추가’', s: '메뉴 목록에서 골라요', fig: 'menulist' },
+      { b: '‘설치’를 누르면 끝', s: '홈 화면에 ⚡ 답싹 아이콘이 생겨요', fig: 'install' }
+    ],
+    desk: [
+      { b: '주소창 오른쪽 ⋮ 메뉴를 열어요', s: '설치 아이콘이 보이면 그걸 눌러도 돼요', fig: 'menu' },
+      { b: '‘앱 설치’를 선택해요', s: '메뉴 목록에서 골라요', fig: 'menulist' },
+      { b: '‘설치’를 누르면 끝', s: '앱처럼 창이 따로 열립니다', fig: 'install' }
+    ]
+  };
+
+  function pwaEnv() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    return { ios: ios, android: android, standalone: standalone };
+  }
+
+  function openPwaModal() {
+    var scrim = $('#pwaScrim'), stepsEl = $('#pwaSteps'), note = $('#pwaDoneNote');
+    if (!scrim || !stepsEl) return;
+    var env = pwaEnv();
+    var key = env.ios ? 'ios' : (env.android ? 'and' : 'desk');
+    var title = $('#pwaMTitle'), sub = $('#pwaMSub');
+    pwaBrowserName = env.ios ? 'Safari' : 'Chrome';
+    var inapp = $('#pwaInapp'), inappTitle = $('#pwaInappTitle'), inappDesc = $('#pwaInappDesc');
+    if (inapp) inapp.hidden = !env.ios && !env.android;
+    if (inappTitle) inappTitle.textContent = '카톡·앱 안에서 열렸다면 ' + pwaBrowserName + (pwaBrowserName === 'Safari' ? '로' : '으로') + ' 열어야 추가돼요!';
+    if (inappDesc) inappDesc.textContent = '지금 주소를 복사해서 ' + pwaBrowserName + ' 주소창에 붙여넣으면 3초 만에 끝납니다.';
+    if (title) title.textContent = env.ios ? '아이폰은 3초면 홈 화면에 추가돼요' : '홈 화면에 추가하는 방법';
+    if (sub) sub.textContent = env.ios ? 'Safari에서 아래 3단계만 따라 하면 끝나요' : '아래 3단계만 따라 하면 앱처럼 열립니다';
+    if (note) {
+      note.hidden = !env.standalone;
+      note.textContent = '이미 앱으로 실행 중이에요. 홈 화면의 ⚡ 답싹 아이콘으로 열면 주소창 없이 전체화면으로 뜹니다.';
+    }
+    stepsEl.hidden = !!env.standalone;
+    stepsEl.innerHTML = (PWA_STEPS[key] || PWA_STEPS.desk).map(function (st, i) {
+      return '<li><span class="pwa-sn" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="pwa-fig" aria-hidden="true">' + (PWA_FIG[st.fig] || '') + '</span>' +
+        '<span class="pwa-stxt"><b>' + st.b + '</b><span>' + st.s + '</span></span></li>';
+    }).join('');
+    pwaLastFocus = document.activeElement;
+    scrim.hidden = false;
+    document.documentElement.classList.add('pwa-lock');
+    var x = $('#pwaClose');
+    if (x) { try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); } }
+  }
+
+  function closePwaModal() {
+    var scrim = $('#pwaScrim');
+    if (!scrim || scrim.hidden) return;
+    scrim.hidden = true;
+    document.documentElement.classList.remove('pwa-lock');
+    if (pwaLastFocus && pwaLastFocus.focus) { try { pwaLastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    pwaLastFocus = null;
+  }
+
+  function pwaCopyUrl() {
+    var btn = $('#pwaCopy'), note = $('#pwaCopyNote');
+    var done = function () {
+      if (btn) { btn.textContent = '✅ 복사했어요'; btn.classList.add('ok'); }
+      if (note) {
+        note.hidden = false;
+        note.textContent = '이제 ' + pwaBrowserName + '를 열고 주소창을 길게 눌러 붙여넣으면 됩니다.';
+      }
+      if (pwaCopyTimer) clearTimeout(pwaCopyTimer);
+      pwaCopyTimer = setTimeout(function () {
+        if (btn) { btn.textContent = '📋 답싹 주소 복사하기'; btn.classList.remove('ok'); }
+        if (note) note.hidden = true;
+      }, 5000);
+    };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = PWA_URL;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, PWA_URL.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        if (note) { note.hidden = false; note.textContent = '주소: ' + PWA_URL; }
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PWA_URL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
 
   function initPwa() {
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
     });
-    var btn = $('#pwaBtn'), help = $('#pwaHelp');
-    if (!btn || !help) return;
+    var btn = $('#pwaBtn');
+    if (!btn) return;
     btn.addEventListener('click', function () {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
         return;
       }
-      var ua = navigator.userAgent || '';
-      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-      help.hidden = false;
-      if (standalone) {
-        help.innerHTML = '<b>이미 앱으로 실행 중입니다.</b> 홈 화면의 ⚡ 답싹 아이콘으로 열면 주소창 없이 전체화면으로 뜹니다.';
-      } else if (isIOS) {
-        help.innerHTML = '<b>아이폰 Safari에서 추가하는 방법</b><ol><li>아래 공유 버튼(□↑)을 누릅니다</li><li>‘홈 화면에 추가’를 선택합니다</li><li>오른쪽 위 ‘추가’를 누르면 ⚡ 답싹 아이콘이 생깁니다</li></ol>카카오톡·네이버 앱 안의 브라우저에서는 설치가 안 되니 <b>Safari</b>로 열어 주세요.';
-      } else {
-        help.innerHTML = '<b>안드로이드 Chrome에서 추가하는 방법</b><ol><li>오른쪽 위 ⋮ 메뉴를 엽니다</li><li>‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택합니다</li><li>설치를 누르면 앱처럼 열립니다</li></ol>PC 크롬은 주소창 오른쪽 설치 아이콘으로도 추가할 수 있습니다.';
-      }
-      help.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      openPwaModal();
+    });
+    var scrim = $('#pwaScrim');
+    if (scrim) {
+      scrim.addEventListener('click', function (e) { if (e.target === scrim) closePwaModal(); });
+    }
+    var x = $('#pwaClose'), doneBtn = $('#pwaDone'), copyBtn = $('#pwaCopy');
+    if (x) x.addEventListener('click', closePwaModal);
+    if (doneBtn) doneBtn.addEventListener('click', closePwaModal);
+    if (copyBtn) copyBtn.addEventListener('click', pwaCopyUrl);
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && scrim && !scrim.hidden) closePwaModal();
     });
   }
 
