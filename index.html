@@ -4715,7 +4715,6 @@ body.call-lock{overflow:hidden}
       hold: '주방용품 정산이 왜 보류인가요? 반품 요청도 없었는데요.'
     }
   };
-  var SIM_SITUATIONS = ['return', 'review5', 'review1', 'ask', 'damage', 'talk', 'hold'];
 
   /* 시뮬레이션용 기본 문장 — 칭찬 리뷰·단순 문의는 상품명만 바꿔 쓴다 */
   function simFallback(cat, sit) {
@@ -4886,7 +4885,7 @@ body.call-lock{overflow:hidden}
     var list = $('#inboxList');
     var cnt = $('#inboxCount');
     var n = boss.queue.length;
-    cnt.textContent = '확인 대기 ' + n + '건';
+    cnt.textContent = (n ? '⚠️ ' : '') + '확인 대기 ' + n + '건';
     cnt.className = 'ib-count' + (n ? '' : ' zero');
     var html = '';
     boss.log.filter(function (l) { return l.kind === 'auto'; }).slice(0, 2).forEach(function (l) {
