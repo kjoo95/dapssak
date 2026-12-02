@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>답싹 — 클레임 답변 초안 (베타)</title>
+<style>
+  :root{--green:#0f3d2e;--green3:#23795b;--mint:#eaf4ef;--line:#e9eeec;--muted:#788a83;--ink:#0d1b16}
+  *{box-sizing:border-box}
+  body{margin:0;width:320px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff}
+  .head{display:flex;align-items:center;gap:7px;padding:12px 14px;background:var(--green);color:#fff}
+  .head b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .head span{margin-left:auto;font-size:9.5px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 7px}
+  .body{padding:12px 14px;display:grid;gap:10px}
+  .site{font-size:11px;font-weight:800;color:var(--green3);background:var(--mint);border:1px solid #cfe7dc;border-radius:8px;padding:7px 9px;line-height:1.5}
+  .site.warn{color:#a15c07;background:#fff8ec;border-color:#f3e2c2}
+  .row{display:grid;gap:4px}
+  label{font-size:10.5px;font-weight:800;color:#3f4c48}
+  input[type=text],input[type=number]{width:100%;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;color:var(--ink)}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .modes button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;font-size:11px;font-weight:800;color:#3f4c48;cursor:pointer}
+  .modes button.on{border-color:var(--green);background:var(--mint);color:var(--green)}
+  .modes small{display:block;font-size:9px;font-weight:600;color:var(--muted);margin-top:2px}
+  .switch{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;background:#f7f9f8;border:1px solid var(--line);border-radius:9px;padding:8px 9px;cursor:pointer}
+  .switch input{accent-color:var(--green);margin:0}
+  .btn{width:100%;border:0;border-radius:10px;padding:10px;font-size:12.5px;font-weight:800;background:var(--green);color:#fff;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--green);border:1px solid #cfe7dc}
+  .note{font-size:9.5px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+  .note b{color:#3f4c48}
+  a{color:var(--green3);font-weight:800;text-decoration:none}
+  .ok{font-size:10.5px;font-weight:700;color:var(--green3);min-height:14px}
+</style>
+</head>
+<body>
+  <div class="head"><b>⚡ 답싹</b><span>베타 v0.1</span></div>
+  <div class="body">
+    <div class="site" id="site">지원 사이트를 확인하는 중…</div>
+
+    <label class="switch"><input type="checkbox" id="on"> 가동 (이 브라우저에만 저장)</label>
+
+    <div class="row">
+      <label>가동 모드</label>
+      <div class="modes" id="modes">
+        <button type="button" data-mode="confirm">🛡 안전 도우미<small>초안 보고 직접 넣기</small></button>
+        <button type="button" data-mode="auto">⚡ 자동<small>칭찬만 바로 · 위험은 확인</small></button>
+      </div>
+    </div>
+
+    <div class="f2">
+      <div class="row"><label for="store">스토어명</label><input type="text" id="store" maxlength="20" placeholder="예: 진표네 생활상회"></div>
+      <div class="row"><label for="fee">왕복 반품비(원)</label><input type="number" id="fee" min="0" max="50000" step="500" value="6000"></div>
+    </div>
+
+    <button class="btn" id="fill">이 페이지에 초안 넣기</button>
+    <button class="btn ghost" id="open">웹 데모에서 A/B 답변 보기</button>
+    <div class="ok" id="ok"></div>
+
+    <p class="note">
+      <b>비밀번호·쿠키·API 키는 읽지도 저장하지도 않습니다.</b> 화면에 보이는 리뷰·문의 글과 답변 입력칸만 사용하고, 모든 설정은 이 브라우저(chrome.storage)에만 남습니다.<br>
+      위험 신호(별점 1~2점·반품·파손·판매자 귀책·욕설·협박)는 자동 모드에서도 바로 넣지 않고 확인을 먼저 요구합니다. 매크로·대량 발송 기능은 없습니다.<br>
+      크롬 웹 스토어 심사 전 <b>시제품</b>이라 판매자센터 화면 구조가 바뀌면 버튼이 보이지 않을 수 있어요.
+    </p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

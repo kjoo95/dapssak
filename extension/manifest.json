@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "답싹(Dapssak) — 클레임 답변 초안 (베타)",
+  "version": "0.1.0",
+  "description": "판매자센터 리뷰·문의 옆에 ⚡ 답싹 버튼. 로그인 정보·비밀번호·API 키는 읽지도 저장하지 않고, 답변 초안 문장만 입력칸에 넣습니다.",
+  "default_locale": "ko",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "답싹 — 클레임 답변 초안"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://sell.smartstore.naver.com/*",
+        "*://smartstore.naver.com/*",
+        "*://wing.coupang.com/*",
+        "*://partner.zigzag.kr/*",
+        "*://*.zigzag.kr/*",
+        "*://*.ably.com/*",
+        "*://partner.ohou.se/*",
+        "*://*.ohou.se/*",
+        "*://talk.naver.com/*",
+        "*://talktalk.naver.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": []
+}
