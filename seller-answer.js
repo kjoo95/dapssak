@@ -76,10 +76,17 @@
 
   function feeLine(text, shop) {
     if (sellerFault(text)) return '배송비는 저희가 부담하고, 고객님께서 따로 내실 금액은 없습니다.';
-    if (!/배송비|얼마/.test(text)) return '';
-    var fee = shop && shop.feeSet && Number(shop.returnFee) > 0 ? Number(shop.returnFee) : 0;
-    if (fee) return '단순 변심이면 왕복 배송비는 ' + fee.toLocaleString('ko-KR') + '원일 수 있고, 상품이 안내와 다르면 저희가 부담합니다.';
-    return '배송비는 주문과 지역을 확인한 뒤 금액만 안내드리겠습니다. 상품 문제면 저희가 부담합니다.';
+    var asked = /배송비|반품비|반송비|얼마/.test(text);
+    var changeMind = /반품|환불|변심/.test(text);
+    if (!asked && !changeMind) return '';
+    var set = !!(shop && shop.feeSet && shop.returnFee != null && String(shop.returnFee) !== '');
+    var fee = set ? Number(shop.returnFee) : NaN;
+    if (set && isFinite(fee) && fee > 0) {
+      return '단순 변심이면 왕복 배송비는 ' + fee.toLocaleString('ko-KR') + '원입니다. 상품이 안내와 다르면 저희가 부담합니다.';
+    }
+    if (set && fee === 0) return '단순 변심 반품의 왕복 배송비는 받지 않습니다. 상품이 안내와 다르면 저희가 부담합니다.';
+    if (asked) return '왕복 배송비 금액은 내 스토어 기준에 적힌 값이 없어 숫자로 안내드리지 않겠습니다. 상품 문제면 저희가 부담합니다.';
+    return '';
   }
 
   function say(id, text, v) {
@@ -362,7 +369,8 @@
     var emp = /죄송|최악|화나|짜증|실망|속상|급하|늦/.test(text) ? '먼저 불편을 드려 죄송합니다.' : '';
     var out;
     if (len === 'short') {
-      out = g + ' ' + body[0];
+      var feeBit = fee ? String(fee).split(/(?<=\.)\s*/)[0] : '';
+      out = g + ' ' + body[0] + (feeBit && body[0].indexOf('왕복 배송비') < 0 ? ' ' + feeBit : '');
     } else if (len === 'normal') {
       out = [g, body.slice(0, 2).join(' '), body.length > 2 ? body[2] : ''].filter(Boolean).join('\n\n');
     } else {

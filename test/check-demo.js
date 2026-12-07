@@ -123,4 +123,15 @@ var lens = {};
 console.log('LEN', lens.short.length, lens.normal.length, lens.long.length, lens.short.length < lens.normal.length && lens.normal.length < lens.long.length);
 var alts = DapssakRetrieve.reply({ text: q, cat: 'food', len: 'normal' }).answers;
 console.log('ALTS', new Set(alts).size);
-if (ok < cases.length || exOk < exN || new Set(alts).size < 2 || !(lens.short.length < lens.normal.length && lens.normal.length < lens.long.length)) process.exit(1);
+var feeQ = '사이즈가 안 맞아서 반품하고 싶어요.';
+var feeOff = DapssakRetrieve.reply({ text: feeQ, cat: 'fashion', len: 'normal', shop: { feeSet: false, returnFee: 0 } }).answers[0];
+var feeOn = DapssakRetrieve.reply({ text: feeQ, cat: 'fashion', len: 'normal', shop: { feeSet: true, returnFee: 6000 } }).answers[0];
+var feeFault = DapssakRetrieve.reply({ text: '옷이 찢어져서 반품하고 싶어요.', cat: 'fashion', len: 'normal', shop: { feeSet: true, returnFee: 6000 } }).answers[0];
+var feeOk = !/6[,.]?000/.test(feeOff) && /6,000|6000/.test(feeOn) && !/6[,.]?000/.test(feeFault) && /저희가 부담/.test(feeFault);
+console.log('FEE', feeOk ? 'ok' : 'miss');
+if (!feeOk) {
+  console.log('FEE_OFF', feeOff.replace(/\n/g, ' / '));
+  console.log('FEE_ON', feeOn.replace(/\n/g, ' / '));
+  console.log('FEE_FAULT', feeFault.replace(/\n/g, ' / '));
+}
+if (ok < cases.length || exOk < exN || new Set(alts).size < 2 || !(lens.short.length < lens.normal.length && lens.normal.length < lens.long.length) || !feeOk) process.exit(1);
