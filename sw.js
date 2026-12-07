@@ -1,10 +1,13 @@
 /* 답싹 서비스 워커 — 홈 화면 앱(PWA) 설치·오프라인 최소 지원
    HTML은 네트워크 우선(업데이트 즉시 반영), 나머지 자산은 캐시 우선 */
-var CACHE = 'dapssak-v27-2026-12-04';
+var CACHE = 'dapssak-v28-2026-12-07';
 var ASSETS = [
   './',
   'index.html',
   'seller-patterns.js',
+  'seller-answer.js',
+  'seller-retrieve.js',
+  'data/seller-qna.json',
   'terms.html',
   'privacy.html',
   'manifest.webmanifest',

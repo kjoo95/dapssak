@@ -1846,18 +1846,22 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
 #panel-try .ex-fold>summary .ex-chev{margin-left:auto;color:#94A3B8;font-size:12px;transition:transform .15s}
 #panel-try .ex-fold[open]>summary .ex-chev{transform:rotate(180deg)}
 #panel-try .ex-fold .qf-head{margin:0;color:#64748B}
-#panel-try .ex-scroll{max-height:232px;overflow-y:auto;overflow-x:hidden;padding:0 10px 10px;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+#panel-try .ex-scroll{max-height:none;overflow:visible;padding:0 10px 10px;display:flex;flex-direction:column;gap:6px}
 #panel-try .ex-fold:not([open]) .ex-scroll{display:none}
 #panel-try .ex-scroll .qf-chip,#panel-try .ex-scroll .chip{flex:none;width:100%;max-width:100%;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.45;border-radius:10px}
 #panel-try .ex-fold-sub{margin-top:8px;background:#fff}
 #panel-try .trial-card > .set{margin-top:14px}
+.alt-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.alt-pick{border:1px solid #E7ECF3;background:#F5F7FA;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;color:#475569;cursor:pointer}
+.alt-pick.on{background:#12294A;color:#fff;border-color:#12294A}
+.src-note{margin:8px 0 0;font-size:11px;color:#94A3B8;line-height:1.45}
 #panel-try .ex-fold-sub>summary.label{margin-top:0}
 @media (max-width:767px){
   #panel-try .quickfill.ex-fold{margin:0 0 8px}
   #panel-try .ex-fold>summary{padding:9px 10px}
   #panel-try .ex-fold>summary small{display:inline;font-size:11px;font-weight:600;color:#64748B}
-  #panel-try .ex-scroll{max-height:200px;padding:0 8px 8px}
-  #panel-try .qf-chips.ex-scroll{display:flex;flex-direction:column;flex-wrap:nowrap;overflow-x:hidden;overflow-y:auto;grid-template-columns:none}
+  #panel-try .ex-scroll{max-height:none;overflow:visible;padding:0 8px 8px}
+  #panel-try .qf-chips.ex-scroll{display:flex;flex-direction:column;flex-wrap:nowrap;overflow:visible;grid-template-columns:none}
   #panel-try .ex-scroll .qf-chip{flex:none;width:100%;padding:8px 10px;font-size:12.4px;text-align:left;justify-content:flex-start}
   #panel-try .trial-card > .set{order:7;margin-top:12px}
 }
@@ -1870,7 +1874,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
   <div class="nav-in">
     <a class="logo" href="#top" aria-label="답싹 홈으로"><span class="bolt" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M13.2 2 4 13.4h5.6L8.8 22l9.2-11.9h-5.5z"/></svg></span>답싹</a>
     <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener" class="nav-help" hidden>문의하기</a>
+      <button type="button" class="nav-help" id="askOpenNav" hidden>문의하기</button>
       <button type="button" id="navStore" hidden>내 업체</button>
       <button type="button" class="nav-rec" id="navRec" aria-controls="recordsView" aria-expanded="false" hidden>기록<span class="nav-rec-n" id="navRecN" hidden>0</span></button>
       <div class="nav-auth" id="navAuth">
@@ -1938,7 +1942,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         <button class="btn btn-primary" type="button" data-goto="try">3초 답변 체험하기</button>
         <button class="btn btn-ghost" type="button" data-goto="diag">CS 손실 진단</button>
       </div>
-      <p class="home-note">설치·API 연동 없음 · 완벽한 복붙 모드 · 문의 원문은 브라우저 안에서만 처리 · 첫 한 달(30일) 무료</p>
+      <p class="home-note">설치·쇼핑몰 연동 없음 · 기본은 브라우저 안에서 작성 · Gemini를 켠 경우에만 문의 문장을 Google에 전송 · 첫 한 달(30일) 무료</p>
       <ul class="home-plats" aria-label="지원 플랫폼">
         <li>스마트스토어</li><li>쿠팡</li><li>에이블리</li><li>지그재그</li><li>오늘의집</li><li>11번가</li><li>지마켓</li><li>옥션</li>
       </ul>
@@ -1992,7 +1996,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
           <tbody>
             <tr>
               <th scope="row">로그인·쇼핑몰 비밀번호 위탁</th>
-              <td class="ours" data-l="답싹">필요 없음 · 문의 원문은 브라우저 안에서만 처리</td>
+              <td class="ours" data-l="답싹">필요 없음 · 기본은 브라우저 처리, Gemini 연결 시에만 문의 문장 전송</td>
               <td data-l="타사">플랫폼 연동과 계정 연결이 필요한 경우가 많음</td>
             </tr>
             <tr>
@@ -2043,7 +2047,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         <div class="faq">
           <details class="qa" open>
             <summary>쇼핑몰 아이디·비밀번호 연동이나 설치가 필요한가요?</summary>
-            <p>필요 없습니다. 문의를 붙여넣고 나온 답변을 다시 붙여넣으면 끝입니다. 입력한 문의는 외부로 보내지 않고 <b>이 브라우저 안에서만 처리</b>합니다. 크롬 확장은 복붙 모드를 써보신 뒤 더 편하게 쓰고 싶을 때 설치하시면 됩니다.</p>
+            <p>쇼핑몰 아이디·비밀번호 연동은 필요 없습니다. 기본 답은 이 브라우저 안에서 만들고, 서버에 Gemini 키가 있을 때만 문의 문장이 Google API로 갑니다. 키가 없거나 호출이 실패하면 브라우저 답을 그대로 씁니다. 크롬 확장은 복붙 모드를 써보신 뒤 더 편하게 쓰고 싶을 때 설치하시면 됩니다.</p>
           </details>
           <details class="qa">
             <summary>무료 체험 기간은 어떻게 되나요?</summary>
@@ -2125,7 +2129,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
               <span class="spin" aria-hidden="true"></span>
               <span id="genLabel">3초 답변 받기</span>
             </button>
-            <p class="hintline" style="text-align:center">외부 전송 없이 내 브라우저에서 처리 · 첫 한 달 무료</p>
+            <p class="hintline" style="text-align:center">기본은 브라우저 안에서 작성 · Gemini 연결 시에만 문의 문장을 Google에 전송 · 첫 한 달 무료</p>
 
             <section class="card set" id="setCard" aria-labelledby="setTitle">
               <button class="set-head" id="setToggle" type="button" aria-expanded="false" aria-controls="setBody">
@@ -2261,8 +2265,8 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
           <div class="result" id="outResult" hidden></div>
           <div class="fbbox">
             <div><b>써보신 소감·개선점 알려주세요</b><span>지금은 첫 한 달 무료로 열려 있습니다. 실제 셀러 의견을 그대로 반영합니다.</span></div>
-            <a class="btn btn-sm btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">피드백 남기기 →</a>
-            <a class="btn btn-sm btn-ghost" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">문의하기</a>
+            <button class="btn btn-sm btn-primary" type="button" id="fbOpen">피드백 남기기 →</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="askOpen">문의하기</button>
           </div>
         </section>
       </div>
@@ -2314,7 +2318,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
 
       <div class="utilrow">
         <button class="uchip" type="button" id="pwaBtn">홈 화면에 추가</button>
-        <a class="uchip" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">문의하기</a>
+        <button class="uchip" type="button" id="askOpen2">문의하기</button>
         <a class="uchip" href="#pricing">요금제</a>
       </div>
       <p class="store-note"><b>로그인 및 가게 설정은 암호화 서버에 안전하게 저장</b>되고, 체험 중 입력한 문의와 답변은 이 브라우저에만 보관됩니다.</p>
@@ -2440,7 +2444,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       <div class="faq">
         <details class="qa">
           <summary>어차피 유명 AI 많아서 거기다 물어보면 되는데, 답싹을 왜 써요?</summary>
-          <p><b>세 가지가 다릅니다.</b> ① 가게 설정을 <b>한 번 저장</b>하면 문의만 붙여넣으면 끝납니다. ② <b>금칙어 11종을 자동 차단</b>하고 2026 법령·규정 원문을 붙입니다. ③ <b>문의·답변이 브라우저 밖으로 나가지 않습니다</b>. 자세한 비교는 <a href="#compare">비교 카드</a>에서 보십시오.</p>
+          <p><b>세 가지가 다릅니다.</b> ① 가게 설정을 <b>한 번 저장</b>하면 문의만 붙여넣으면 끝납니다. ② <b>금칙어 11종을 자동 차단</b>하고 2026 법령·규정 원문을 붙입니다. ③ 기본은 브라우저 안에서 실제 판매자 답변을 찾아 씁니다. Gemini 연결이 켜진 서버에서만 문의 문장이 Google API로 가고, 연결이 없거나 실패하면 다시 브라우저 답으로 돌아갑니다. 자세한 비교는 <a href="#compare">비교 카드</a>에서 보십시오.</p>
         </details>
         <details class="qa">
           <summary>플랫폼 연동(API)이 필요한가요?</summary>
@@ -2452,7 +2456,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         </details>
         <details class="qa">
           <summary>고객 정보나 문의 내용이 저장되나요?</summary>
-          <p>아니요. 문의와 답변은 <b>외부 AI 서버로 전송되지 않고</b> 이 브라우저 안에서만 처리됩니다. 로그인·가게 설정만 암호화 서버에 저장되고, 답변 기록은 기기에만 남습니다. ‘전체 삭제’로 언제든 지울 수 있습니다.</p>
+          <p>기본 모드는 문의와 답변을 이 브라우저 안에서만 처리하고 외부로 보내지 않습니다. 서버에 Gemini 키가 있을 때만, 답을 만드는 동안 문의 문장이 Google API로 전달되고, 키가 없거나 한도를 넘기면 그 전송 없이 브라우저 답을 그대로 씁니다. 로그인·가게 설정만 암호화 서버에 저장되고, 답변 기록은 기기에만 남습니다. ‘전체 삭제’로 언제든 지울 수 있습니다.</p>
         </details>
         <details class="qa">
           <summary>답변 등록까지 자동으로 해주나요? (자동 등록은 연구 중)</summary>
@@ -2476,7 +2480,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       <div class="sec-head slim" style="margin-bottom:18px">
         <span class="eyebrow">WHY 답싹</span>
         <h2>어차피 유명 AI 많아서 거기다 물어보면 되는데, 답싹을 왜 써요?</h2>
-        <p style="margin:7px 0 0;font-size:13px;color:var(--muted)">매번 설명하지 않아도 되고, 위험한 문구를 걸러 주고, 고객 정보가 밖으로 나가지 않습니다.</p>
+        <p style="margin:7px 0 0;font-size:13px;color:var(--muted)">매번 설명하지 않아도 되고, 위험한 문구를 걸러 줍니다. 기본은 브라우저 안에서 쓰고, Gemini를 켠 경우에만 문의 문장이 Google로 갑니다.</p>
       </div>
       <div class="cmp3">
         <article class="c3">
@@ -2501,9 +2505,9 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
           <div class="c3-t"> 3. 고객 정보 외부 유출 0%</div>
           <div class="c3-row">
             <p class="c3-them"><b>범용 AI</b>고객 주문·연락처를 넣으면 학습·외부 전송이 걱정</p>
-            <p class="c3-ours"><b>답싹</b>문의·답변이 <strong>브라우저 밖으로 나가지 않음</strong></p>
+            <p class="c3-ours"><b>답싹</b>기본은 브라우저 안에서 작성. Gemini를 켠 경우에만 문의 문장을 Google에 보냄</p>
           </div>
-          <p class="cmp-note">외부 AI API·서버 모델 미사용</p>
+          <p class="cmp-note">키 없음·실패·한도 초과면 외부 전송 없이 브라우저 답으로 돌아갑니다</p>
         </article>
       </div>
       <p class="cmp-note" style="text-align:center;margin-top:10px">비밀번호 저장 없음 · 위험한 건 자동 발송 없음 · 한 건씩 처리</p>
@@ -2720,7 +2724,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       <a href="#lab">체험하기</a>
       <a href="#pricing">요금제</a>
       <a href="#faq">FAQ</a>
-      <a href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">문의하기</a>
+      <button type="button" id="askOpen3" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer">문의하기</button>
       <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
     </div>
@@ -3027,14 +3031,63 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
     </div>
     <div class="pwa-mbody">
       <p class="mail-lead">궁금한 점이나 오류·결제 문의는 아래 문의하기로 남겨주시면 영업일 1일 안에 답장드립니다. 가입하신 이메일과 상황을 함께 적어주시면 더 빠르게 도와드릴 수 있습니다.</p>
-      <a class="btn btn-primary mail-send" id="mailSend" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">문의하기</a>
-      <button class="btn btn-ghost mail-ai" id="mailAi" type="button"> AI 고객센터에서 먼저 찾아보기</button>
-      <p class="mail-note">사이트 오류는 브라우저·기기 정보를 함께 알려주시면 도움이 됩니다.</p>
+      <button class="btn btn-primary mail-send" id="mailSend" type="button">문의 폼 열기</button>
     </div>
   </div>
 </div>
 
+<div class="pwa-scrim" id="fbScrim" hidden>
+  <div class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="pwa-mhead">
+      <div class="pwa-mhtxt">
+        <strong id="fbTitle">피드백</strong>
+        <span>써 보신 답변이 어땠는지 바로 적어 주세요. 출시 알림 신청과 별개입니다.</span>
+      </div>
+      <button class="pwa-x" id="fbClose" type="button" aria-label="피드백 닫기">✕</button>
+    </div>
+    <form class="pwa-mbody" id="fbForm">
+      <label class="label" for="fbText">아쉬운 점 · 좋았던 점</label>
+      <textarea class="textarea" id="fbText" required maxlength="800" placeholder="예: 사이즈를 물었는데 반품 안내가 나왔어요"></textarea>
+      <label class="label" for="fbMail">이메일 <span class="opt">(선택, 답장이 필요할 때)</span></label>
+      <input class="input" id="fbMail" type="email" maxlength="80" placeholder="seller@example.com">
+      <button class="btn btn-primary" type="submit">피드백 보내기</button>
+      <p class="mail-note" id="fbDone" hidden></p>
+      <p class="mail-note">이 접수는 이 브라우저에만 저장됩니다. 출시 알림 메일 신청 폼이 아닙니다.</p>
+    </form>
+  </div>
+</div>
+
+<div class="pwa-scrim" id="askScrim" hidden>
+  <div class="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+    <div class="pwa-mhead">
+      <div class="pwa-mhtxt">
+        <strong id="askTitle">문의하기</strong>
+        <span>오류·결제·기능 문의를 바로 적습니다. 출시 알림 신청과 별개입니다.</span>
+      </div>
+      <button class="pwa-x" id="askClose" type="button" aria-label="문의 닫기">✕</button>
+    </div>
+    <form class="pwa-mbody" id="askForm">
+      <label class="label" for="askMail">이메일</label>
+      <input class="input" id="askMail" type="email" required maxlength="80" placeholder="seller@example.com">
+      <label class="label" for="askTopic">종류</label>
+      <select class="input" id="askTopic">
+        <option>오류</option>
+        <option>결제·해지</option>
+        <option>기능 제안</option>
+        <option>기타</option>
+      </select>
+      <label class="label" for="askText">내용</label>
+      <textarea class="textarea" id="askText" required maxlength="800" placeholder="어떤 화면에서 무슨 일이 있었는지 적어 주세요"></textarea>
+      <button class="btn btn-primary" type="submit">문의 보내기</button>
+      <p class="mail-note" id="askDone" hidden></p>
+      <p class="mail-note">이 접수는 이 브라우저에만 저장됩니다. 출시 알림은 요금제 화면의 알림 신청에서만 받습니다.</p>
+    </form>
+  </div>
+</div>
+
 <script src="seller-patterns.js"></script>
+<script src="seller-answer.js"></script>
+<script src="seller-retrieve.js"></script>
 <script>
 (function () {
   'use strict';
@@ -7205,6 +7258,26 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
   }
 
   function buildA(c) {
+    var lenNow = c.len || 'normal';
+    if (state.gemini && state.gemini.text === c.text && state.gemini.len === lenNow && state.gemini.answers && state.gemini.answers.length) {
+      c.answerPack = { answers: state.gemini.answers, source: 'gemini', hits: state.gemini.hits || [], intents: state.gemini.intents || [] };
+      var gi = state.altIndex || 0;
+      return state.gemini.answers[gi % state.gemini.answers.length];
+    }
+    if (window.DapssakRetrieve && window.DapssakAnswer) {
+      var pack = window.DapssakRetrieve.reply({
+        text: c.text || '',
+        cat: c.cat,
+        platform: c.platform,
+        tone: c.tone,
+        len: lenNow,
+        shop: c.st || {},
+        variant: state.altIndex || 0
+      });
+      c.answerPack = pack;
+      var i = state.altIndex || 0;
+      return pack.answers[i % pack.answers.length];
+    }
     var shaped = shapeByLength(c);
     if (shaped) return aFeeOnce(shaped, c.st.returnFee);
     var out = aUniq(aCompose(c).map(function (s) { return aFill(s, c); }));
@@ -9148,10 +9221,23 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         '</div>' + severeGuideHtml(c)
       : '';
     ruleMode = false;
+    var pack = c.answerPack;
+    var altHtml = '';
+    if (pack && pack.answers && pack.answers.length > 1) {
+      altHtml = '<div class="alt-row" role="group" aria-label="다른 표현">' + pack.answers.map(function (_, i) {
+        var on = ((state.altIndex || 0) % pack.answers.length) === i;
+        return '<button type="button" class="alt-pick' + (on ? ' on' : '') + '" data-alt="' + i + '">답 ' + (i + 1) + '</button>';
+      }).join('') + '</div>';
+    }
+    var srcNote = (pack && pack.source === 'gemini')
+      ? 'Google Gemini로 작성했습니다. 이 문의 문장을 답변 생성을 위해 Google API로 보냈습니다.'
+      : '브라우저 안에서 비슷한 판매자 답변을 찾아 썼습니다. 이 답은 밖으로 나가지 않았습니다.';
     $('#outResult').innerHTML =
       '<div class="ans-card">' +
         '<div class="pane-head"><small>' + subA + '</small></div>' +
         '<p class="ans-text" data-t="a"></p>' +
+        altHtml +
+        '<p class="src-note">' + esc(srcNote) + '</p>' +
       '</div>' +
       '<div class="nb-actions" style="margin-top:14px">' +
         '<button class="btn btn-primary" type="button" data-copy="a" id="copyBtn">복사하기</button>' +
@@ -9922,6 +10008,8 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
     state.preview = false;
     state.seed = (state.seed + 1) % 97;
     state.variant = 1;
+    state.altIndex = 0;
+    state.gemini = null;
     setFlow(1);
 
     /* 예시 칩 상태가 남아 있으면 해제 — 입력창 문장만 기준으로 다시 분류 */
@@ -9983,14 +10071,43 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       $('#genBtn').disabled = false;
       $('#genLabel').textContent = '3초 답변 다시 받기';
       state.busy = false;
-      toast(catNow.name + ' 기준 답변을 만들었어요 · 다른 답변으로 바꿔 보세요');
+      toast(catNow.name + ' 기준 답변을 만들었어요 · 답 1·2·3 중에서 고르세요');
+      askGemini(text, out);
     }, 680);
   }
 
-  /* 다른 답변으로 바꾸기 — 1~3안 다음으로 상황별 1296조합을 차례로 순환 */
+  function askGemini(text, out) {
+    var pack = out && out.ctx && out.ctx.answerPack;
+    var payload = {
+      inquiry: text.slice(0, 700),
+      category: state.cat,
+      platform: state.platform,
+      tone: state.tone,
+      len: state.len || 'normal',
+      shop: getSettings(),
+      hits: (pack && pack.hits) || []
+    };
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch('/api/answer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      clearTimeout(timer);
+      if (!j || !j.ok || !j.answers || j.answers.length < 2) return;
+      if (($('#inquiry').value || '').trim() !== text) return;
+      state.gemini = { text: text, len: state.len || 'normal', answers: j.answers, hits: payload.hits, intents: pack && pack.intents };
+      state.altIndex = 0;
+      if ((state.current || state.preview) && $('#outResult') && !$('#outResult').hidden) { refreshLive(); }
+    }).catch(function () { clearTimeout(timer); });
+  }
+
+  /* 다른 답변 — 같은 문의의 2~3안을 돌린다 */
   function varyAnswer() {
-    var total = 3 + A_C_SPAN;
-    state.variant = ((state.variant || 1) % total) + 1;
+    var pack = state.current && null;
+    state.altIndex = ((state.altIndex || 0) + 1) % 3;
     if ((state.current || state.preview) && $('#outResult') && !$('#outResult').hidden) { refreshLive(); revealResult(); }
     toast('다른 답변으로 바꿨어요');
   }
@@ -10067,7 +10184,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         '프로 원클릭(크롬 확장 도우미·베타)은 판매자센터 탭에서 권한을 다시 허용해야 버튼이 나타납니다.',
         '그래도 오류가 계속되면 접수할 때 브라우저·기기·발생 시각을 함께 적어주세요.'
       ],
-      tip: '입력한 문의 내용은 외부 AI 서버로 전송되지 않고 브라우저 안의 2026 법령·규정 엔진에서만 처리됩니다. 저장된 기록은 답변 기록의 전체 삭제로 초기화됩니다.'
+      tip: '기본은 브라우저 안에서 실제 판매자 답변을 찾아 씁니다. 서버에 Gemini 키가 있을 때만 문의 문장이 Google API로 가고, 실패하면 브라우저 답을 유지합니다. 저장된 기록은 답변 기록의 전체 삭제로 초기화됩니다.'
     },
     call: {
       id: 'call', emoji: '', name: '요금제·출시 일정',
@@ -12332,6 +12449,12 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
 
     // copy + defend (delegated)
     $('#outResult').addEventListener('click', function (e) {
+      var alt = e.target.closest('[data-alt]');
+      if (alt) {
+        state.altIndex = parseInt(alt.getAttribute('data-alt'), 10) || 0;
+        if ((state.current || state.preview) && !$('#outResult').hidden) refreshLive();
+        return;
+      }
       var tb = e.target.closest('[data-tab]');
       if (tb) { setResultTab(tb.getAttribute('data-tab')); return; }
       var nx = e.target.closest('[data-next]');
@@ -12487,6 +12610,55 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
     if (mailCloseBtn) mailCloseBtn.addEventListener('click', closeMailModal);
     var mailAiBtn = $('#mailAi');
     if (mailAiBtn) mailAiBtn.addEventListener('click', function () { closeMailModal(); openCs(); });
+    var mailSendBtn = $('#mailSend');
+    if (mailSendBtn) mailSendBtn.addEventListener('click', function () { closeMailModal(); openAsk(); });
+
+    function openScrim(id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = false;
+    }
+    function closeScrim(id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    }
+    function openFb() { closeScrim('askScrim'); openScrim('fbScrim'); var t = $('#fbText'); if (t) t.focus(); }
+    function openAsk() { closeScrim('fbScrim'); openScrim('askScrim'); var t = $('#askMail'); if (t) t.focus(); }
+    ['fbOpen'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('click', openFb); });
+    ['askOpen', 'askOpen2', 'askOpen3', 'askOpenNav'].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener('click', openAsk); });
+    var fbClose = $('#fbClose'); if (fbClose) fbClose.addEventListener('click', function () { closeScrim('fbScrim'); });
+    var askClose = $('#askClose'); if (askClose) askClose.addEventListener('click', function () { closeScrim('askScrim'); });
+    var fbScrim = $('#fbScrim'); if (fbScrim) fbScrim.addEventListener('click', function (e) { if (e.target === fbScrim) closeScrim('fbScrim'); });
+    var askScrim = $('#askScrim'); if (askScrim) askScrim.addEventListener('click', function (e) { if (e.target === askScrim) closeScrim('askScrim'); });
+    function saveNote(key, row) {
+      var arr = [];
+      try { arr = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { arr = []; }
+      if (!Array.isArray(arr)) arr = [];
+      arr.unshift(row);
+      try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 30))); } catch (e2) {}
+    }
+    var fbForm = $('#fbForm');
+    if (fbForm) fbForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = ($('#fbText').value || '').trim();
+      if (!text) return;
+      var no = 'FB-' + Date.now().toString(36).toUpperCase();
+      saveNote('dapssak.feedback', { no: no, text: text, email: ($('#fbMail').value || '').trim(), ts: Date.now() });
+      var done = $('#fbDone');
+      if (done) { done.hidden = false; done.textContent = '피드백을 남겼습니다. 접수번호 ' + no; }
+      fbForm.reset();
+    });
+    var askForm = $('#askForm');
+    if (askForm) askForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = ($('#askText').value || '').trim();
+      var email = ($('#askMail').value || '').trim();
+      if (!text || !email) return;
+      var no = 'Q-' + Date.now().toString(36).toUpperCase();
+      saveNote('dapssak.contact', { no: no, text: text, email: email, topic: $('#askTopic').value, ts: Date.now() });
+      var done = $('#askDone');
+      if (done) { done.hidden = false; done.textContent = '문의를 남겼습니다. 접수번호 ' + no; }
+      askForm.reset();
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       var scrim = $('#mailScrim');
