@@ -1850,6 +1850,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
 #panel-try .ex-fold:not([open]) .ex-scroll{display:none}
 #panel-try .ex-scroll .qf-chip,#panel-try .ex-scroll .chip{flex:none;width:100%;max-width:100%;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.45;border-radius:10px}
 #panel-try .ex-fold-sub{margin-top:8px;background:#fff}
+#panel-try .trial-card > .set{margin-top:14px}
 #panel-try .ex-fold-sub>summary.label{margin-top:0}
 @media (max-width:767px){
   #panel-try .quickfill.ex-fold{margin:0 0 8px}
@@ -1858,6 +1859,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
   #panel-try .ex-scroll{max-height:200px;padding:0 8px 8px}
   #panel-try .qf-chips.ex-scroll{display:flex;flex-direction:column;flex-wrap:nowrap;overflow-x:hidden;overflow-y:auto;grid-template-columns:none}
   #panel-try .ex-scroll .qf-chip{flex:none;width:100%;padding:8px 10px;font-size:12.4px;text-align:left;justify-content:flex-start}
+  #panel-try .trial-card > .set{order:7;margin-top:12px}
 }
 
 </style>
@@ -2057,7 +2059,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
           </details>
           <details class="qa">
             <summary>업종과 우리 가게 기준은 어떻게 넣나요?</summary>
-            <p>체험 화면에서 <b>업종·상품군</b>을 고르고, <b>우리 가게 기준 넣기</b>에 가게 이름·왕복 배송비·출고 안내·응대 시간·추가 규칙을 적어 두시면 됩니다. 적어 둔 내용은 이 기기에 저장되어 다음에도 그대로 쓰이고, 답변 문장 안에 자연스럽게 들어갑니다.</p>
+            <p>같은 체험 화면에서 문의를 붙여넣으면 답이 나옵니다. 배송비·반품 수거지·교환 정책·말투는 그 아래 <b>내 스토어 기준 넣기</b>를 열어서 적으면 그 답변에 반영되고, 비워 두면 기본 안내로 씁니다.</p>
           </details>
           <details class="qa">
             <summary>유료 플랜은 언제 쓸 수 있나요?</summary>
@@ -2109,15 +2111,6 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
             <p class="catnote" id="catNote"></p>
 
             <div class="lenrows">
-            <div class="lenrow" id="toneRow">
-              <span class="len-l" id="toneLabel2">답변 말투</span>
-              <div class="len-picks" id="tonePicks2" role="radiogroup" aria-labelledby="toneLabel2">
-                <button class="len-pick on" type="button" data-tone="warm" role="radio" aria-checked="true">정중</button>
-                <button class="len-pick" type="button" data-tone="comeback" role="radio" aria-checked="false">친근</button>
-                <button class="len-pick" type="button" data-tone="firm" role="radio" aria-checked="false">단호</button>
-              </div>
-            </div>
-
             <div class="lenrow" id="lenRow">
               <span class="len-l" id="lenLabel">답변 길이</span>
               <div class="len-picks" id="lenPicks" role="radiogroup" aria-labelledby="lenLabel">
@@ -2134,8 +2127,81 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
             </button>
             <p class="hintline" style="text-align:center">외부 전송 없이 내 브라우저에서 처리 · 첫 한 달 무료</p>
 
+            <section class="card set" id="setCard" aria-labelledby="setTitle">
+              <button class="set-head" id="setToggle" type="button" aria-expanded="false" aria-controls="setBody">
+                <span class="set-txt">
+                  <strong id="setTitle">내 스토어 기준 넣기</strong>
+                  <small>선택입니다. 배송비·반품 수거지·교환 정책·말투를 적으면 그 답변에 반영됩니다.</small>
+                </span>
+                <span class="set-state" id="setState">저장됨</span>
+                <span class="chev" aria-hidden="true">▾</span>
+              </button>
+              <div class="set-body" id="setBody" hidden>
+                <div class="lenrow" id="toneRow">
+                  <span class="len-l" id="toneLabel2">답변 말투</span>
+                  <div class="len-picks" id="tonePicks2" role="radiogroup" aria-labelledby="toneLabel2">
+                    <button class="len-pick on" type="button" data-tone="warm" role="radio" aria-checked="true">정중</button>
+                    <button class="len-pick" type="button" data-tone="comeback" role="radio" aria-checked="false">친근</button>
+                    <button class="len-pick" type="button" data-tone="firm" role="radio" aria-checked="false">단호</button>
+                  </div>
+                </div>
+                <div class="f2">
+                  <div>
+                    <label class="label" for="storeName">가게 이름</label>
+                    <input class="input" id="storeName" type="text" value="달빛스토어" maxlength="20" autocomplete="organization" placeholder="예: 달빛스토어">
+                  </div>
+                  <div>
+                    <label class="label" for="returnFee">왕복 배송비 <span class="opt">(원)</span></label>
+                    <input class="input" id="returnFee" type="number" inputmode="numeric" min="0" max="50000" step="500" value="" placeholder="예: 6000 (비우면 금액 없이 안내)">
+                  </div>
+                </div>
+                <div>
+                  <label class="label" for="csInfo">반품 수거지 · CS 연락처</label>
+                  <input class="input" id="csInfo" type="text" maxlength="60" value="" placeholder="예: 서울 성동구 … · 010-0000-0000">
+                  <p class="hintline">교환·반품 안내가 필요할 때만 답변에 들어갑니다. 비워 두면 넣지 않습니다.</p>
+                </div>
+                <div>
+                  <label class="label" for="policyNote">교환 · 반품 정책</label>
+                  <textarea class="textarea short" id="policyNote" maxlength="160" placeholder="예: 불량·오배송은 왕복 배송비 무료 교환 1회, 사용감 있는 단순변심은 30% 부분환불"></textarea>
+                  <div class="presets" id="policyPresets">
+                    <button class="mini" type="button" data-policy="불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감 있는 단순변심은 결제금액의 30% 부분환불">불량 무료교환 + 30% 부분환불</button>
+                    <button class="mini" type="button" data-policy="단순변심은 왕복 배송비 구매자 부담, 교환 1회 무료, 부분환불 없음">교환 1회 무료</button>
+                    <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 청약철회 제한 사유에 해당할 수 있음">엄격 기준(반품 제한)</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="label" for="shipTime">출고 안내</label>
+                  <input class="input" id="shipTime" type="text" maxlength="60" value="" placeholder="예: 평일 오후 2시 이전 결제 건 당일 출고">
+                  <p class="hintline">배송·출고 문의 답변에 출고 일정으로 들어갑니다.</p>
+                </div>
+                <div>
+                  <label class="label" for="replyTime">응대 시간</label>
+                  <input class="input" id="replyTime" type="text" maxlength="60" value="" placeholder="예: 평일 10:00~18:00 · 주말 문의는 월요일 순차 답변">
+                  <p class="hintline">문의 답변에 응대 시간으로 들어갑니다.</p>
+                </div>
+                <div>
+                  <label class="label" for="shopRule">추가로 강조할 가게 규칙 <span class="opt">(자유 입력)</span></label>
+                  <textarea class="textarea short" id="shopRule" maxlength="160" placeholder="예: 제주·도서산간은 추가 배송비 3,000원 · 교환은 1회 무료"></textarea>
+                  <p class="hintline">한 줄에 하나씩 적으시면 답변에 한 번씩 들어갑니다. 저장은 이 기기에만 됩니다.</p>
+                </div>
+                <details class="adv2">
+                  <summary>지킨 금액 계산용 숫자</summary>
+                  <div class="f2" style="margin-top:10px">
+                    <div>
+                      <label class="label" for="unitPrice">대표 상품 단가 <span class="opt">(지킨 금액 계산용)</span></label>
+                      <input class="input" id="unitPrice" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="39000">
+                    </div>
+                    <div>
+                      <label class="label" for="coupon">사과·전환 쿠폰 <span class="opt">(원)</span></label>
+                      <input class="input" id="coupon" type="number" inputmode="numeric" min="0" max="50000" step="500" value="3000">
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </section>
+
             <details class="adv" id="advBox">
-              <summary>주문 정보 · 우리 가게 기준 <span class="adv-opt">선택 · 더 정확한 답변</span></summary>
+              <summary>주문 정보 <span class="adv-opt">선택 · 고객명·상품명</span></summary>
               <div class="adv-body">
 
                 <!-- 주문 정보 (문의와 함께 반영) -->
@@ -2166,72 +2232,6 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
                   <summary class="label" id="exLabel">빠른 예시 <span class="opt" id="exCount"></span><span class="ex-chev" aria-hidden="true">▾</span></summary>
                   <div class="examples ex-scroll" id="examples" role="group" aria-labelledby="exLabel"></div>
                 </details>
-
-                <!-- 우리 가게 기준 넣기 (접이식) -->
-                <section class="card set" id="setCard" aria-labelledby="setTitle">
-                  <button class="set-head" id="setToggle" type="button" aria-expanded="false" aria-controls="setBody">
-                    <span class="set-txt">
-                      <strong id="setTitle">우리 가게 기준 넣기</strong>
-                      <small>가게 이름·배송비·출고·응대 규칙이 답변 문장에 자연스럽게 들어갑니다</small>
-                    </span>
-                    <span class="set-state" id="setState">저장됨</span>
-                    <span class="chev" aria-hidden="true">▾</span>
-                  </button>
-                  <div class="set-body" id="setBody" hidden>
-                    <div class="f2">
-                      <div>
-                        <label class="label" for="storeName">가게 이름</label>
-                        <input class="input" id="storeName" type="text" value="달빛스토어" maxlength="20" autocomplete="organization" placeholder="예: 달빛스토어">
-                      </div>
-                      <div>
-                        <label class="label" for="returnFee">왕복 배송비 <span class="opt">(원)</span></label>
-                        <input class="input" id="returnFee" type="number" inputmode="numeric" min="0" max="50000" step="500" value="" placeholder="예: 6000 (비우면 금액 없이 안내)">
-                      </div>
-                    </div>
-                    <div>
-                      <label class="label" for="shipTime">출고 안내</label>
-                      <input class="input" id="shipTime" type="text" maxlength="60" value="" placeholder="예: 평일 오후 2시 이전 결제 건 당일 출고">
-                      <p class="hintline">배송·출고 문의 답변에 출고 일정으로 들어갑니다.</p>
-                    </div>
-                    <div>
-                      <label class="label" for="replyTime">응대 시간</label>
-                      <input class="input" id="replyTime" type="text" maxlength="60" value="" placeholder="예: 평일 10:00~18:00 · 주말 문의는 월요일 순차 답변">
-                      <p class="hintline">문의 답변에 응대 시간으로 들어갑니다. 주말·공휴일 안내도 여기에 적어 주세요.</p>
-                    </div>
-                    <div>
-                      <label class="label" for="shopRule">추가로 강조할 가게 규칙 <span class="opt">(자유 입력)</span></label>
-                      <textarea class="textarea short" id="shopRule" maxlength="160" placeholder="예: 제주·도서산간은 추가 배송비 3,000원 · 교환은 1회 무료"></textarea>
-                      <p class="hintline">한 줄에 하나씩 적으시면 답변에 한 번씩 자연스럽게 들어갑니다. 저장은 이 기기에만 됩니다.</p>
-                    </div>
-                    <details class="adv2">
-                      <summary>고급 설정 · 지킨 금액 계산, 수거지, 부분환불 정책</summary>
-                      <div class="f2" style="margin-top:10px">
-                        <div>
-                          <label class="label" for="unitPrice">대표 상품 단가 <span class="opt">(지킨 금액 계산용)</span></label>
-                          <input class="input" id="unitPrice" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="39000">
-                        </div>
-                        <div>
-                          <label class="label" for="coupon">사과·전환 쿠폰 <span class="opt">(원)</span></label>
-                          <input class="input" id="coupon" type="number" inputmode="numeric" min="0" max="50000" step="500" value="3000">
-                        </div>
-                      </div>
-                      <div>
-                        <label class="label" for="csInfo">반품 수거지 · CS 연락처</label>
-                        <input class="input" id="csInfo" type="text" maxlength="60" value="서울 성동구 성수이로 00 · 010-0000-0000" placeholder="예: 서울 성동구 … · 010-0000-0000">
-                        <p class="hintline">답변 하단 [교환·반품 안내]에 그대로 들어갑니다.</p>
-                      </div>
-                      <div>
-                        <label class="label" for="policyNote">무료교환 · 부분환불 정책</label>
-                        <textarea class="textarea short" id="policyNote" maxlength="160" placeholder="예: 불량·오배송은 왕복 배송비 무료 교환 1회, 사용감 있는 단순변심은 30% 부분환불">불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불</textarea>
-                        <div class="presets" id="policyPresets">
-                          <button class="mini" type="button" data-policy="불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감 있는 단순변심은 결제금액의 30% 부분환불">불량 무료교환 + 30% 부분환불</button>
-                          <button class="mini" type="button" data-policy="단순변심은 왕복 배송비 구매자 부담, 교환 1회 무료, 부분환불 없음">교환 1회 무료</button>
-                          <button class="mini" type="button" data-policy="단순변심 반품은 왕복 배송비 구매자 부담, 사용 흔적·택 제거 시 청약철회 제한 사유에 해당할 수 있음">엄격 기준(반품 제한)</button>
-                        </div>
-                      </div>
-                    </details>
-                  </div>
-                </section>
 
               </div>
             </details>
@@ -2313,7 +2313,6 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
 
 
       <div class="utilrow">
-        <button class="uchip" type="button" id="onbStart">내 스토어로 써보기</button>
         <button class="uchip" type="button" id="pwaBtn">홈 화면에 추가</button>
         <a class="uchip" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">문의하기</a>
         <a class="uchip" href="#pricing">요금제</a>
@@ -2597,7 +2596,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         </div>
         <div class="cb-act">
           <a class="btn btn-primary" href="https://forms.gle/He58gua11ECbJcaY8" target="_blank" rel="noopener">알림 신청하기 →</a>
-          <a class="btn btn-ghost" href="#lab">첫 한 달 무료로 써보기</a>
+          <a class="btn btn-ghost" href="#try">첫 한 달 무료로 써보기</a>
         </div>
       </div>
     </div>
@@ -4758,8 +4757,8 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
   function readSettings() {
     var s = {
       store: '달빛스토어', returnFee: 0, feeSet: false, unitPrice: 39000, coupon: 3000,
-      cs: '서울 성동구 성수이로 00 · 010-0000-0000',
-      policy: '불량·오배송은 왕복 배송비 무료로 교환 1회, 사용감이 있는 단순변심은 결제금액의 30% 부분환불',
+      cs: '',
+      policy: '',
       shipTime: '', replyTime: '', shopRule: ''
     };
     try {
@@ -9574,9 +9573,20 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
     }
   }
 
-  function goLab() {
+  function goLab(opts) {
+    opts = opts || {};
+    setTab('try', { silent: true });
+    try { history.replaceState(null, '', location.pathname + location.search + '#try'); } catch (e) {}
+    if (opts.settings) {
+      var card = document.getElementById('setCard');
+      var body = document.getElementById('setBody');
+      var toggle = document.getElementById('setToggle');
+      if (card) card.classList.add('open');
+      if (body) body.hidden = false;
+      if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    }
     var lab = document.getElementById('lab');
-    if (lab) lab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (lab) setTimeout(function () { try { lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e2) {} }, 30);
   }
 
   function rvDayBlock(g) {
@@ -10495,16 +10505,16 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
   function renderStore() {
     var p = readProfile();
     var card = $('#onbCard'), panel = $('#bossPanel'), inbox = $('#inboxPanel'), heroBtn = $('#heroOnbBtn'), dock = $('#dock');
+    /* 체험은 문의 붙여넣기 한 곳뿐이다. 가게 등록 뒤 뜨던 수신함·자동 답변 칸은 열지 않는다. */
+    if (panel) panel.hidden = true;
+    if (inbox) inbox.hidden = true;
+    if (dock) { dock.classList.remove('show'); document.body.classList.remove('dock-on'); }
     if (!p) {
       if (card) card.hidden = false;
-      if (panel) panel.hidden = true;
-      if (inbox) inbox.hidden = true;
-      if (dock) { dock.classList.remove('show'); document.body.classList.remove('dock-on'); }
       if (heroBtn) heroBtn.textContent = ' 내 업체 등록';
       return;
     }
     if (card) card.hidden = true;
-    if (panel) panel.hidden = false;
     if (heroBtn) heroBtn.textContent = ' ' + p.store + ' · 가게 설정';
     var M = MODES[boss.mode] || MODES.confirm;
     var P = PLATFORMS[p.platform] || PLATFORMS.smartstore;
@@ -10891,10 +10901,12 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
     $('#onbClose').addEventListener('click', closeOnb);
     $('#onbCancel').addEventListener('click', closeOnb);
     $('#onbScrim').addEventListener('click', function (e) { if (e.target === this) closeOnb(); });
-    ['onbStart', 'heroOnbBtn', 'bossEdit', 'navStore'].forEach(function (id) {
+    ['heroOnbBtn', 'bossEdit'].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.addEventListener('click', openOnb);
+      if (el) el.addEventListener('click', function () { goLab({ settings: true }); });
     });
+    var navStoreEl = document.getElementById('navStore');
+    if (navStoreEl) navStoreEl.addEventListener('click', function () { goLab({ settings: true }); });
     var bossOnEl = $('#bossOn');
     if (bossOnEl) bossOnEl.addEventListener('change', function () { setBossOn(this.checked); });
     var modesEl = $('#bossPanel');
@@ -10941,7 +10953,6 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
         p.mode = boss.mode;
         writeProfile(p);
       }
-      if (boss.on) startBossTimer();
     }
     renderStore();
     renderInbox();
@@ -11269,7 +11280,6 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       writeBoss(boss);
       renderStore();
       renderInbox();
-      if (boss.on) startBossTimer();
       auth.pull = false;
       auth.syncedAt = Date.now();
       auth.lastErr = '';
@@ -12277,7 +12287,7 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       if (e.target.closest('#drTry')) diagTry();
     });
     var dgGoTry = $('#dgGoTry');
-    if (dgGoTry) dgGoTry.addEventListener('click', function () { setTab('try'); });
+    if (dgGoTry) dgGoTry.addEventListener('click', function () { goLab(); });
     var dgGoPricing = $('#dgGoPricing');
     if (dgGoPricing) dgGoPricing.addEventListener('click', function () { setTab('pricing'); });
 
@@ -12536,6 +12546,12 @@ h1,h2,h3,h4{font-weight:750;letter-spacing:-.03em}
       });
     });
     routeRecords();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href="#try"], a[href="#lab"]');
+      if (!a) return;
+      e.preventDefault();
+      goLab();
+    });
     routeTabs();
 
     /* v21 — 첫 진입에도 왼쪽 예시 문의 · 오른쪽 답변이 나란히 (기록·무료 횟수는 그대로) */
